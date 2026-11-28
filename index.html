@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vitalspur 2.9</title>
+<title>Vitalspur 3.1.0</title>
 <style>
   body { font-family: system-ui, sans-serif; max-width: 680px; margin: 1.5rem auto; padding: 0 1rem; color: #222; background: #fafaf7; line-height: 1.5; }
   h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.2rem; }
@@ -115,6 +115,34 @@ details.legbox > summary { font-size: 12px; color: #666; cursor: pointer; }
 #bv_pList tr { cursor: pointer; } #bv_pList button { padding: 2px 6px; font-size: .85rem; }
 /* 2.0: breiter Bildschirm mit Maus: Betrachter und Prüfliste nutzen die Breite */
 @media (min-width: 1100px) { body.bvwide { max-width: none; } body.bvwide #bvbox .scroll { max-height: 55vh; overflow: auto; } }
+/* 3.1.0: Hauptansicht */
+#vmain { margin: 0 -1rem; padding: .3rem .6rem .4rem; border-radius: 0; }
+#vmain.night { background: #0d1117; color: #e6edf3; } #vmain.day { background: #ffffff; color: #222; }
+#vmHead { display: flex; align-items: center; gap: .4rem; } #vmHead b { font-size: 1.05rem; } #vmClock { font-variant-numeric: tabular-nums; opacity: .85; }
+#vmHead button { margin: 0; padding: .25rem .7rem; }
+#vmDev { display: grid; grid-template-columns: repeat(6, 1fr); gap: .3rem; margin: .35rem 0; }
+#vmDev button { margin: 0; padding: .3rem .2rem; font-size: .85rem; border-width: 2px; white-space: nowrap; overflow: hidden; }
+#vmDev button i { font-style: normal; margin-right: .2rem; }
+#vmain.night button { background: #21262d; color: #e6edf3; border-color: #30363d; } #vmain.night button:disabled { opacity: .45; }
+#vmDev button.ok { border-color: #3fb950 !important; } #vmDev button.wait { border-color: #d29922 !important; } #vmDev button.off { border-color: #6e7681 !important; opacity: .8; }
+#vmDev button.ok i { color: #3fb950; } #vmDev button.wait i { color: #d29922; } #vmDev button.off i { color: #8b949e; }
+#vmNum #lvnum { display: grid; grid-template-columns: repeat(4, 1fr); gap: .1rem .5rem; font-size: .78rem; margin: .1rem 0 .2rem; }
+#vmNum #lvnum span { display: flex; flex-direction: column; line-height: 1.15; } #vmNum #lvnum b { font-size: 1.35rem; }
+#vmBig { display: grid; grid-template-columns: repeat(4, 1fr); gap: .3rem; margin-top: .3rem; } #vmBig button { margin: 0; padding: .45rem .2rem; font-size: .9rem; line-height: 1.2; }
+#vmSmall { display: grid; grid-template-columns: repeat(6, 1fr); gap: .3rem; margin-top: .3rem; } #vmSmall button { margin: 0; padding: .35rem .1rem; font-size: .8rem; }
+#vmBig #vmRec.on { background: #8b1d1d !important; color: #fff !important; border-color: #8b1d1d !important; } #vmBig #vmPhase.nightsw { background: #1f3a5f !important; color: #fff !important; }
+#vmLive #lvcv { touch-action: manipulation; } #vmLive #lvekg { height: 96px !important; }
+#vmenu > #vmBack { position: sticky; top: 4.6rem; z-index: 9; }
+@media (orientation: landscape) and (min-width: 640px) {
+  body.vmq { max-width: none; }
+  #vmain { display: grid; grid-template-columns: minmax(220px, 26%) 1fr; grid-template-rows: auto auto auto 1fr auto auto; column-gap: .8rem; }
+  #vmHead, #vmDev, #vmNum, #vmBig, #vmSmall, #vmGap { grid-column: 1; } #vmLive { grid-column: 2; grid-row: 1 / span 6; }
+  #vmain { grid-template-columns: minmax(230px, 28%) 1fr; } #vmHead b { font-size: .95rem; } #vmHead button { padding: .15rem .5rem; } #vmClock { font-size: .85rem; }
+  #vmDev { grid-template-columns: repeat(3, 1fr); gap: .2rem; margin: .2rem 0; } #vmDev button { padding: .12rem .1rem; font-size: .78rem; }
+  #vmNum #lvnum { grid-template-columns: repeat(2, 1fr); gap: 0 .5rem; font-size: .66rem; } #vmNum #lvnum span { line-height: 1.02; } #vmNum #lvnum b { font-size: 1.05rem; }
+  #vmBig { grid-template-columns: repeat(2, 1fr); gap: .2rem; } #vmBig button { padding: .25rem .1rem; font-size: .8rem; }
+  #vmSmall { grid-template-columns: repeat(3, 1fr); gap: .2rem; margin-top: .2rem; } #vmSmall button { padding: .2rem .05rem; font-size: .72rem; } #vmLive #lvekg { height: 84px !important; }
+}
 </style>
 <script>
 /* 1.8: Vernier-Bibliothek eingebaut, damit der Atemgurt auch ohne Netz verbindet (godirect-js, BSD-3-Clause, Lizenz im Kopf der Bibliothek) */
@@ -130,7 +158,18 @@ details.legbox > summary { font-size: 12px; color: #666; cursor: pointer; }
 <body>
 <div id="recbar" class="off">● Aufzeichnung gestoppt</div>
 <div id="dirwarn">Speicherordner nicht freigegeben. Die Daten bleiben im Gerätespeicher, bis der Ordner wieder freigegeben ist.<br><button id="dirbtn">Ordner freigeben</button></div>
-<h1>Vitalspur 3.0.0</h1>
+<div id="vmain" class="day">
+  <div id="vmHead"><b id="vmTitle">Vitalspur</b> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
+  <div id="vmDev"><button data-d="h10"><i>●</i>H10</button><button data-d="sense"><i>●</i>Sense</button><button data-d="gurt"><i>●</i>Gurt</button><button data-d="oxy"><i>●</i>Oxy</button><button data-d="uhr"><i>●</i>Uhr</button><button data-d="temp"><i>●</i>Temp</button></div>
+  <div id="vmNum"></div>
+  <div id="vmLive"></div>
+  <div id="vmGap"></div>
+  <div id="vmBig"><button id="vmRec">Aufzeichnung</button><button id="vmPhase">Schalter</button><button id="vmSes">Session</button><button id="vmWk">Wecker</button></div>
+  <div id="vmSmall"><button id="vmMark">Marker</button><button id="vmNote">Notiz</button><button id="vmFoto">Foto</button><button id="vmCal">Kalibrieren</button><button id="vmBlack">Schwarz</button><button id="vmSpan">60 s</button></div>
+</div>
+<div id="vmenu" style="display:none">
+<button id="vmBack">◀ Zur Hauptansicht</button>
+<h1>Vitalspur 3.1.0</h1>
 <div id="verbanner"></div>
 <div class="hint">Herz, Atmung, Bewegung, Klang und Musik mit derselben Uhr, für Tag und Nacht. Die App schreibt alle 5 Minuten in den Speicherordner.</div>
 
@@ -323,7 +362,7 @@ details.legbox > summary { font-size: 12px; color: #666; cursor: pointer; }
   <button class="main" id="lvon">Liveansicht: aus</button>
   <div id="lvbox" style="display:none">
     <div id="wklive" class="stat" style="display:none;font-weight:bold"></div>
-    <div id="lvctl"><span id="lvspan">Zeitspanne: <button data-s="10">10 s</button> <button data-s="20">20 s</button> <button data-s="30">30 s</button> <button data-s="60">60 s</button></span> <button id="lvclose" style="display:none">Vollbild beenden</button></div>
+    <div id="lvctl"><span id="lvspan">Zeitspanne: <button data-s="10">10 s</button> <button data-s="20">20 s</button> <button data-s="30">30 s</button> <button data-s="60">60 s</button> <button data-s="120">120 s</button></span> <button id="lvclose" style="display:none">Vollbild beenden</button></div>
     <div id="lvnum"></div>
     <canvas id="lvcv"></canvas>
 <canvas id="lvekg" style="width:100%;height:120px;display:block;margin-top:4px"></canvas>
@@ -344,7 +383,7 @@ details.legbox > summary { font-size: 12px; color: #666; cursor: pointer; }
 </div>
 <div id="bv_slist"></div>
 <div id="bv_recnote" class="warn" style="display:none"></div>
-<div class="row"><button id="bv_mSess" class="on">Session</button><button id="bv_mYoga">Tag</button><button id="bv_mNacht">Nacht</button><button id="bv_mSerie">Serie</button><button id="bv_mSamm">Sammlung</button><button id="bv_mPruef">Prüfen</button><button id="bv_mEreig">Ereignisse</button></div>
+<div class="row"><button id="bv_mSess" class="on">Session</button><button id="bv_mYoga">Tag</button><button id="bv_mNacht">Nacht</button><button id="bv_mSerie">Serie</button><button id="bv_mSamm">Sammlung</button><button id="bv_mPruef">Prüfen</button><button id="bv_mEreig">Ereignisse</button><button id="bv_mMittel">Gemittelt</button></div>
 <div id="bv_info" class="stat">Noch keine Messung geladen. Es wird nichts hochgeladen, alles bleibt auf diesem Gerät.</div>
 
 <div class="card" id="bv_ovCard">
@@ -376,6 +415,15 @@ details.legbox > summary { font-size: 12px; color: #666; cursor: pointer; }
   <div class="row" id="bv_eAct" style="display:none"><b id="bv_eSelTxt"></b> <input id="bv_eGrund" type="text" placeholder="Grund (frei, sonst Art)" style="flex:1 1 120px;min-width:100px"> <button id="bv_eBad">Abschnitt ungültig</button> <button id="bv_eOk">In Ordnung</button> <button id="bv_eFalse">Deutung falsch</button></div>
   <div class="stat" id="bv_eMsg"></div>
   <details><summary class="hint">Erklärung</summary><div class="hint">Antippen springt in die Großaufnahme und markiert die Stelle violett. „Abschnitt ungültig“ schließt bei einem Eintrag der Prüfliste genau diese Stelle aus, sonst den Ausschnitt der Großaufnahme; „In Ordnung“ bestätigt; „Deutung falsch“ heißt, die Erkennung lag daneben (der Eintrag zählt dann nicht und steht grau). Alles landet im Ordner Langzeit (Ausschluss_ und Deutung_ mit Gerätenamen) und lässt sich mit „rückgängig“ zurücknehmen. Pausen: Abstand ab 900 ms und mindestens das 1,5-Fache des vorigen, der nächste höchstens drei Viertel davon, EKG sauber, keine Bewegung über 50 mg in 3 s Umkreis. Reihenfolge: Puls = drei Schläge über der Ruhe 30 bis 12 s davor plus 8; Fuß und Brust = erste Bewegung über 25 mg nach 3 s Ruhe; Atem = Atemzug tiefer als das 2,5-Fache des üblichen, je im Fenster 12 s davor bis 15 s danach. EKG gestört: Anteil über 20 Hz zwischen den Schlägen ab 15 µV (ab Vitalspur 2.8). Zustand wach oder Schlaf ist eine Schätzung aus Atem, Puls, Bewegung und Nachtsperre, keine Schlafdiagnose. Technische Auffälligkeiten sind bis zur Prüfung vorläufig ausgeschlossen, körperliche nur hervorgehoben (gelb umrandet, rot: möglicher Atemstillstand). Die Regeln der Prüfliste stehen im Nachtbericht.</div></details>
+</div>
+
+<div class="card" id="bv_mitCard" style="display:none">
+  <div class="row"><b>Ereignis gemittelt</b> <select id="bv_mitArt"></select> <label><input type="checkbox" id="bv_mitEinz"> nur einzelne (20 s Abstand zum nächsten gleichen)</label></div>
+  <div class="stat" id="bv_mitInfo"></div>
+  <canvas id="bv_mit" height="866"></canvas>
+  <div class="scroll" id="bv_mitTab"></div>
+  <details><summary>Einzelne Ereignisse (antippen springt in die Großaufnahme)</summary><div class="scroll" style="max-height:260px"><table><thead><tr><th>Nr</th><th>Uhrzeit</th><th>Angaben</th></tr></thead><tbody id="bv_mitList"></tbody></table></div></details>
+  <div class="hint">Je Ereignis gegen das Mittel 15 bis 5 s davor. Beginn: erster Zeitpunkt ab −10 s, an dem der Vertrauensbereich 1,5 s lang die Null nicht enthält. Der PI kommt aus dem Gerät gemittelt und spät; sein Beginn ist kein Zeitpunkt. SpO2 in ganzen Prozent, darum als Mittel.</div>
 </div>
 
 <div class="card" id="bv_detCard">
@@ -4635,7 +4683,7 @@ async function vsDiagnose() {
 $("diagbtn").addEventListener("click", vsDiagnose);
 
 /* ===== 2.9: Leiste unten festhalten (Ecosia blendet die Adressleiste unten ein) ===== */
-const VS_VERSION = "3.0.0";
+const VS_VERSION = "3.1.0";
 function barPin() { try { const b = $("vsbar"), vv = window.visualViewport; if (!b || !vv) return;
   const off = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); const tr = off > 0 ? `translateY(${-off}px)` : "";
   if (b.style.transform !== tr) b.style.transform = tr; } catch (e) {} }
@@ -4768,7 +4816,9 @@ function oxStop() { oxWanted = false; try { oxDev?.gatt.disconnect(); } catch (e
 /* ===== 2.9.3: Pulswelle des Oxymeters (Rahmen Typ 02, 5 Werte je Rahmen, höchstes Bit = Pulsmarkierung) ===== */
 var oxLive = { t: [], s: [], pi: [] }, oxwBuf = { ft: [], v: [], n: [] }, oxwN = 0;
 function oxLivePush(t, s, pi) { oxLive.t.push(t); oxLive.s.push(s); oxLive.pi.push(pi); if (oxLive.t.length > 1200) { oxLive.t.splice(0, 300); oxLive.s.splice(0, 300); oxLive.pi.splice(0, 300); } }
+var oxwLiveR = []; /* 3.1.0: Pulswelle der letzten 170 s für die Liveansicht */
 function oxWave(fr) { const t = Date.now(), vals = []; for (let k = 5; k < fr.length - 1; k++) vals.push(fr[k]); if (!vals.length) return;
+  oxwLiveR.push([t, vals]); while (oxwLiveR.length && t - oxwLiveR[0][0] > 170000) oxwLiveR.shift();
   oxwBuf.ft.push(t); oxwBuf.n.push(vals.length); vals.forEach(v => oxwBuf.v.push(v)); oxwN += vals.length; }
 function oxwFlush() { if (!oxwBuf.ft.length) return; put("oxw", { t: oxwBuf.ft[oxwBuf.ft.length - 1], ft: oxwBuf.ft, n: oxwBuf.n, v: oxwBuf.v }); oxwBuf = { ft: [], v: [], n: [] }; }
 setInterval(oxwFlush, 1000);
@@ -6062,7 +6112,7 @@ vs21Wire();
 function lvEkgDraw() {
   const cv = $("lvekg"); if (!cv) return; const show = lv.on && lvVisible(); cv.style.display = show ? "block" : "none"; if (!show) return;
   const r = window.devicePixelRatio || 1, Wc = cv.clientWidth, Hc = cv.clientHeight; if (cv.width !== Math.round(Wc * r)) { cv.width = Math.round(Wc * r); cv.height = Math.round(Hc * r); }
-  const g = cv.getContext("2d"); g.setTransform(r, 0, 0, r, 0, 0); const night = vsNight(), bg = night ? "#0d1117" : "#ffffff", fg = night ? "#8b949e" : "#555", ln = night ? "#ff7b72" : "#c0392b";
+  const g = cv.getContext("2d"); g.setTransform(r, 0, 0, r, 0, 0); const night = vsNight(), bg = night ? "#0d1117" : "#ffffff", fg = night ? "#8b949e" : "#555", ln = night ? "#f2f2f2" : "#222";
   g.fillStyle = bg; g.fillRect(0, 0, Wc, Hc); g.fillStyle = fg; g.font = "11px system-ui, sans-serif"; g.fillText("EKG, letzte 8 s", 6, 13);
   const now = lv.frozen || Date.now(); if (!lvE.t.length || now - lvE.last > 5000) { g.fillText("kein EKG", Wc / 2 - 25, Hc / 2); return; }
   const tEnd = lvE.t[lvE.t.length - 1], a = tEnd - 8000; let i0 = lvE.t.length - 1; while (i0 > 0 && lvE.t[i0 - 1] >= a) i0--;
@@ -6580,13 +6630,13 @@ function lvEcg(now, tsUs, vals) {
   lvE.offs.push([now, off]); while (lvE.offs.length && now - lvE.offs[0][0] > 30000) lvE.offs.shift();
   let mo = Infinity; for (const o of lvE.offs) if (o[1] < mo) mo = o[1];
   for (let i = 0; i < n; i++) { lvE.t.push(tsMs + mo - (n - 1 - i) * 1000 / 130); lvE.v.push(vals[i]); }
-  if (lvE.t.length > 9500) { lvE.t.splice(0, 1000); lvE.v.splice(0, 1000); }
+  if (lvE.t.length > 19000) { lvE.t.splice(0, 1000); lvE.v.splice(0, 1000); } /* 3.1.0: 2 min */
   lvE.last = now;
 }
 function lvFoot(now, raw, dt) {
   const n = raw.length / 3;
   for (let i = 0; i < n; i++) { lvF.t.push(now - (n - 1 - i) * dt); lvF.m.push(Math.hypot(raw[3 * i], raw[3 * i + 1], raw[3 * i + 2])); }
-  if (lvF.t.length > 15500) { const k = lvF.t.length - 14000; lvF.t.splice(0, k); lvF.m.splice(0, k); }
+  if (lvF.t.length > 31000) { const k = lvF.t.length - 28000; /* 3.1.0: 2 min */ lvF.t.splice(0, k); lvF.m.splice(0, k); }
 }
 
 /* ---------- Liveansicht: Bedienung ---------- */
@@ -6783,6 +6833,59 @@ function lvVergleich(now, chest, belt) {
 
 /* ---------- Liveansicht: Beschriftungsstufe der Herzschläge (nur nach unten) ---------- */
 function lvLabReset() { lv.lab = 2; }
+/* ===== 3.1.0: Pulsankunft, Pulshöhe, Muskelspannung und QNR laufend (Näherung; maßgeblich bleibt der Abschluss) ===== */
+function lvOxCalc(now) {
+  if (lv.ox && now - lv.oxT < 900) return lv.ox; lv.oxT = now; const out = { t: [], pa: [], ph: [] }; lv.ox = out;
+  if (!oxwLiveR.length || now - oxwLiveR[oxwLiveR.length - 1][0] > 10000) return out;
+  const rec = { t: now, ft: [], n: [], v: [] }; for (const [t, v] of oxwLiveR) { rec.ft.push(t); rec.n.push(v.length); for (const x of v) rec.v.push(x); }
+  const W = oxwExpand([rec]), bt = lvBeats(now).t; if (!bt || bt.length < 3) return out; const amps = [];
+  for (let i = 0; i + 1 < bt.length; i++) { const tt = bt[i], rr = bt[i + 1] - tt; if (rr < 300 || rr > 2500) continue; const a0 = lowerBound(W.t, tt), a1 = lowerBound(W.t, tt + rr); if (a1 - a0 < 8 || W.t[a1 - 1] - W.t[a0] > rr + 200) continue;
+    let lo = Infinity, hi = -Infinity; for (let k = a0; k < a1; k++) { const v = W.v[k]; if (v < lo) lo = v; if (v > hi) hi = v; } if (hi - lo < 2) continue;
+    amps.push([tt, hi - lo]); const pa = oxPat(W, tt, rr); out.t.push(tt); out.pa.push(pa); out.ph.push(NaN); }
+  const at = amps.map(x => x[0]);
+  out.t.forEach((tt, k) => { const i1 = lowerBound(at, tt), i0 = lowerBound(at, tt - 120000), w = []; for (let i = i0; i < i1; i++) w.push(amps[i][1]); const me = amps[i1] ? amps[i1][1] : null; if (w.length >= 15 && me !== null) { w.sort((p, q) => p - q); out.ph[k] = 100 * me / w[w.length >> 1]; } });
+  return out; }
+function lvOxOverlay(g, C, X, PH, L, pw, t0, t1, now, H, B) {
+  const O = lvOxCalc(now), N = lv.nums = lv.nums || {}; N.pa = N.ph = null;
+  { const k = typeof oxLive !== "undefined" ? oxLive.t.length - 1 : -1; N.sp = k >= 0 && now - oxLive.t[k] < 10000 ? oxLive.s[k] : null; N.pi = k >= 0 && now - oxLive.t[k] < 10000 ? oxLive.pi[k] : null; }
+  if (!O || !O.t.length) return; const ymin = 2, ymax = H - B; const clampY = y => Math.max(ymin, Math.min(ymax, y));
+  const idx = []; for (let k = 0; k < O.t.length; k++) if (O.t[k] >= t0 - 1500 && O.t[k] <= t1) idx.push(k);
+  const med = (a) => { const v = a.filter(Number.isFinite).sort((p, q) => p - q); return v.length ? v[v.length >> 1] : null; };
+  N.pa = med(O.t.map((t, k) => t > now - 10000 ? O.pa[k] : NaN).map(v => v === null ? NaN : v)); N.ph = med(O.t.map((t, k) => t > now - 10000 ? O.ph[k] : NaN));
+  g.font = "10px system-ui, sans-serif"; g.textAlign = "left";
+  const pav = idx.map(k => O.pa[k]).filter(v => v !== null && Number.isFinite(v) && v > 150 && v < 600).sort((p, q) => p - q);
+  if (pav.length >= 3) { let lo = Math.floor(pav[Math.floor(pav.length * 0.05)] / 10) * 10 - 10, hi = Math.ceil(pav[Math.min(pav.length - 1, Math.floor(pav.length * 0.95))] / 10) * 10 + 10; if (hi - lo < 40) { const m = (hi + lo) / 2; lo = m - 20; hi = m + 20; }
+    lv.paSc = lv.paSc && Math.abs(lv.paSc.lo - lo) < 15 && Math.abs(lv.paSc.hi - hi) < 15 ? lv.paSc : { lo, hi }; ({ lo, hi } = lv.paSc);
+    const Y = v => PH.y + (v - lo) / (hi - lo) * PH.h; g.strokeStyle = C.pa; g.lineWidth = 2; g.beginPath(); let on = false, last = -1e12;
+    for (const k of idx) { const v = O.pa[k]; if (v === null || !Number.isFinite(v) || v < 150 || v > 600) { on = false; continue; } const x = X(O.t[k]), y = clampY(Y(v)); if (on && O.t[k] - last > 4000) on = false; on ? g.lineTo(x, y) : g.moveTo(x, y); on = true; last = O.t[k]; } g.stroke(); g.lineWidth = 1;
+    g.fillStyle = C.pa; const st = hi - lo > 80 ? 20 : 10; for (let v = Math.ceil(lo / st) * st; v <= hi; v += st) { const yy = Y(v); if (yy > PH.y + 14 && yy < PH.y + PH.h - 4) g.fillText(String(v), L + pw + 36, yy + 4); } g.fillText("PA↕", L + pw + 36, PH.y + 10); }
+  if (idx.some(k => Number.isFinite(O.ph[k]))) { const Y = v => PH.y + (Math.max(20, Math.min(160, v)) - 30) / 120 * PH.h; g.strokeStyle = C.ph; g.lineWidth = 1.5; g.setLineDash([4, 3]); g.beginPath(); let on = false, last = -1e12;
+    for (const k of idx) { const v = O.ph[k]; if (!Number.isFinite(v)) { on = false; continue; } const x = X(O.t[k]), y = clampY(Y(v)); if (on && O.t[k] - last > 4000) on = false; on ? g.lineTo(x, y) : g.moveTo(x, y); on = true; last = O.t[k]; } g.stroke(); g.setLineDash([]); g.lineWidth = 1;
+    g.fillStyle = C.ph; [50, 75, 100, 125].forEach(v => g.fillText(String(v), L + pw + 70, Y(v) + 4)); g.fillText("PH%↕", L + pw + 70, PH.y + 10); }
+  g.font = "11px system-ui, sans-serif"; }
+function lvMove(now) { /* Zeiten mit Bewegung über 25 mg an Fuß oder Brust (je 0,1 s), für die QNR */
+  const m = new Set(); { const a = lvLo(lvF.t, now - 160000); let fm = null; for (let i = Math.max(0, a - 100); i < lvF.t.length; i++) { const v = lvF.m[i]; fm = fm === null ? v : fm + 0.02 * (v - fm); if (i >= a && Math.abs(v - fm) > 25) m.add(Math.floor((lvF.t[i] + lvFootOff) / 100)); } }
+  { const a = lvLo(memAcc.t, now - 160000); let cm = null; for (let i = Math.max(0, a - 50); i < memAcc.t.length; i++) { const v = Math.hypot(memAcc.x[i], memAcc.y[i], memAcc.z[i]); cm = cm === null ? v : cm + 0.04 * (v - cm); if (i >= a && Math.abs(v - cm) > 25) m.add(Math.floor(memAcc.t[i] / 100)); } }
+  return m; }
+function lvBewCalc(now, beats, BT) {
+  if (lv.bw && now - lv.bwT < 900) return lv.bw; lv.bwT = now; const out = { mt: [], mv: [], qt: [], qv: [] }; lv.bw = out;
+  if (BT && BT.quelle === "EKG" && lvE.t.length > 1300) { try { const E = { t: lvE.t, c: [lvE.v] }, hf = ekgHF(E), bt = BT.t;
+    for (let i = 0; i + 1 < bt.length; i++) { const a = bt[i] + 120, e = bt[i + 1] - 100; if (e - a < 100 || e - a > 2300) continue; let s2 = 0, n = 0; for (let k = lvLo(lvE.t, a); k < lvE.t.length && lvE.t[k] < e; k++) { s2 += hf[k] * hf[k]; n++; } if (n >= 5) { out.mt.push(bt[i]); out.mv.push(Math.sqrt(s2 / n)); } } } catch (e) {} }
+  if (beats && beats.length > 10) { const mv = lvMove(now), bad = t => { const k = Math.floor(t / 100); for (let d = -20; d <= 20; d++) if (mv.has(k + d)) return true; return false; }, use = beats.map(b => !bad(b.t));
+    let a = 0; for (let i = 0; i < beats.length; i++) { while (beats[a].t < beats[i].t - 30000) a++; let s2 = 0, nd = 0, sr = 0, nr = 0;
+      for (let k = a; k <= i; k++) { if (!use[k]) continue; sr += beats[k].rr; nr++; if (k > a && use[k - 1]) { const d = beats[k].rr - beats[k - 1].rr; s2 += d * d; nd++; } }
+      if (nd >= 8 && beats[i].t - beats[a].t > 20000) { const m = sr / nr; out.qt.push(beats[i].t); out.qv.push(Math.sqrt(s2 / nd) * 60000 / (m * m)); } } }
+  return out; }
+function lvBewOverlay(g, C, X, PB, L, pw, t0, t1, now, beats, BT, H, B) {
+  const O = lvBewCalc(now, beats, BT), N = lv.nums = lv.nums || {}; N.qnr = O.qv.length && now - O.qt[O.qt.length - 1] < 10000 ? O.qv[O.qv.length - 1] : null; N.mus = O.mv.length ? O.mv[O.mv.length - 1] : null;
+  const clampY = y => Math.max(2, Math.min(H - B, y)); g.font = "10px system-ui, sans-serif"; g.textAlign = "left";
+  if (O.mt.length) { const Y = v => PB.y + PB.h - Math.max(0, v) / 8 * PB.h; g.strokeStyle = C.mus; g.lineWidth = 1.5; g.beginPath(); let on = false, py = 0, last = -1e12;
+    for (let k = 0; k < O.mt.length; k++) { const t = O.mt[k]; if (t < t0 - 1500 || t > t1) continue; const x = X(t), y = clampY(Y(O.mv[k])); if (on && t - last > 4000) on = false; if (on) { g.lineTo(x, py); g.lineTo(x, y); } else g.moveTo(x, y); py = y; on = true; last = t; } g.stroke(); g.lineWidth = 1;
+    g.fillStyle = C.mus; [2, 4, 6].forEach(v => g.fillText(String(v), L + pw + 36, Y(v) + 4)); g.fillText("µV", L + pw + 36, PB.y + 10); }
+  if (O.qt.length) { const Y = v => PB.y + Math.max(0, Math.min(16, v)) / 16 * PB.h; g.strokeStyle = C.qnr; g.lineWidth = 1.8; g.beginPath(); let on = false, last = -1e12;
+    for (let k = 0; k < O.qt.length; k++) { const t = O.qt[k]; if (t < t0 - 1500 || t > t1) continue; const x = X(t), y = Y(O.qv[k]); if (on && t - last > 4000) on = false; on ? g.lineTo(x, y) : g.moveTo(x, y); on = true; last = t; } g.stroke(); g.lineWidth = 1;
+    g.fillStyle = C.qnr; [4, 8, 12].forEach(v => g.fillText(String(v), L + pw + 70, Y(v) + 4)); g.fillText("QNR↕", L + pw + 70, PB.y + 10); }
+  g.font = "11px system-ui, sans-serif"; }
 function lvAutoSpan(pw) {
   for (const s of [30, 20, 10]) if (pw / (s * 1.4) >= 30) return s;
   return 10;
@@ -6795,11 +6898,12 @@ function lvDraw(force) {
   if (!force && (!lvVisible() || lv.frozen)) return;
   const now = lv.frozen || Date.now(); lv.last = Date.now();
   const night = vsNight(), C = night
-    ? { bg: "#0d1117", fg: "#8b949e", grid: "#21262d", ein: "rgba(56,139,253,.16)", belt: "#3fb950", chest: "#58a6ff", beat: "#d2683a", line: "#444c56", avg: "#c9d1d9", acc: "#8b949e", foot: "#a371f7", fade: "rgba(13,17,23,.55)", mark: "#d29922", ev: "#6e7681", zuck: "#f85149", ah: "rgba(63,185,80,.35)", mm: "#6e7681" }
+    ? { bg: "#0d1117", fg: "#8b949e", grid: "#21262d", ein: "rgba(56,139,253,.16)", belt: "#3fb950", chest: "#58a6ff", beat: "#ff8c42", line: "#6e7681", avg: "#c9d1d9", acc: "#8b949e", foot: "#a371f7", fade: "rgba(13,17,23,.55)", mark: "#d29922", ev: "#6e7681", zuck: "#f85149", ah: "rgba(63,185,80,.35)", mm: "#6e7681" }
     : { bg: "#ffffff", fg: "#555", grid: "#e8e8e8", ein: "rgba(42,120,214,.12)", belt: "#2d6a4f", chest: "#2a78d6", beat: "#e8592c", line: "#bbb", avg: "#333", acc: "#666", foot: "#7b3fbf", fade: "rgba(255,255,255,.6)", mark: "#d9822b", ev: "#999", zuck: "#c62828", ah: "rgba(45,106,79,.25)", mm: "#999" };
-  C.footg = night ? "#2ea043" : "#1baa7a"; C.chestg = night ? "#6e7681" : "#9a9a9a"; /* 1.9.3: Farben wie im Betrachter */
+  C.footg = night ? "#b083ff" : "#7b3fbf"; C.chestg = night ? "#9aa4b2" : "#9a9a9a"; /* 3.1.0: feste Farben je Größe */
+  Object.assign(C, night ? { pi: "#ff5fd2", sp: "#39d3e0", pa: "#4da3ff", ph: "#ffd33d", mus: "#c3f73a", qnr: "#ff6b6b" } : { pi: "#c2185b", sp: "#00838f", pa: "#1565c0", ph: "#b8860b", mus: "#558b2f", qnr: "#d32f2f" }); /* 1.9.3: Farben wie im Betrachter */
   const full = !!document.fullscreenElement, dpr = window.devicePixelRatio || 1;
-  const W = cv.clientWidth || 360, H = full ? Math.max(260, window.innerHeight - $("lvnum").offsetHeight - $("lvctl").offsetHeight - $("lvcalbox").offsetHeight - 16) : Math.round(Math.min(560, Math.max(380, W * 0.9)));
+  const W = cv.clientWidth || 360, H = (typeof vmCanvasH === "function" && vmCanvasH()) || full ? (typeof vmCanvasH === "function" && vmCanvasH()) || Math.max(260, window.innerHeight - $("lvnum").offsetHeight - $("lvctl").offsetHeight - $("lvcalbox").offsetHeight - 16) : Math.round(Math.min(560, Math.max(380, W * 0.9)));
   cv.style.height = H + "px";
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
   const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -6807,14 +6911,14 @@ function lvDraw(force) {
   g.fillStyle = C.bg; g.fillRect(0, 0, W, H);
   /* 1.9: nach dem Beenden keine stehen gebliebenen Werte */
   if (!anyActive() && !lv.frozen) { g.fillStyle = C.fg; g.textAlign = "center"; g.font = "bold 15px system-ui, sans-serif"; g.fillText(lvStopT ? `Aufzeichnung beendet um ${hhmm(lvStopT)} Uhr` : "Keine Aufzeichnung aktiv", W / 2, H / 2); g.font = "11px system-ui, sans-serif"; g.textAlign = "left";
-    $("lvnum").innerHTML = `<span><b>–</b> Puls</span><span><b>–</b> Spannweite</span><span><b>–</b> ms RMSSD (1 min)</span><span><b>–</b> Atemzüge/min</span>`; return; }
+    $("lvnum").innerHTML = `<span><b>–</b> Puls</span><span><b>–</b> ms RMSSD</span><span><b>–</b> Atemzüge/min</span><span><b>–</b> ms Pulsankunft</span><span><b>–</b> % Pulshöhe</span><span><b>–</b> % SpO2</span><span><b>–</b> % PI</span><span><b>–</b> /min QNR</span>`; return; }
   const oxOn = typeof oxLive !== "undefined" && oxLive.t.length > 0 && Date.now() - oxLive.t[oxLive.t.length - 1] < 30000; /* 2.9.3 */
-  const L = 40, R = oxOn ? 74 : 44, T = 14, B = 18, pw = W - L - R; /* 2.9.6: oben Platz für das Lageband */
+  const L = 40, R = 104, T = 14, B = 18, pw = W - L - R; /* 3.1.0: drei rechte Skalen */ /* 2.9.6: oben Platz für das Lageband */
   if (!lv.spanSet) { lv.span = lvAutoSpan(pw); lv.spanSet = true; document.querySelectorAll("#lvspan button").forEach(b => b.classList.toggle("on", +b.dataset.s === lv.span)); }
   const S = lv.span * 1000, t1 = now, t0 = now - S;
   const X = t => L + (t - t0) / S * pw;
   /* 1.9.3: drei Felder wie in den anderen Ansichten: Atem (Gurt), Puls je Herzschlag, Bewegung */
-  const ph = H - T - B, gap = 8, sz = [0.26, 0.44, 0.30], P = []; let y = T;
+  const ph = H - T - B, gap = 2, sz = [0.25, 0.45, 0.30] /* 3.1.0: Felder dicht, Kurven dürfen überschießen */, P = []; let y = T;
   sz.forEach(f => { const h = (ph - 2 * gap) * f; P.push({ x: L, y, w: pw, h }); y += h + gap; });
   const [PA, PH, PB] = P;
   g.font = "11px system-ui, sans-serif"; g.lineWidth = 1;
@@ -6859,12 +6963,17 @@ function lvDraw(force) {
   g.textAlign = "left"; let lx = L + 4;
   if (!atemTxt.length) atemTxt.push(["Atem: noch keine Daten", C.fg]);
   /* 2.9.3: PI des Oxymeters rot, Skala rechts außen 0 bis 20 % */
-  if (oxOn) { const red = night ? "#f85149" : "#d32f2f", YP = v => PA.y + PA.h - Math.max(0, Math.min(20, v)) / 20 * PA.h;
+  if (oxOn) { const red = C.pi, YP = v => PA.y + Math.max(0, Math.min(20, v)) / 20 * PA.h; /* 3.1.0: Achse umgekehrt, oben = enger = mehr Sympathikus */
     g.save(); g.beginPath(); g.rect(PA.x, PA.y, PA.w, PA.h); g.clip(); g.strokeStyle = red; g.lineWidth = 1.6; g.beginPath(); let on = false;
     for (let k = 0; k < oxLive.t.length; k++) { const tt = oxLive.t[k], v = oxLive.pi[k]; if (tt < t0 - 2000 || !Number.isFinite(v)) { on = false; continue; } const x = X(tt), yy = YP(v); if (on && tt - oxLive.t[k - 1] > 3000) on = false; on ? g.lineTo(x, yy) : g.moveTo(x, yy); on = true; }
     g.stroke(); g.restore(); g.lineWidth = 1; g.font = "10px system-ui, sans-serif"; g.fillStyle = red; g.textAlign = "left";
-    [[20, PA.y + 9], [10, YP(10) + 4], [0, PA.y + PA.h - 3]].forEach(([v, yy]) => g.fillText(v + " %", L + pw + 36, yy)); g.font = "11px system-ui, sans-serif";
-    atemTxt.push(["PI rot (%)", red]); }
+    [[0, PA.y + 9], [10, YP(10) + 4], [20, PA.y + PA.h - 3]].forEach(([v, yy]) => g.fillText(v ? String(v) : "PI↕", L + pw + 36, yy)); g.font = "11px system-ui, sans-serif";
+    atemTxt.push(["PI ↕ (%)", red]);
+    /* 3.1.0: SpO2 türkis gestrichelt im Atemfeld, Skala ganz rechts 88 bis 100 % */
+    { const YS = v => PA.y + PA.h - (Math.max(88, Math.min(100, v)) - 88) / 12 * PA.h; g.save(); g.beginPath(); g.rect(PA.x, PA.y, PA.w, PA.h); g.clip(); g.strokeStyle = C.sp; g.lineWidth = 1.6; g.setLineDash([5, 3]); g.beginPath(); let on = false;
+      for (let k = 0; k < oxLive.t.length; k++) { const tt = oxLive.t[k], v = oxLive.s[k]; if (tt < t0 - 2000 || !Number.isFinite(v)) { on = false; continue; } const x = X(tt), yy = YS(v); if (on && tt - oxLive.t[k - 1] > 3000) on = false; on ? g.lineTo(x, yy) : g.moveTo(x, yy); on = true; }
+      g.stroke(); g.setLineDash([]); g.restore(); g.lineWidth = 1; g.font = "10px system-ui, sans-serif"; g.fillStyle = C.sp; g.textAlign = "left"; [[100, "SpO2"], [96, "96"], [92, "92"]].forEach(([v, s]) => g.fillText(s, L + pw + 70, Math.max(PA.y + 9, YS(v) + 4))); g.font = "11px system-ui, sans-serif";
+      atemTxt.push(["SpO2 (%)", C.sp]); } }
   atemTxt.forEach(([s, c], k) => lvLabel(g, s, L + 4, PA.y + 13 + 13 * k, c, C.bg));
 
   /* Herzschläge */
@@ -6898,13 +7007,9 @@ function lvDraw(force) {
   /* Achse: Maximum und Minimum der letzten 10 Schläge, dazwischen das gleitende Mittel am linken Rand */
   if (m10) { const yh = YH(m10.hi), yl = YH(m10.lo); axTxt(Math.round(m10.hi), Math.max(PH.y + 6, yh), C.fg, false); axTxt(Math.round(m10.lo), Math.min(PH.y + PH.h - 6, yl), C.fg, false);
     if (avgFirst) { const ya = YH(avgFirst.m); if (Math.abs(ya - yh) >= 11 && Math.abs(ya - yl) >= 11) { g.font = "bold 11px system-ui, sans-serif"; axTxt(Math.round(avgFirst.m), ya, C.avg, false); g.font = "11px system-ui, sans-serif"; } } }
-  /* 2.9.3: SpO2 blau, Skala rechts außen 70 bis 100 %, gestrichelt 90 %, Dreieck unter 70 % */
-  if (oxOn) { const blue = night ? "#58a6ff" : "#1565c0", YS = v => PH.y + PH.h - (Math.max(70, Math.min(100, v)) - 70) / 30 * PH.h;
-    g.save(); g.beginPath(); g.rect(PH.x, PH.y, PH.w, PH.h); g.clip(); hline(PH, YS(90), blue, [5, 4]); g.strokeStyle = blue; g.lineWidth = 2; g.beginPath(); let on = false, low = [];
-    for (let k = 0; k < oxLive.t.length; k++) { const tt = oxLive.t[k], v = oxLive.s[k]; if (tt < t0 - 2000 || !Number.isFinite(v)) { on = false; continue; } const x = X(tt), yy = YS(v); if (v < 70) low.push([x, v]); if (on && tt - oxLive.t[k - 1] > 3000) on = false; on ? g.lineTo(x, yy) : g.moveTo(x, yy); on = true; }
-    g.stroke(); g.lineWidth = 1; g.fillStyle = blue; low.filter((p, i) => !i || p[0] - low[i - 1][0] > 40).forEach(([x, v]) => { const yb = PH.y + PH.h; g.beginPath(); g.moveTo(x - 5, yb - 9); g.lineTo(x + 5, yb - 9); g.lineTo(x, yb - 1); g.fill(); g.font = "10px system-ui, sans-serif"; g.textAlign = "center"; g.fillText(v + " %", x, yb - 12); });
-    g.restore(); g.font = "10px system-ui, sans-serif"; g.fillStyle = blue; g.textAlign = "left"; [100, 90, 80, 70].forEach(v => g.fillText(v + (v === 100 ? " %" : ""), L + pw + 36, Math.min(PH.y + PH.h - 3, Math.max(PH.y + 9, YS(v) + 4)))); g.font = "11px system-ui, sans-serif"; }
-  lvLabel(g, noKontakt ? "Herz: kein Kontakt (Brustgurt anfeuchten oder anlegen)" : `Herz (${BT.quelle})` + (lab === 2 ? ": ms (Puls)" : lab === 1 ? ": Puls" : "") + (oxOn ? " · SpO₂ blau" : ""), L + 4, PH.y + 13, noKontakt ? C.zuck : C.fg, C.bg);
+  /* 3.1.0: Pulsankunft und Pulshöhe im Pulsfeld (SpO2 steht jetzt im Atemfeld) */
+  try { lvOxOverlay(g, C, X, PH, L, pw, t0, t1, now, H, B); } catch (e) {}
+  lvLabel(g, noKontakt ? "Herz: kein Kontakt (Brustgurt anfeuchten oder anlegen)" : `Herz (${BT.quelle})` + (lab === 2 ? ": ms (Puls)" : lab === 1 ? ": Puls" : "") + (lv.ox && lv.ox.t.length ? " · Pulsankunft ↕ · Pulshöhe ↕" : ""), L + 4, PH.y + 13, noKontakt ? C.zuck : C.fg, C.bg);
 
   /* 1.9.3: Bewegung wie im Betrachter: größter Ausschlag je 0,1 s, logarithmisch 10 bis 10.000 mg; Fuß grün, Brust grau.
      Nachts gelbe Linie beim Beginn von Aktivität am Fuß nach 10 s Ruhe (unter 15 mg), wenn in 3 s 30 mg erreicht werden (vorläufig, die Auswertung entscheidet). */
@@ -6928,7 +7033,8 @@ function lvDraw(force) {
       for (let j = 0; j < ks.length; j++) { const tt = ks[j] * 100; if (FB.get(ks[j]) < 15) continue;
         if (tt - lastAct >= 10000) { let pk = 0; for (let q = j; q < ks.length && ks[q] * 100 < tt + 3000; q++) pk = Math.max(pk, FB.get(ks[q])); if (pk >= 30) zuck.push(tt); }
         lastAct = tt; } }
-    lvLabel(g, "Bewegung in mg, logarithmisch: Fuß (grün), Brust (grau)" + (lvF.t.length ? "" : ", Fuß: keine Daten"), L + 4, PB.y + 11, C.fg, C.bg); }
+    lvLabel(g, "Bewegung in mg, logarithmisch: Fuß (violett), Brust (grau) · Muskel µV · QNR ↕" + (lvF.t.length ? "" : ", Fuß: keine Daten"), L + 4, PB.y + 11, C.fg, C.bg); }
+  try { lvBewOverlay(g, C, X, PB, L, pw, t0, t1, now, beats, BT, H, B); } catch (e) {}
   g.strokeStyle = "#e0b000"; g.lineWidth = 1.5; zuck.forEach(t => { if (t < t0) return; const x = X(t); g.beginPath(); g.moveTo(x, PA.y); g.lineTo(x, PB.y + PB.h); g.stroke(); }); g.lineWidth = 1;
 
   /* 1.5: Atemhilfe, Linie bei jedem Wechsel über Atem und Puls */
@@ -6975,7 +7081,8 @@ function lvDraw(force) {
   let brl = [], bq = "";
   if (belt) { brl = belt.list.filter(b => b.te > now - 60000).map(b => b.dauer); bq = "Gurt"; }
   const md = brl.length >= 2 ? brl.slice().sort((x, y) => x - y)[brl.length >> 1] : null;
-  $("lvnum").innerHTML = `<span><b>${noKontakt ? "kein Kontakt" : puls ?? "–"}</b> Puls</span><span><b>${m10 ? Math.round(m10.hi - m10.lo) : "–"}</b> Spannweite</span><span><b>${rm ?? "–"}</b> ms RMSSD (1 min)</span><span><b>${md ? (60 / md).toFixed(1).replace(".", ",") : "–"}</b> Atemzüge/min${bq ? " (" + bq + ")" : ""}</span>` + (GL.on ? `<span><b style="color:#b00020">Gurt locker</b> ${GL.v === null ? "" : GL.v.toFixed(1).replace(".", ",") + " N"}</span>` : "");
+  { const N = lv.nums || {}, f1 = v => v === null || v === undefined || !Number.isFinite(v) ? "–" : v.toFixed(1).replace(".", ","), f0 = v => v === null || v === undefined || !Number.isFinite(v) ? "–" : String(Math.round(v));
+    $("lvnum").innerHTML = `<span><b>${noKontakt ? "kein Kontakt" : puls ?? "–"}</b> Puls</span><span><b>${rm ?? "–"}</b> ms RMSSD</span><span><b>${md ? (60 / md).toFixed(1).replace(".", ",") : "–"}</b> Atemzüge/min</span><span style="color:${C.pa}"><b>${f0(N.pa)}</b> ms Pulsankunft</span><span style="color:${C.ph}"><b>${f0(N.ph)}</b> % Pulshöhe</span><span style="color:${C.sp}"><b>${f0(N.sp)}</b> % SpO2</span><span style="color:${C.pi}"><b>${f1(N.pi)}</b> % PI</span><span style="color:${C.qnr}"><b>${f1(N.qnr)}</b> QNR /min</span>` + (GL.on ? `<span><b style="color:#b00020">Gurt locker</b> ${GL.v === null ? "" : GL.v.toFixed(1).replace(".", ",") + " N"}</span>` : ""); }
 }
 
 function v131Start() {
@@ -7383,6 +7490,7 @@ function drawOverview() {
   c.restore();
   legend("legTop", [[bvLine() === "px" ? "#2a78d6" : "#1e3a8a", bvLine() === "px" ? "Puls, Mittel je Bildpunkt (Linie)" : `Puls, gleitender Schnitt ${bvLine()} s (Linie)`], ["#111", "gestrichelt: gleitender Schnitt 300 s"], ["rgba(42,120,214,.35)", "Spannweite: kleinster bis größter Schlag in 10 s (Fläche)"], ["#eb6834", "Temperatur (Linie) und WBGT geschätzt (gestrichelt)"], ...(hOn ? [["#1baa7a", "Höhe gegenüber dem Beginn aus dem Luftdruck, m"]] : []), ...(lageSeg().length ? [...new Set(lageSeg().map(g => g.l))].map(l => [LAGE_COL[l], "Lage " + l]) : []), ...(stateSeg().length ? [[ZST_COL.Schlaf, "Band ganz unten: Schlaf (geschätzt)"], [ZST_COL.wach, "Band ganz unten: wach (geschätzt)"], ["#111", "Strich am Lageband: Lagewechsel (lang), Nachrücken (kurz), sobald die Ereignisliste offen war"]] : []), ...(J && J.nacht ? [["#e0b000", "Strich gelb: gültige Zuckung"], ["#bbb", "Strich grau: Zuckung ungültig oder nicht gezählt, Umdrehen"], ["#7c3aed", "Strich violett: Pulsanstieg ohne Zuckung, dick: kleine Zuckung (Fuß 15 mg bis Schwelle)"]] : []), ...[...new Set(acts.map(a => a.name))].map(n => [acol(n), n])]);
   if ($("eCard") && $("eCard").style.display !== "none" && EV.S2 !== S) setTimeout(renderEv, 0); /* 2.9 */
+  if ($("mitCard") && $("mitCard").style.display !== "none") setTimeout(() => { MIT.key = null; mitDraw(); }, 0); /* 3.1.0 */
 }
 $("ov").addEventListener("click", ev => {
   if (ovDragged) { ovDragged = false; return; }
@@ -7446,10 +7554,116 @@ function kipAll() {
   const w = new Float32Array(n); for (let k = 0; k < n; k++) w[k] = v[0] * ch[0][k] + v[1] * ch[1][k] + v[2] * ch[2][k];
   S.kipW = { t: B.t, w }; return S.kipW;
 }
+/* ===== 3.1.0: feste Farben je Größe (Tag), gleich in Großaufnahme und "Gemittelt" ===== */
+const VCOL = { puls: "#e8592c", pa: "#1565c0", ph: "#b8860b", pi: "#c2185b", sp: "#00838f", mus: "#558b2f", qnr: "#d32f2f", atem: "#2d6a4f", fuss: "#7b3fbf" };
+function vsFin(x) { return x !== null && x !== undefined && Number.isFinite(x); }
+/* Pulsankunft und Pulshöhe je Schlag im Pulsfeld; Ausreißer der Pulsankunft durch Median über 3 Schläge geglättet */
+function vsOxOverlay(c, X, a, b, L, W, y0, y1) {
+  const sc = J.schlaege || {}, PA = sc.pulsankunft_ms, PH = sc.pulshoehe_rel; if (!S || !S.bt) return; const j0 = lb(S.bt, a), j1 = lb(S.bt, b);
+  const paOk = k => { const x = PA[k]; return vsFin(x) && x > 150 && x < 600 ? x : null; };
+  const line = (val, Y, col, lw, dash) => { c.strokeStyle = col; c.lineWidth = lw; c.setLineDash(dash || []); c.beginPath(); let on = false, last = -1e12;
+    for (let k = j0; k < j1; k++) { const v = val(k); if (v === null) { on = false; continue; } const x = X(S.bt[k]), y = Y(v); if (on && S.bt[k] - last > 4000) on = false; on ? c.lineTo(x, y) : c.moveTo(x, y); on = true; last = S.bt[k]; }
+    c.stroke(); c.setLineDash([]); c.lineWidth = 1; };
+  c.font = "10px system-ui, sans-serif"; c.textAlign = "left";
+  if (PA) { const v = []; for (let k = j0; k < j1; k++) { const x = paOk(k); if (x !== null) v.push(x); }
+    if (v.length >= 3) { v.sort((p, q) => p - q); let lo = Math.floor(v[Math.floor(v.length * 0.02)] / 10) * 10 - 10, hi = Math.ceil(v[Math.min(v.length - 1, Math.floor(v.length * 0.98))] / 10) * 10 + 10; if (hi - lo < 40) { const m = (hi + lo) / 2; lo = m - 20; hi = m + 20; }
+      const Y = x => y0 + (x - lo) / (hi - lo) * (y1 - y0);
+      const md3 = k => { const w = []; for (let q = k - 1; q <= k + 1; q++) if (q >= 0) { const x = paOk(q); if (x !== null) w.push(x); } if (paOk(k) === null) return null; w.sort((p, q) => p - q); return w[w.length >> 1]; };
+      line(md3, Y, VCOL.pa, 1.8); c.fillStyle = VCOL.pa; const st = hi - lo > 80 ? 20 : 10;
+      for (let x = Math.ceil(lo / st) * st; x <= hi; x += st) { const yy = Y(x); if (yy > y0 + 12 && yy < y1 - 4) c.fillText(String(x), L + W + 36, yy + 4); }
+      c.fillText("PA↕", L + W + 36, y0 + 8); } }
+  if (PH) { const Y = x => y0 + (Math.max(30, Math.min(150, x)) - 30) / 120 * (y1 - y0);
+    if (PH.slice(j0, j1).some(vsFin)) { line(k => vsFin(PH[k]) ? PH[k] * 100 : null, Y, VCOL.ph, 1.4, [4, 3]); c.fillStyle = VCOL.ph;
+      [50, 75, 100, 125].forEach(x => c.fillText(String(x), L + W + 70, Y(x) + 4)); c.fillText("PH%↕", L + W + 70, y0 + 8); } }
+  c.font = "11px system-ui, sans-serif"; }
+/* QNR je Schlag: RMSSD · 60000 / mittlerer Abstand² über 30 s; nur bestätigte Schläge ohne Bewegung über 25 mg (Fuß oder Brust) in ±2 s */
+function vsQnr() {
+  if (!S || !S.bt) return null; if (S.qnr) return S.qnr; const n = S.bt.length, q = new Float32Array(n).fill(NaN), use = new Uint8Array(n);
+  const F = S.st && S.st.f, B = S.st && S.st.b;
+  const moved = t => { if (F && F.t) for (let k = lb(F.t, t - 2000); k < F.t.length && F.t[k] < t + 2000; k++) if (F.aus[k] > 25) return true; if (B && B.t && B.md) for (let k = lb(B.t, t - 2000); k < B.t.length && B.t[k] < t + 2000; k++) if (B.md[k] > 25) return true; return false; };
+  for (let i = 0; i < n; i++) use[i] = S.ok[i] && !moved(S.bt[i]) ? 1 : 0;
+  let a = 0; for (let i = 0; i < n; i++) { while (S.bt[a] < S.bt[i] - 30000) a++; let s2 = 0, nd = 0, sr = 0, nr = 0;
+    for (let k = a; k <= i; k++) { if (!use[k]) continue; sr += S.rr[k]; nr++; if (k > a && use[k - 1]) { const d = S.rr[k] - S.rr[k - 1]; s2 += d * d; nd++; } }
+    if (nd >= 8) { const m = sr / nr; q[i] = Math.sqrt(s2 / nd) * 60000 / (m * m); } }
+  return S.qnr = q; }
+function vsBewOverlay(c, X, a, b, L, W, y0, y1) {
+  if (!S || !S.bt) return; const sc = J.schlaege || {}, SU = sc.stoer_uV, j0 = lb(S.bt, a), j1 = lb(S.bt, b); c.font = "10px system-ui, sans-serif"; c.textAlign = "left";
+  if (SU && SU.slice(j0, j1).some(vsFin)) { const Y = v => y1 - Math.max(0, Math.min(8, v)) / 8 * (y1 - y0); c.strokeStyle = VCOL.mus; c.lineWidth = 1.4; c.beginPath(); let on = false, py = 0;
+    for (let k = j0; k < j1; k++) { const v = SU[k]; if (!vsFin(v)) { on = false; continue; } const x = X(S.bt[k]), y = Y(v); if (on) { c.lineTo(x, py); c.lineTo(x, y); } else c.moveTo(x, y); py = y; on = true; } c.stroke(); c.lineWidth = 1;
+    c.fillStyle = VCOL.mus; [2, 4, 6].forEach(v => { const yy = Y(v); if (yy > y0 + 10 && yy < y1 - 4) c.fillText(String(v), L + W + 36, yy + 4); }); c.fillText("µV", L + W + 36, y0 + 8); }
+  const Q = vsQnr(); if (Q) { const Y = v => y0 + Math.max(0, Math.min(16, v)) / 16 * (y1 - y0); let any = false; c.strokeStyle = VCOL.qnr; c.lineWidth = 1.6; c.beginPath(); let on = false;
+    for (let k = j0; k < j1; k++) { const v = Q[k]; if (!Number.isFinite(v)) { on = false; continue; } any = true; const x = X(S.bt[k]), y = Y(v); on ? c.lineTo(x, y) : c.moveTo(x, y); on = true; } c.stroke(); c.lineWidth = 1;
+    if (any) { c.fillStyle = VCOL.qnr; [4, 8, 12].forEach(v => { const yy = Y(v); if (yy > y0 + 10 && yy < y1 - 4) c.fillText(String(v), L + W + 70, yy + 4); }); c.fillText("QNR↕", L + W + 70, y0 + 8); } }
+  c.font = "11px system-ui, sans-serif"; }
+
+/* ===== 3.1.0: Ansicht "Gemittelt": alle Ereignisse einer Art übereinander, −20 bis +30 s ===== */
+const MIT = { key: null, sel: null, res: null };
+const MIT_G = (() => { const g = []; for (let x = -20; x <= 30.001; x += 0.5) g.push(Math.round(x * 10) / 10); return g; })();
+function mitKeyOf(x) { return x.grp === "prot" ? (x.art + ": " + String(x.info || "").replace(/\s*\(Uhr\)\s*$/, "").slice(0, 40)) : x.art; }
+function mitEvents() { const L = evBase(), m = new Map(); L.forEach(x => { const k = mitKeyOf(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); }); return m; }
+function mitFill() { const sel = $("mitArt"); if (!sel || !S) return; const m = mitEvents(), keys = [...m.keys()].filter(k => m.get(k).length >= 2).sort((p, q) => m.get(q).length - m.get(p).length);
+  const cur = sel.value; sel.innerHTML = keys.map(k => `<option value="${bvEsc(k)}">${bvEsc(k)} (${m.get(k).length})</option>`).join("");
+  if (keys.includes(cur)) sel.value = cur; else if (keys.includes("Zuckung")) sel.value = "Zuckung"; MIT.key = sel.value || null; }
+/* Werte je Ereignis auf dem Raster (Wert des letzten Schlags oder Messwerts davor, Lücken über 3 s leer) */
+function mitTrack(T, V, t0, conv) { const out = new Array(MIT_G.length).fill(NaN); if (!T || !V || !T.length) return out; let k = lb(T, t0 - 25000);
+  for (let i = 0; i < MIT_G.length; i++) { const g = t0 + MIT_G[i] * 1000; while (k < T.length && T[k] <= g) k++; let j = k - 1; while (j >= 0 && !vsFin(V[j])) { if (g - T[j] > 3000) { j = -1; break; } j--; } if (j >= 0 && g - T[j] <= 3000) out[i] = conv ? conv(V[j], j) : V[j]; } return out; }
+function mitBelt(t0) { const out = new Array(MIT_G.length).fill(NaN), R = S.rb; if (!R || !R.t || R.t.length < 50) return out;
+  for (let i = 0; i < MIT_G.length; i++) { const g = t0 + MIT_G[i] * 1000; let lo = Infinity, hi = -Infinity, n = 0; for (let k = lb(R.t, g - 2500); k < R.t.length && R.t[k] < g + 2500; k++) { const v = R.f[k]; if (!Number.isFinite(v)) continue; if (v < lo) lo = v; if (v > hi) hi = v; n++; } if (n >= 20) out[i] = hi - lo; } return out; }
+const MIT_SP = [["hr", "Puls", "1/min", 1, false, "puls"], ["pa", "Pulsankunft", "ms", -1, false, "pa"], ["ph", "Pulshöhe", "%", -1, true, "ph"], ["pi", "PI (Gerät, spät)", "%", -1, true, "pi"], ["mus", "Muskelspannung EKG (Mittel)", "µV", 1, false, "mus"], ["ba", "Atemtiefe (Gurt)", "%", 1, true, "atem"], ["sp", "SpO2 (Mittel)", "%", -1, false, "sp"]];
+function mitCompute(list) {
+  const sc = J.schlaege || {}, o = J.oxi || {}, okHr = S.bt ? Array.from(S.bpm, (v, i) => S.ok[i] ? v : NaN) : null;
+  const tr = { hr: [], pa: [], ph: [], pi: [], mus: [], ba: [], sp: [] };
+  list.forEach(x => { const t0 = x.t;
+    tr.hr.push(mitTrack(S.bt, okHr, t0)); tr.pa.push(mitTrack(S.bt, sc.pulsankunft_ms || null, t0, v => v > 150 && v < 600 ? v : NaN));
+    tr.ph.push(mitTrack(S.bt, sc.pulshoehe_rel || null, t0)); tr.pi.push(mitTrack(o.t, o.pi || null, t0)); tr.mus.push(mitTrack(S.bt, sc.stoer_uV || null, t0));
+    tr.ba.push(mitBelt(t0)); tr.sp.push(mitTrack(o.t, o.spo2 || null, t0)); });
+  const ib = MIT_G.map((g, i) => g >= -15 && g <= -5 ? i : -1).filter(i => i >= 0), res = {};
+  for (const [key, , , sg, rel] of MIT_SP) { const D = [];
+    tr[key].forEach(row => { const bv = ib.map(i => row[i]).filter(Number.isFinite); if (bv.length < 3) return; const b0 = bv.reduce((s, v) => s + v, 0) / bv.length; if (rel && !(b0 > 0)) return; D.push(row.map(v => Number.isFinite(v) ? (rel ? (v / b0 - 1) * 100 : v - b0) : NaN)); });
+    if (D.length < 2) { res[key] = null; continue; }
+    const useMean = key === "mus" || key === "sp", stat = rows => MIT_G.map((_, i) => { const v = []; rows.forEach(r => { if (Number.isFinite(r[i])) v.push(r[i]); }); if (v.length < 2) return NaN; if (useMean) return v.reduce((s, x) => s + x, 0) / v.length; v.sort((p, q) => p - q); return v[v.length >> 1]; });
+    const med = stat(D), BS = []; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let r = 0; r < 150; r++) BS.push(stat(D.map(() => D[Math.floor(rnd() * D.length)])));
+    const lo = MIT_G.map((_, i) => { const v = BS.map(b => b[i]).filter(Number.isFinite).sort((p, q) => p - q); return v.length ? v[Math.floor(v.length * 0.025)] : NaN; });
+    const hi = MIT_G.map((_, i) => { const v = BS.map(b => b[i]).filter(Number.isFinite).sort((p, q) => p - q); return v.length ? v[Math.min(v.length - 1, Math.floor(v.length * 0.975))] : NaN; });
+    let on = null; for (let i = 0; i < MIT_G.length; i++) { if (MIT_G[i] < -10) continue; const okk = j => sg > 0 ? lo[j] > 0 : hi[j] < 0; if (okk(i) && okk(i + 1) && okk(i + 2)) { on = MIT_G[i]; break; } }
+    let pk = -1, pv = -Infinity; for (let i = 0; i < MIT_G.length; i++) if (MIT_G[i] >= -5 && Number.isFinite(med[i]) && med[i] * sg > pv) { pv = med[i] * sg; pk = i; }
+    res[key] = { n: D.length, med, lo, hi, on, pk: pk >= 0 ? MIT_G[pk] : null, pv: pk >= 0 ? med[pk] : null }; }
+  return res; }
+function mitDraw() {
+  const card = $("mitCard"); if (!card || card.style.display === "none" || !S) return; mitFill(); const m = mitEvents(); let list = (m.get(MIT.key) || []).slice();
+  if ($("mitEinz").checked) list = list.filter((x, i, A) => !A.some(y => y !== x && Math.abs(y.t - x.t) < 20000));
+  list = list.filter(x => x.t > 20000 && x.t < S.tEnd - 30000); MIT.sel = list;
+  const cv = $("mit"); cv._h = 7 * 118 + 40; const { c, w, h } = ctxOf(cv); c.clearRect(0, 0, w, h);
+  if (list.length < 2) { c.fillStyle = "#555"; c.fillText("Zu wenige Ereignisse dieser Art (mindestens 2, mit 20 s davor und 30 s danach).", 10, 30); $("mitTab").innerHTML = ""; $("mitInfo").textContent = ""; return; }
+  const R = MIT.res = mitCompute(list), L = 46, Rm = 10, W = w - L - Rm, X = g => L + (g + 20) / 50 * W;
+  $("mitInfo").textContent = `${list.length} Ereignisse · Linie = Median (Muskel und SpO2: Mittel) · Band = 95 % · gepunktet = Beginn · ↕ = Achse umgekehrt, oben = mehr Sympathikus`;
+  MIT_SP.forEach(([key, name, unit, sg, rel, col], r) => { const y0 = 18 + r * 118, y1 = y0 + 92, q = R[key]; c.fillStyle = "#333"; c.font = "bold 11px system-ui, sans-serif"; c.textAlign = "left";
+    c.fillText(`${name} ${rel ? "%" : unit} gegen vorher${sg < 0 ? " ↕" : ""}`, L, y0 - 4); c.font = "11px system-ui, sans-serif";
+    c.strokeStyle = "#ddd"; c.strokeRect(L, y0, W, y1 - y0);
+    if (!q) { c.fillStyle = "#999"; c.fillText("keine Daten", L + 6, y0 + 20); return; }
+    let mn = Infinity, mx = -Infinity; q.lo.concat(q.hi, q.med).forEach(v => { if (Number.isFinite(v)) { if (v < mn) mn = v; if (v > mx) mx = v; } }); if (!(mx > mn)) { mn -= 1; mx += 1; } const pad = (mx - mn) * 0.08; mn -= pad; mx += pad;
+    const Y = v => sg < 0 ? y0 + (v - mn) / (mx - mn) * (y1 - y0) : y1 - (v - mn) / (mx - mn) * (y1 - y0);
+    c.strokeStyle = "#aaa"; c.beginPath(); c.moveTo(L, Y(0)); c.lineTo(L + W, Y(0)); c.stroke(); c.strokeStyle = "#b0413e"; c.beginPath(); c.moveTo(X(0), y0); c.lineTo(X(0), y1); c.stroke();
+    c.fillStyle = VCOL[col] + "33"; c.beginPath(); let st = false; MIT_G.forEach((g, i) => { if (!Number.isFinite(q.hi[i])) return; st ? c.lineTo(X(g), Y(q.hi[i])) : c.moveTo(X(g), Y(q.hi[i])); st = true; });
+    for (let i = MIT_G.length - 1; i >= 0; i--) if (Number.isFinite(q.lo[i])) c.lineTo(X(MIT_G[i]), Y(q.lo[i])); c.closePath(); c.fill();
+    c.strokeStyle = VCOL[col]; c.lineWidth = 1.8; c.beginPath(); st = false; MIT_G.forEach((g, i) => { if (!Number.isFinite(q.med[i])) { st = false; return; } st ? c.lineTo(X(g), Y(q.med[i])) : c.moveTo(X(g), Y(q.med[i])); st = true; }); c.stroke(); c.lineWidth = 1;
+    if (q.on !== null && q.on > -9.6) { c.strokeStyle = "#e07b39"; c.setLineDash([2, 3]); c.beginPath(); c.moveTo(X(q.on), y0); c.lineTo(X(q.on), y1); c.stroke(); c.setLineDash([]); }
+    c.fillStyle = "#666"; c.font = "10px system-ui, sans-serif"; c.textAlign = "right"; const fm = v => (Math.abs(v) >= 10 ? Math.round(v) : Math.round(v * 10) / 10).toString().replace(".", ",");
+    [mx - pad, 0, mn + pad].forEach(v => { const yy = Y(v); if (yy >= y0 + 4 && yy <= y1 - 2) c.fillText(fm(v), L - 3, yy + 4); });
+    if (r === MIT_SP.length - 1) { c.textAlign = "center"; [-20, -10, 0, 10, 20, 30].forEach(g => c.fillText(g + " s", X(g), y1 + 13)); }
+    c.textAlign = "left"; c.font = "11px system-ui, sans-serif"; });
+  const fx = v => v === null || !Number.isFinite(v) ? "–" : (Math.round(v * 10) / 10).toString().replace(".", ",");
+  $("mitTab").innerHTML = `<table><thead><tr><th>Größe</th><th>n</th><th>Beginn</th><th>Spitze</th><th>bei</th></tr></thead><tbody>` +
+    MIT_SP.map(([key, name, unit, , rel]) => { const q = R[key]; return `<tr><td>${name}</td><td>${q ? q.n : "–"}</td><td>${q && q.on !== null ? fx(q.on) + " s" : "–"}</td><td>${q ? fx(q.pv) + " " + (rel ? "%" : unit) : "–"}</td><td>${q && q.pk !== null ? fx(q.pk) + " s" : "–"}</td></tr>`; }).join("") + `</tbody></table>`;
+  $("mitList").innerHTML = list.map((x, i) => `<tr data-i="${i}"><td>${i + 1}</td><td>${hms(x.t)}</td><td>${bvEsc(x.info || "")}</td></tr>`).join("");
+  $("mitList").querySelectorAll("tr[data-i]").forEach(tr => tr.addEventListener("click", () => { const x = MIT.sel[+tr.dataset.i]; nSel = null; SPAN = 40000; sel = Math.max(0, x.t - 15000); drawAll(); $("detCard").scrollIntoView({ block: "start" }); }));
+}
+
 function drawDetail() {
   const cv = $("det"); const LY = S ? detLayout() : null; cv._h = LY ? LY.h : 520; const { c, w, h } = ctxOf(cv); c.clearRect(0, 0, w, h); if (!S || w < 80) return;
   const night = mode === "nacht" && nSel, span = night ? (+$("nSpan").value === 50 ? 50000 : 20000) : SPAN;
-  const a = night ? nSel.t - (span === 50000 ? 15000 : 5000) : sel, b = a + span, L = 40, R = (S.rb || (J.oxi && J.oxi.t && J.oxi.t.length)) ? 74 : 8, W = w - L - R /* 2.9.6: rechte Skalen wie in der Liveansicht */, X = t => L + (t - a) / span * W;
+  const a = night ? nSel.t - (span === 50000 ? 15000 : 5000) : sel, b = a + span, L = 40, R = 104, W = w - L - R /* 3.1.0: drei rechte Skalen (wie die Liveansicht) */, X = t => L + (t - a) / span * W;
   const showEkg = (night && $("nEkg").checked) || !!pfAt(a, a + span) || (ekgFullHas() && span <= EKGF.maxSpan);
   const hasRb = !!S.rb, P = LY.P, showKip = LY.kip;
   LAY = { P, a, b, span, L, W };
@@ -7506,21 +7720,23 @@ function drawDetail() {
   if (J.oxi && J.oxi.t && J.oxi.t.length) { const o = J.oxi, k0 = lb(o.t, a - 3000), k1 = lb(o.t, b + 3000), red = "#d32f2f", blue = "#1565c0";
     const curve = (arr, Yf, col, lw, low) => { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); let on = false;
       for (let k = k0; k < k1; k++) { const v = arr[k]; if (v === null || !Number.isFinite(v)) { on = false; continue; } const x = X(o.t[k]), y = Yf(v); if (low && v < 70) low.push([x, v]); if (on && o.t[k] - o.t[k - 1] > 3000) on = false; on ? c.lineTo(x, y) : c.moveTo(x, y); on = true; } c.stroke(); c.lineWidth = 1; };
-    if (o.pi) { const y0 = P.atem[0] + 8, y1 = P.atem[1], YP = v => y1 - Math.max(0, Math.min(20, v)) / 20 * (y1 - y0);
-      c.save(); c.beginPath(); c.rect(L, P.atem[0], W, y1 - P.atem[0]); c.clip(); curve(o.pi, YP, red, 1.6); c.restore();
-      c.font = "10px system-ui, sans-serif"; c.fillStyle = red; c.textAlign = "left"; [[20, y0 + 4], [10, YP(10) + 4], [0, y1 - 2]].forEach(([v, yy]) => c.fillText(v + " %", L + W + 36, yy)); c.font = "11px system-ui, sans-serif"; }
-    if (o.spo2) { const y0 = P.puls[0], y1 = P.puls[1], YS = v => y1 - (Math.max(70, Math.min(100, v)) - 70) / 30 * (y1 - y0), low = [];
+    if (o.pi) { const y0 = P.atem[0] + 8, y1 = P.atem[1], YP = v => y0 + Math.max(0, Math.min(20, v)) / 20 * (y1 - y0); /* 3.1.0: Achse umgekehrt */
+      c.save(); c.beginPath(); c.rect(L, P.atem[0], W, y1 - P.atem[0]); c.clip(); curve(o.pi, YP, VCOL.pi, 1.6); c.restore();
+      c.font = "10px system-ui, sans-serif"; c.fillStyle = VCOL.pi; c.textAlign = "left"; [[0, y0 + 4], [10, YP(10) + 4], [20, y1 - 2]].forEach(([v, yy]) => c.fillText(v + (v ? "" : " PI↕"), L + W + 36, yy)); c.font = "11px system-ui, sans-serif"; }
+    if (o.spo2) { const y0 = P.atem[0] + 8, y1 = P.atem[1], YS = v => y1 - (Math.max(70, Math.min(100, v)) - 70) / 30 * (y1 - y0), low = []; const blue = VCOL.sp; /* 3.1.0: SpO2 im Atemfeld */
       c.save(); c.beginPath(); c.rect(L, y0, W, y1 - y0); c.clip(); c.strokeStyle = blue; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(L, Math.round(YS(90)) + 0.5); c.lineTo(L + W, Math.round(YS(90)) + 0.5); c.stroke(); c.setLineDash([]);
-      curve(o.spo2, YS, blue, 2, low); c.fillStyle = blue; low.filter((p, i) => !i || p[0] - low[i - 1][0] > 40).forEach(([x, v]) => { c.beginPath(); c.moveTo(x - 5, y1 - 9); c.lineTo(x + 5, y1 - 9); c.lineTo(x, y1 - 1); c.fill(); c.font = "10px system-ui, sans-serif"; c.textAlign = "center"; c.fillText(v + " %", x, y1 - 12); });
-      c.restore(); c.font = "10px system-ui, sans-serif"; c.fillStyle = blue; c.textAlign = "left"; [100, 90, 80, 70].forEach(v => c.fillText(v + (v === 100 ? " %" : ""), L + W + 36, Math.min(y1 - 3, Math.max(y0 + 9, YS(v) + 4)))); c.font = "11px system-ui, sans-serif"; } }
+      c.setLineDash([5, 3]); curve(o.spo2, YS, blue, 1.6, low); c.setLineDash([]); c.fillStyle = blue; low.filter((p, i) => !i || p[0] - low[i - 1][0] > 40).forEach(([x, v]) => { c.beginPath(); c.moveTo(x - 5, y1 - 9); c.lineTo(x + 5, y1 - 9); c.lineTo(x, y1 - 1); c.fill(); c.font = "10px system-ui, sans-serif"; c.textAlign = "center"; c.fillText(v + " %", x, y1 - 12); });
+      c.restore(); c.font = "10px system-ui, sans-serif"; c.fillStyle = blue; c.textAlign = "left"; [100, 90, 80, 70].forEach(v => c.fillText(v + (v === 100 ? " SpO2" : ""), L + W + 70, Math.min(y1 - 3, Math.max(y0 + 9, YS(v) + 4)))); c.font = "11px system-ui, sans-serif"; } }
+  /* 3.1.0: Pulsankunft (blau) und Pulshöhe (gelb, gestrichelt) im Pulsfeld, beide Achsen umgekehrt: oben = mehr Sympathikus */
+  vsOxOverlay(c, X, a, b, L, W, P.puls[0], P.puls[1]);
   /* Bewegung */
-  const F = S.st.f, B = S.st.b; c.fillStyle = "#555"; c.fillText("Bewegung in mg, logarithmisch: Fuß (grün), Brust Stoß (grau)", L, P.bew[0] - 2);
+  const F = S.st.f, B = S.st.b; c.fillStyle = "#555"; c.fillText("Bewegung in mg, logarithmisch: Fuß (violett), Brust Stoß (grau) · Muskel µV (hellgrün) · QNR↕ (rot)", L, P.bew[0] - 2);
   { const f0 = lb(F.t, a), f1 = lb(F.t, b), g0 = lb(B.t, a), g1 = lb(B.t, b);
     /* 1.9.1: feste logarithmische Achse 10 bis 10.000 mg */
     const lg = v => (Math.log10(Math.max(10, Math.min(10000, v))) - 1) / 3, Y = v => P.bew[1] - lg(v) * (P.bew[1] - P.bew[0] - 6), bwid = Math.max(1, W / span * 100 - 0.5);
     c.strokeStyle = "#ececec"; c.lineWidth = 1; c.fillStyle = "#999"; [10, 100, 1000, 10000].forEach(v => { const y = Y(v); c.beginPath(); c.moveTo(L, y); c.lineTo(L + W, y); c.stroke(); c.fillText(v === 10000 ? "10 000" : String(v), 2, y + 4); });
     for (let k = g0; k < g1; k++) { c.fillStyle = "#999"; c.fillRect(X(B.t[k]), Y(B.md[k]), bwid, P.bew[1] - Y(B.md[k])); }
-    for (let k = f0; k < f1; k++) { c.fillStyle = "rgba(27,170,122,.85)"; c.fillRect(X(F.t[k]), Y(F.aus[k]), bwid, P.bew[1] - Y(F.aus[k])); }
+    for (let k = f0; k < f1; k++) { c.fillStyle = "rgba(123,63,191,.85)"; c.fillRect(X(F.t[k]), Y(F.aus[k]), bwid, P.bew[1] - Y(F.aus[k])); }
     /* Schwelle der Zuckung (aus der Auswertung, ab 1.9.1 in der Datei) */
     const thr = J.nacht && J.nacht.schwelle_mg; if (thr) { const y = Y(thr); c.strokeStyle = "rgba(198,40,40,.7)"; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(L, y); c.lineTo(L + W, y); c.stroke(); c.setLineDash([]); c.fillStyle = "rgba(198,40,40,.8)"; c.fillText(`Schwelle ${thr} mg`, L + W - 80, y - 3); }
     /* volle Auflösung: Fuß dunkelgrün, Brust dunkelgrau, als Linie über den 10-Hz-Säulen */
@@ -7530,6 +7746,7 @@ function drawDetail() {
       c.fillStyle = "rgba(6,95,70,.12)"; c.fillRect(X(Math.max(a, rw.start_ms)), P.bew[0], X(Math.min(b, rw.ende_ms)) - X(Math.max(a, rw.start_ms)), 4); });
 
     stepDraw(c, X, a, b, P.bew[1] + 1, 4); }
+  vsBewOverlay(c, X, a, b, L, W, P.bew[0], P.bew[1]); /* 3.1.0 */
   /* EKG */
   if (showEkg) { const FE = span <= EKGF.maxSpan ? ekgFullGet(a, b, () => { try { drawDetail(); } catch (e) {} }) : null, fw = (night && $("nEkg").checked && J.nacht ? ((J.nacht.fenster || []).find(f => f.nr === nSel.fenster) || (J.nacht.fenster || []).find(f => f.start_ms <= nSel.t && f.ende_ms >= nSel.t)) : null) || pfAt(a, b);
     if (FE && FE.t) { ekgAxisDraw(c, FE.t, FE.uV, 0, FE.t.length, X, P.ekg[0], P.ekg[1], { xl: L, xr: L + W, col: "#444", lw: 0.8 });
@@ -8620,6 +8837,11 @@ async function evCsv() {
 }
 $("mEreig").addEventListener("click", () => { const c = $("eCard"), on = c.style.display === "none"; /* 2.9: Liste ist von Anfang an sichtbar */ c.style.display = on ? "" : "none"; $("mEreig").classList.toggle("on", on); if (on) { renderEv(); drawOverview(); } });
 $("eFilt").addEventListener("change", renderEv);
+/* 3.1.0: Gemittelt */
+$("mMittel").addEventListener("click", () => { const c = $("mitCard"), on = c.style.display === "none"; c.style.display = on ? "" : "none"; $("mMittel").classList.toggle("on", on); if (on) { MIT.key = null; mitDraw(); } });
+$("mitArt").addEventListener("change", () => { MIT.key = $("mitArt").value; mitDraw(); });
+$("mitEinz").addEventListener("change", mitDraw);
+window.addEventListener("resize", () => { try { mitDraw(); } catch (e) {} });
 $("eCsv").addEventListener("click", evCsv);
 
 $("foto").addEventListener("click", fFoto);
@@ -8627,6 +8849,58 @@ $("fsend").addEventListener("click", fSend);
 window.vsFoto = fFoto; window.vsAusSend = fSend;
 
 })();
+</script>
+<script>
+/* ===== 3.1.0: Hauptansicht. Die Liveansicht ist immer an; alles andere liegt hinter ⚙ und ☰. ===== */
+function vmLand() { return window.matchMedia && window.matchMedia("(orientation: landscape) and (min-width: 640px)").matches; }
+function vmMenuOpen() { return document.getElementById("vmenu").style.display !== "none"; }
+function vmCanvasH() { if (!document.getElementById("vmain") || vmMenuOpen()) return 0; const ih = window.innerHeight || 700;
+  const rb = (document.getElementById("recbar") || {}).offsetHeight || 0; if (vmLand()) return Math.max(230, ih - rb - 84 - 44); return Math.max(300, Math.min(900, ih - rb - 450)); }
+function vmDevState(d) { const now = Date.now(), fresh = (t, s) => t && now - t < s * 1000;
+  try {
+    if (d === "h10") return !hrWanted ? "off" : fresh(hrLast, 10) ? "ok" : "wait";
+    if (d === "sense") return !vWanted ? "off" : fresh(vLast, 10) ? "ok" : "wait";
+    if (d === "gurt") return !rbHas() && !rbWanted ? "off" : rbLive.t.length && fresh(rbLive.t[rbLive.t.length - 1], 10) ? "ok" : "wait";
+    if (d === "oxy") return !oxWanted ? "off" : fresh(oxLastT, 10) ? "ok" : "wait";
+    if (d === "uhr") return !bgWanted ? "off" : bgDev && bgDev.gatt && bgDev.gatt.connected ? "ok" : "wait";
+    if (d === "temp") { const any = !!tpDev || !!tp2Dev || ruWanted; if (!any) return "off"; if (ruWanted && !fresh(ruLast, 120)) return "wait"; return "ok"; }
+  } catch (e) {} return "off"; }
+const VM_DEV = { h10: ["hrconnect", "hrstatus"], sense: ["vconnect", "vstatus"], gurt: ["rbconnect", "rbstatus"], oxy: ["oxconnect", "oxstatus"], uhr: ["bgconnect", "bgstatus"], temp: [null, "tpstatus"] };
+function vmShowMenu(on, target) { const m = document.getElementById("vmenu"), v = document.getElementById("vmain"); m.style.display = on ? "" : "none"; v.style.display = on ? "none" : "";
+  document.body.classList.toggle("vmq", !on); try { lv.spanSet = true; lvDraw(true); } catch (e) {}
+  if (on && target) { const el = document.getElementById(target); if (el) { const fs = el.closest("fieldset") || el; setTimeout(() => fs.scrollIntoView({ block: "start" }), 30); } } else if (on) window.scrollTo(0, 0); else window.scrollTo(0, 0); }
+function vmTick() {
+  const night = typeof vsNight === "function" && vsNight(), v = document.getElementById("vmain"); v.className = night ? "night" : "day";
+  const now = new Date(); document.getElementById("vmClock").textContent = `· ${night ? "Nacht" : "Tag"} · ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
+  document.querySelectorAll("#vmDev button").forEach(b => { const st = vmDevState(b.dataset.d); b.classList.remove("ok", "wait", "off"); b.classList.add(st); });
+  const M = $("master"), R = $("vmRec"), act = typeof anyActive === "function" && anyActive(); const mt = M.textContent || "Aufzeichnung"; R.textContent = /Wirklich|Klopfen|Atemz/.test(mt) ? mt : act ? "■ " + mt.split(" · ")[0] : "● " + mt.split(" · ")[0]; R.disabled = M.disabled; R.classList.toggle("on", act);
+  const P = $("vmPhase"); P.textContent = $("vsphase").textContent.replace(/\s*\(.*\)\s*$/, "") + (night ? " ☾" : ""); P.classList.toggle("nightsw", night);
+  const Se = $("vmSes"); Se.textContent = $("sesbtn").textContent.replace(/\s*\(.*\)\s*$/, ""); Se.disabled = $("sesbtn").disabled;
+  const zt = typeof wkZeit === "function" ? wkZeit() : null, W = $("vmWk"); W.textContent = typeof wk !== "undefined" && wk.active ? (wk.ringing ? "Wecker klingelt" : `Wecker ruht bis ${hhmm(wk.snoozeUntil)}`) : $("wkon").checked && zt ? `Wecker ${zt}` : "Wecker aus";
+  $("vmCal").disabled = $("lvcal").disabled; $("vmSpan").textContent = (lv.span || 60) + " s";
+  const wl = $("wklive"); if (wl && wl.parentNode !== document.getElementById("vmNum")) document.getElementById("vmNum").insertBefore(wl, document.getElementById("vmNum").firstChild); }
+function vmInit() {
+  if (window.__vmDone) return; window.__vmDone = true;
+  const menu = document.getElementById("vmenu"), keep = new Set(["recbar", "dirwarn", "vmain", "vmenu", "vsbar", "bar", "blackout"]);
+  [...document.body.children].forEach(el => { if (el === menu || keep.has(el.id) || el.tagName === "SCRIPT") return; let fixed = false; try { fixed = getComputedStyle(el).position === "fixed"; } catch (e) {} if (fixed) return; menu.appendChild(el); });
+  /* Liveansicht in die Hauptansicht holen */
+  const live = document.getElementById("vmLive"); live.appendChild($("lvcv")); live.appendChild($("lvekg")); document.getElementById("vmNum").appendChild($("lvnum"));
+  $("lvon").style.display = "none"; $("lvfull").style.display = "none";
+  { const h = document.querySelector("#livefs .hint"); if (h) h.textContent = "Die Liveansicht ist ab 3.1.0 die Hauptansicht (oben). Hier bleiben Zeitspanne und Kalibrieren. Antippen der Kurven hält das Bild an, die Aufnahme läuft weiter."; }
+  lv.on = true; try { lvShow(); } catch (e) {}
+  document.querySelectorAll("#vmDev button").forEach(b => b.addEventListener("click", () => { const d = b.dataset.d, st = vmDevState(d), [cb, stEl] = VM_DEV[d];
+    if (st === "off" && cb && $(cb) && !$(cb).disabled) { $(cb).click(); return; } /* requestDevice im selben Tipp */
+    vmShowMenu(true, stEl); }));
+  $("vmMenu").addEventListener("click", () => vmShowMenu(true)); $("vmCfg").addEventListener("click", () => vmShowMenu(true, "vsphase")); $("vmBack").addEventListener("click", () => vmShowMenu(false));
+  $("vmRec").addEventListener("click", () => $("master").click()); $("vmPhase").addEventListener("click", () => $("vsphase").click()); $("vmSes").addEventListener("click", () => $("sesbtn").click());
+  $("vmWk").addEventListener("click", () => { vmShowMenu(true, "wkzeit"); setTimeout(() => { try { $("wkzeit").focus(); } catch (e) {} }, 60); });
+  $("vmMark").addEventListener("click", () => { try { marker("Marker (Handy)"); if (typeof flush === "function") flush(); $("vmMark").textContent = "✓ Marker"; setTimeout(() => $("vmMark").textContent = "Marker", 1500); } catch (e) {} });
+  $("vmNote").addEventListener("click", () => { try { $("barnote").focus(); } catch (e) {} }); $("vmFoto").addEventListener("click", () => $("barfoto").click());
+  $("vmCal").addEventListener("click", () => $("lvcal").click()); $("vmBlack").addEventListener("click", () => $("blackbtn").click());
+  $("vmSpan").addEventListener("click", () => { const L = [30, 60, 120], n = L[(L.indexOf(lv.span) + 1) % L.length] || 60, b = document.querySelector(`#lvspan button[data-s="${n}"]`); if (b) b.click(); vmTick(); });
+  window.addEventListener("resize", () => { try { lvDraw(true); } catch (e) {} });
+  document.body.classList.add("vmq"); vmTick(); setInterval(vmTick, 1000); try { lvDraw(true); } catch (e) {} }
+if (document.readyState === "complete") setTimeout(vmInit, 0); else window.addEventListener("load", () => setTimeout(vmInit, 0));
 </script>
 </body>
 </html>
