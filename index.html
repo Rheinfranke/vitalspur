@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vitalspur 3.1.1</title>
+<title>Vitalspur 3.1.2.1</title>
 <style>
   body { font-family: system-ui, sans-serif; max-width: 680px; margin: 1.5rem auto; padding: 0 1rem; color: #222; background: #fafaf7; line-height: 1.5; }
   h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.2rem; }
@@ -130,7 +130,7 @@ details.legbox > summary { font-size: 12px; color: #666; cursor: pointer; }
 #vmNum #lvnum span { display: flex; flex-direction: column; line-height: 1.15; } #vmNum #lvnum b { font-size: 1.35rem; }
 #vmBig { display: grid; grid-template-columns: repeat(4, 1fr); gap: .3rem; margin-top: .3rem; } #vmBig button { margin: 0; padding: .45rem .2rem; font-size: .9rem; line-height: 1.2; }
 #vmSmall { display: grid; grid-template-columns: repeat(6, 1fr); gap: .3rem; margin-top: .3rem; } #vmSmall button { margin: 0; padding: .35rem .1rem; font-size: .8rem; }
-#vmBig #vmRec.on { background: #8b1d1d !important; color: #fff !important; border-color: #8b1d1d !important; } #vmBig #vmPhase.nightsw { background: #1f3a5f !important; color: #fff !important; }
+#vmBig #vmRec.on { background: #8b1d1d !important; color: #fff !important; border-color: #8b1d1d !important; } #vmBig #vmPhase.nightsw { background: #000 !important; color: #f0f3f6 !important; border: 2px solid #c9d1d9 !important; } #vmBig #vmPhase.daysw { background: #8fd0ff !important; color: #0d1117 !important; border: 2px solid #8fd0ff !important; } /* 3.1.2: Punkt 97 */
 #vmLive #lvcv { touch-action: manipulation; } #vmLive #lvekg { height: 96px !important; }
 #vmenu > #vmBack { position: sticky; top: 4.6rem; z-index: 9; }
 /* 3.1.1 */
@@ -171,7 +171,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="recbar" class="off">● Aufzeichnung gestoppt</div>
 <div id="dirwarn">Speicherordner nicht freigegeben. Die Daten bleiben im Gerätespeicher, bis der Ordner wieder freigegeben ist.<br><button id="dirbtn">Ordner freigeben</button></div>
 <div id="vmain" class="day">
-  <div id="vmHead"><b id="vmTitle">Vitalspur 3.1.1</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
+  <div id="vmHead"><b id="vmTitle">Vitalspur 3.1.2.1</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
   <div id="vmDev"><button data-d="h10"><i>●</i>H10</button><button data-d="sense"><i>●</i>Sense</button><button data-d="gurt"><i>●</i>Atem</button><button data-d="oxy"><i>●</i>Oxy</button><button data-d="uhr"><i>●</i>Uhr</button><button data-d="temp"><i>●</i>Temp</button></div>
   <div id="vmInfo"></div>
   <div id="vmNoteBox"></div>
@@ -184,7 +184,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="vmPop"><div id="vmPopIn"></div></div>
 <div id="vmenu" style="display:none">
 <button id="vmBack">◀ Zur Hauptansicht</button>
-<h1>Vitalspur 3.1.1</h1>
+<h1>Vitalspur 3.1.2.1</h1>
 <div id="verbanner"></div>
 <div class="hint">Herz, Atmung, Bewegung, Klang und Musik mit derselben Uhr, für Tag und Nacht. Die App schreibt alle 5 Minuten in den Speicherordner.</div>
 
@@ -365,7 +365,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
   <div id="acts"></div>
   <input type="text" id="ownact" placeholder="Eigene Tätigkeit, z. B. Gartenarbeit" maxlength="40"> <button id="ownadd">Hinzufügen</button> <button id="owndel" disabled>Gewählte eigene entfernen</button>
   <div class="hint">Session: erst die Tätigkeit antippen, dann starten. Die Tätigkeit gilt bis zum Stoppen der Session. Beim Stoppen erst klopfen (H10 und Sense), dann fünf tiefe Atemzüge (Atemgurt), danach speichert die App die Session als ZIP in JJJJ/Sessions. Nochmal tippen speichert sofort.</div>
-  <button class="main" id="sesbtn" disabled>Session starten</button>
+  <button id="sesSync" style="margin:.3rem 0">Klopfabgleich neu</button> <button class="main" id="sesbtn" disabled>Session starten</button>
   <div id="sesstatus" class="stat"></div>
   <div id="sesend" style="display:none"><div id="sesendq" class="stat"></div><button class="main stop" id="sesendyes">Aufzeichnung beenden</button> <button id="sesendno">weiter aufzeichnen</button></div>
   <input type="text" id="note" placeholder="Eigene Notiz, z. B. Kaffee getrunken"> <button id="addnote">Notiz</button>
@@ -503,6 +503,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
   <button id="fsend2" title="Alle neuen Ausschnitte der letzten 10 Tage in eine ZIP">Ausschnitte senden</button> <button class="main" id="saveall">Aktuellen Abschnitt als ZIP (ohne Rohdaten)</button> <button id="ordnew">Speicherordner wählen</button>
   <div id="diagmsg"></div>
   <button id="diagbtn" title="Version, letzte Fehler, Rechenzeiten und Speicherstand in eine kleine Datei (Ordner Diagnose)">Diagnose</button>
+  <button id="rohbew" title="Rohwerte von Fuß (Sense), Drehrate und Brust (H10) aus dem Gerätespeicher (rund 36 h) als gepackte Datei in den Tagesordner, Unterordner RohBewegung">Rohdaten Bewegung exportieren</button>
   <button id="rohekg" title="Ganzes EKG aus dem Gerätespeicher (rund 36 h) als gepackte Datei in den Tagesordner, Unterordner RohEKG">Roh-EKG exportieren</button>
   <button class="main" id="shareall">Teilen</button>
   <div style="margin-top:.6rem" id="pcblk"><b>Am Rechner (Mutterordner):</b> <label class="bvfile">Vom Handy holen, Speicherordner des Handys wählen: <input type="file" id="holdir" webkitdirectory multiple></label> <button id="mappebtn">Tagesmappen erstellen</button> <button id="importbtn">Pakete aus Import einlesen</button></div>
@@ -860,7 +861,7 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") { hiddenSince = Date.now(); addEntry({ typ: "Bildschirm", name: "Seite im Hintergrund, Messung kann aussetzen", start: hiddenSince }); flush(); }
   else if (hiddenSince) {
     const s = Math.round((Date.now() - hiddenSince) / 1000);
-    addEntry({ typ: "Bildschirm", name: `Seite wieder im Vordergrund nach ${s} s`, start: hiddenSince, end: Date.now() });
+    addEntry({ typ: "Bildschirm", name: `Seite wieder im Vordergrund nach ${s} s`, start: hiddenSince, end: Date.now() }); try { VMX.visT = Date.now(); } catch (e) {}
     if (s > 5) $("savestatus").textContent = `Hinweis: Die Seite war ${s} s im Hintergrund. Herzschläge werden nachgeliefert, Klangwerte fehlen für diese Zeit.`;
     hiddenSince = null;
   }
@@ -1181,7 +1182,7 @@ function onPmd(ev) {
     else if (ft === 1) for (let o = 10; o + 5 < v.byteLength; o += 6) out.push(v.getInt16(o, true), v.getInt16(o + 2, true), v.getInt16(o + 4, true));
     else if (ft === 2) for (let o = 10; o + 8 < v.byteLength; o += 9) out.push(i24(v, o), i24(v, o + 3), i24(v, o + 6));
     else { if (!pmdWarned["a" + ft]) { pmdWarned["a" + ft] = 1; addEntry({ typ: "Gurt", name: "Unbekanntes ACC-Format " + ft, start: now }); } return; }
-    put("acc", { t: now, us: tsUs, r: rate, s: hrRec, v: out }); accN += out.length / 3; tapFeed("c", now, out, 1000 / rate); memAccPush(now, out, 1000 / rate);
+    put("acc", { t: now, us: tsUs, r: rate, s: hrRec, v: out }); clkPush("h", now, tsUs); accN += out.length / 3; tapFeed("c", now, out, 1000 / rate); memAccPush(now, out, 1000 / rate);
     const n = out.length / 3, dt = 1000 / rate;
     for (let i = 0; i < n; i++) {
       const ti = now - (n - 1 - i) * dt;
@@ -1679,7 +1680,7 @@ function onVData(ev) {
   else if (ft === 1) { raw = []; for (let o = 10; o + 5 < v.byteLength; o += 6) raw.push(v.getInt16(o, true), v.getInt16(o + 2, true), v.getInt16(o + 4, true)); }
   else { if (!vFrameSeen) { vFrameSeen = true; addEntry({ typ: "Sense", name: "Unbekanntes Datenformat " + ft + ": " + hexOf(v).slice(0, 80), start: now, session: vRec }); } return; }
   if (!vFrameSeen) { vFrameSeen = true; const m = Math.round(Math.hypot(raw[0], raw[1], raw[2])); addEntry({ typ: "Sense", name: `Erste Daten, Format ${ft}, ${raw.length / 3} Werte im Paket, Betrag ${m} mg`, start: now, session: vRec }); }
-  put("foot", { t: now, us: tsUs, r: Math.round(vRateNom * 55 / 52), s: vRec, w: vPlace, v: raw }); vN += raw.length / 3; vLast = now; tapFeed("f", now, raw, 52000 / (55 * vRateNom)); lvFoot(now, raw, 52000 / (55 * vRateNom));
+  put("foot", { t: now, us: tsUs, r: Math.round(vRateNom * 55 / 52), s: vRec, w: vPlace, v: raw }); clkPush("v", now, tsUs); vN += raw.length / 3; vLast = now; tapFeed("f", now, raw, 52000 / (55 * vRateNom)); lvFoot(now, raw, 52000 / (55 * vRateNom));
 }
 function onVCp(ev) {
   const v = ev.target.value;
@@ -2074,9 +2075,36 @@ setInterval(() => { if (hrWanted) readBatt(hrDev, "Gurt"); if (vWanted) readBatt
 /* Klopfabgleich nur zu Beginn, nach einem Neuverbinden und am Ende (erster Druck auf den Hauptknopf) */
 const syncGate = { open: true, why: "Beginn", at: 0, last: null };
 const SYNC_REUSE = new Set(["Session-Beginn", "Session-Ende", "Ende"]);
+/* 3.1.2 (Punkt 95): Uhr der Geräte verfolgen. Versatz = Ankunft am Handy minus Zeitstempel des Geräts; der kleinste Wert über 20 s ist der Versatz ohne Funkverzug.
+   Beim gelungenen Abgleich wird er für H10 und Sense gemerkt. Vor jeder neuen Aufforderung wird geprüft, ob er noch stimmt (Abweichung unter 80 ms plus 150 ms je Stunde):
+   dann ist die Uhr durchgelaufen und der alte Abgleich gilt weiter. Springt er (Gerät aus, neu gestartet, frisch verbunden mit neuer Zeit), wird neu geklopft. */
+const CLK = { h: [], v: [], ref: null };
+function clkPush(k, now, us) { if (!Number.isFinite(us)) return; const a = CLK[k]; a.push([now, now - us / 1000]); while (a.length && now - a[0][0] > 20000) a.shift(); }
+function clkMin(k, since) { let m = Infinity, n = 0; for (const [t, o] of CLK[k]) if (t >= (since || 0)) { n++; if (o < m) m = o; } return n >= 5 ? m : null; }
+function clkCheck(since) { const r = CLK.ref; if (!r) return { ok: null, why: "kein früherer Abgleich mit Uhrzeit" };
+  const h = clkMin("h", since), v = clkMin("v", since); /* nur Pakete nach der Aufforderung, damit alte Werte einen Sprung nicht verdecken */ if (h === null || v === null) return { ok: null, why: "zu wenig Daten nach der Pause" };
+  const hr = (Date.now() - r.t) / 3600000, tol = 80 + 150 * hr, dh = h - r.h, dv = v - r.v;
+  return { ok: Math.abs(dh) < tol && Math.abs(dv) < tol, dh: Math.round(dh), dv: Math.round(dv), tol: Math.round(tol) }; }
+function syncReuseMsg(why, c) { const at = stamp(new Date(CLK.ref.t)).slice(0, 8);
+  syncGate.open = false; syncGate.at = 0; syncGate.pend = null;
+  addEntry({ typ: "Abgleich", name: `Uhren von H10 und Sense durchgelaufen (Abweichung ${c.dh} und ${c.dv} ms, erlaubt ${c.tol} ms), Abgleich von ${at} Uhr gilt weiter (${why}), kein Klopfen nötig`, start: Date.now(), ref: CLK.ref.t });
+  syncShow(`Abgleich von ${at} Uhr gilt weiter (${why}, Uhren durchgelaufen)`); try { masterShow(); } catch (e) {} }
 /* 2.9.2: kommt H10 oder Sense zum anderen dazu: immer Aufruf zum Klopfen, auch wenn der Abgleich schon offen ist */
 function syncPair(why) { if (!syncGate.open) syncOpen(why, true); else say("Bitte zum Abgleich klopfen"); }
-function syncOpen(why, announce) {
+function syncOpen(why, announce, nachPruefung) {
+  /* 3.1.2 (Punkt 95): außer „von Hand" zuerst prüfen, ob die Uhren durchgelaufen sind; dafür 12 s Daten abwarten, ohne Ansage */
+  if (why !== "von Hand" && !nachPruefung && CLK.ref && hrWanted && vWanted) {
+    if (syncGate.pend) return; syncGate.pend = { why, announce, t: Date.now() }; addEntry({ typ: "Abgleich", name: `Prüfe die Uhren von H10 und Sense (${why})`, start: Date.now() });
+    setTimeout(() => { const p = syncGate.pend; syncGate.pend = null; if (!p) return; const c = clkCheck(p.t);
+      if (c.ok === true) { syncReuseMsg(p.why, c); return; }
+      if (c.ok === false) addEntry({ typ: "Abgleich", name: `Uhr gesprungen (Abweichung H10 ${c.dh} ms, Sense ${c.dv} ms, erlaubt ${c.tol} ms): neu klopfen`, start: Date.now() });
+      if (c.ok === null && SYNC_REUSE.has(p.why) && syncGate.last && Date.now() - syncGate.last < 3600000) { syncOpen(p.why, p.announce, true); return; }
+      if (c.ok === null) { try { vmAskSync(p.why, p.announce, c.why); return; } catch (e) {} }
+      syncOpen(p.why, p.announce, "neu"); }, 12000);
+    return; }
+  if (nachPruefung === "neu") { syncGate.last = null; }
+  /* 3.1.2: dieselbe Aufforderung nicht mehrmals hintereinander ansagen (Punkt 98) */
+  if (syncGate.open && syncGate.why === why && Date.now() - syncGate.at < 180000) { addEntry({ typ: "Abgleich", name: `Abgleich weiter offen (${why}), ohne neue Ansage`, start: Date.now() }); return; }
   /* 2.1: Abgleich der letzten Stunde übernehmen (nicht nach Neuladen oder Neuverbinden) */
   if (SYNC_REUSE.has(why) && syncGate.last && Date.now() - syncGate.last < 3600000) { syncGate.open = false; syncGate.at = 0;
     addEntry({ typ: "Abgleich", name: `Abgleich übernommen von ${stamp(new Date(syncGate.last)).slice(0, 8)} Uhr (${why}), kein Klopfen nötig`, start: Date.now(), ref: syncGate.last });
@@ -2670,7 +2698,8 @@ function tapCheck() {
   tapLive.done = gc[0];
   lvFootOff = Math.round(gc[0] - gf[0]);
   if (!syncGate.open) return;
-  syncGate.open = false; syncGate.at = 0; syncGate.last = gc.length >= 4 && gf.length >= 4 ? gc[0] : null;
+  syncGate.open = false; syncGate.at = 0; syncGate.last = gc[0]; /* 3.1.2: jeder erkannte Abgleich gilt (Punkt 95) */
+  try { const h = clkMin("h", Date.now() - 20000), v = clkMin("v", Date.now() - 20000); CLK.ref = h !== null && v !== null ? { t: gc[0], h, v } : null; } catch (e) {}
   addEntry({ typ: "Abgleich", name: `Klopfen an Gurt und Sense erkannt (${gc.length} an der Brust, ${gf.length} am Fuß), grober Versatz ${Math.round(gc[0] - gf[0])} ms, genau beim Speichern`, start: gc[0] });
   syncShow(`Letzter Abgleich ${stamp(new Date(gc[0])).slice(0, 8)}: erkannt (${gc.length} Klopfer Brust, ${gf.length} Fuß), genau beim Speichern`);
   $("vstatus").textContent = "Abgleich erkannt ✓"; say(endArm ? "Abgleich erkannt. Zum Beenden nochmal tippen" : "Abgleich erkannt"); flush(); masterShow();
@@ -3231,7 +3260,21 @@ function xesc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<"
 function colName(i) { let s = ""; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; }
 
 /* ZIP mit Kompression (deflate), falls der Browser es kann */
+/* 3.1.2 (Punkt 105): LIESMICH mit Feldnamen und Namen in der Arbeit */
+function liesmichText() { return [
+  `Vitalspur ${VS_VERSION}: LIESMICH`, "",
+  "Feldnamen in den Dateien und ihre Namen in der Arbeit (aus dem Parameterverzeichnis).",
+  "Feldname | Name in der Arbeit | Einheit | Hinweis", "---|---|---|---",
+  "pulshoehe_rel, ph, Pulshoehe | Pulsamplitude (bis 29.11.2026 Pulshöhe) | Anteil am Median der 2 min davor (1 = wie zuvor) | Name geändert in 3.1.2, Rechnung seit 2.9.3",
+  "pulsankunft_ms, pa | Pulsankunft | ms | R-Zacke bis halbe Höhe des Anstiegs der Pulswelle am Finger, seit 2.9.7",
+  "gurtuhr_gang_ms_pro_h | Gang der Uhr des Brustgurts (H10) | ms je Stunde | positiv = Uhr des Brustgurts schneller",
+  "rr | Schlagabstand | ms | im EKG bestätigte R-Zacken",
+  "qnr | QNR | Schläge je Minute | RMSSD · 60000 / mittlerer Abstand²",
+  "spo2, pi | SpO2, Perfusionsindex | % | vom Oxymeter; PI 0 = kein Wert",
+  "Atemgurt (Dateien), Knopf Atem | Atemgurt Vernier GDX-RB | N | Knopf in der Anzeige heißt seit 3.1.1 „Atem“",
+  "", "Zeiten: Epoch_ms = Millisekunden seit 1.1.1970 (UTC); Uhrzeiten in den Tabellen in Ortszeit." ].join("\r\n"); }
 async function makeZip8(files) {
+  try { if (!files.some(f => /LIESMICH\.txt$/.test(f.name))) { const m = (files[0] && /^(.*\/)?(\d+_\d{8}-\d{4}_)/.exec(files[0].name)) || null; files = files.concat([{ name: (m ? (m[1] || "") + m[2] : "") + "LIESMICH.txt", data: new TextEncoder().encode(liesmichText()) }]); } } catch (e) {}
   const enc = new TextEncoder(), parts = [], central = []; let off = 0;
   const d = new Date(), time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
   /* 3.0.0: gleichzeitig verdichten; eine vorab begonnene Verdichtung (f.comp) wird übernommen; das Ergebnis ist dasselbe wie vorher */
@@ -4309,7 +4352,7 @@ function vsZusatz(J, kern, belt, meta) {
       for (let q = j - 10; q < j + 20; q++) { const okq = q >= 0 && q < st.length && so[q]; const a = okq && Number.isFinite(pa[q]) && pa[q] !== null ? Math.round(pa[q]) : null, h = okq && Number.isFinite(ph[q]) && ph[q] !== null ? Math.round(ph[q] * 100) / 100 : null; if (a !== null) any = true; A.push(a); H.push(h); }
       if (any) { g.pa = A; g.ph = H; } });
     kern.marker = marker; kern.wachzeiten = wach.map(w => [Math.round(w.a), Math.round(w.b), w.text]);
-    kern.zusatz = { version: 1, seit: "Vitalspur 2.9.8", hinweis: "Je Zuckung: brust_nach und brust_vor = größte Bewegung der Brust (md des 10-Hz-Stroms, mg) 3 bis 20 s nach und 20 bis 3 s vor der Zuckung; ab_vor_s und ab_nach_s = Abstand zur vorigen und nächsten Zuckung; wach = liegt in einer belegten Wachzeit; marker_s = Abstand zum nächsten Marker (negativ = Marker davor). Je gültiger Zuckung: pa und ph = Pulsankunft (ms) und Pulshöhe der Schläge -10 bis +20 (30 Werte, der elfte ist der erste Schlag ab der Zuckung; null = fehlt). marker: alle Marker der Aufnahme. wachzeiten: [Beginn, Ende, Belege] in ms seit t0." };
+    kern.zusatz = { version: 1, seit: "Vitalspur 2.9.8", hinweis: "Je Zuckung: brust_nach und brust_vor = größte Bewegung der Brust (md des 10-Hz-Stroms, mg) 3 bis 20 s nach und 20 bis 3 s vor der Zuckung; ab_vor_s und ab_nach_s = Abstand zur vorigen und nächsten Zuckung; wach = liegt in einer belegten Wachzeit; marker_s = Abstand zum nächsten Marker (negativ = Marker davor). Je gültiger Zuckung: pa und ph = Pulsankunft (ms) und Pulsamplitude der Schläge -10 bis +20 (30 Werte, der elfte ist der erste Schlag ab der Zuckung; null = fehlt). marker: alle Marker der Aufnahme. wachzeiten: [Beginn, Ende, Belege] in ms seit t0." };
     kern.player = "Vitalspur " + meta.version;
   }
 
@@ -4604,6 +4647,45 @@ async function rohEkgExport(say, opt) {
   addEntry({ typ: "Daten", name: `Roh-EKG gespeichert: ${name}, ${nAll} Werte, ${(blob.size / 1e6).toFixed(1).replace(".", ",")} MB, ${ort}, ${ausC} Stunden vorab`, start: Date.now() });
   return `${(blob.size / 1e6).toFixed(1).replace(".", ",")} MB, ${files.length - 1} Stunden, in ${ort}`;
 }
+/* ===== 3.1.2.1: Rohwerte der Bewegung aus dem Gerätespeicher exportieren (Fuß, Drehrate, Brust; rund 36 h), damit eine Aufnahme am Rechner nachträglich als Nacht ausgewertet werden kann ===== */
+async function rohBewExport(say) {
+  await flush(); const now = Date.now(), fl = await vsFirstLast(); if (fl.f == null) throw new Error("Gerätespeicher ist leer");
+  const first = await vsRecAt(fl.f); let a0 = first && Number.isFinite(first.t) ? first.t : now - 40 * 3600000; if (a0 < now - 48 * 3600000) a0 = now - 48 * 3600000;
+  const H = 3600000, KINDS = ["foot", "gyro", "acc"], files = [], liste = []; let tA = null, tB = null, nAll = 0;
+  for (let a = Math.floor(a0 / H) * H; a < now; a += H) {
+    say(`Lese Bewegung ${pad(new Date(a).getHours())}:00 …`);
+    const R = await readKinds(KINDS, a, Math.min(a + H, now));
+    for (const k of KINDS) {
+      const pk = (R[k] || []).filter(p => p && p.v && p.v.length && Number.isFinite(p.t)).sort((p, q) => p.t - q.t); if (!pk.length) continue;
+      const n = pk.length; let m = 0; pk.forEach(p => m += p.v.length);
+      const meta = new Float64Array(4 * n), cnt = new Uint32Array(n), val = new Float32Array(m), sl = []; let j = 0;
+      pk.forEach((p, i) => { let si = sl.indexOf(String(p.s)); if (si < 0) { sl.push(String(p.s)); si = sl.length - 1; }
+        meta[4 * i] = p.t; meta[4 * i + 1] = Number.isFinite(p.us) ? p.us : NaN; meta[4 * i + 2] = si; meta[4 * i + 3] = p.r || 0; cnt[i] = p.v.length; for (const x of p.v) val[j++] = x; });
+      const name = `${k}_${idstamp(new Date(a)).slice(0, 11)}.bin`;
+      files.push({ name, data: new Uint8Array(await new Blob([new Uint32Array([0x31525356, n, m, 0]), meta, cnt, val]).arrayBuffer()) });
+      liste.push({ datei: name, art: k, sitzungen: sl, pakete: n, werte: m, von: stamp(new Date(pk[0].t)), bis: stamp(new Date(pk[n - 1].t)),
+        ort: k === "foot" ? (pk.find(p => p.w) || {}).w || null : null, faktor_drehrate: k === "gyro" ? (pk.find(p => p.fo) || {}).fo || null : null });
+      if (tA === null || pk[0].t < tA) tA = pk[0].t; if (tB === null || pk[n - 1].t > tB) tB = pk[n - 1].t; nAll += m; }
+    await new Promise(r => setTimeout(r, 0)); }
+  if (!files.length) throw new Error("keine Bewegungsdaten im Gerätespeicher");
+  const info = { format: "Vitalspur-RohBewegung", version: 1, player: "Vitalspur " + VS_VERSION, erstellt: new Date().toISOString(), von_epoch_ms: Math.round(tA), bis_epoch_ms: Math.round(tB), werte: nAll,
+    aufbau: "Je Art und Stunde eine Datei <art>_JJJJMMTT-HH.bin (foot = Sense am Fuß, Beschleunigung x,y,z hintereinander; gyro = Drehrate des Sense x,y,z, roh, mal faktor_drehrate = Grad je s; acc = Beschleunigung des H10 x,y,z), little endian: Uint32 Kennung 'VSR1', Uint32 n (Pakete), Uint32 m (Werte), Uint32 0; Float64[4n] je Paket: t_ms (Ankunft am Handy, Epoch), us (Zeitstempel des Geräts in µs), Index in sitzungen, Rate in Hz; Uint32[n] Zahl der Werte je Paket; Float32[m] Werte (je drei = ein Zeitpunkt).",
+    zeit: "Zeit eines Werts: Ankunft des Pakets minus (Zahl der Zeitpunkte im Paket − 1 − Index) mal 1000/Rate; genauer über den Zeitstempel des Geräts und den Klopfabgleich (Protokoll).", dateien: liste };
+  files.unshift({ name: "info.json", data: new TextEncoder().encode(JSON.stringify(info, null, 1)) });
+  say("Packe ZIP …");
+  const blob = await makeZip8(files), name = `RohBewegung_${idstamp(new Date(tA))}_bis_${idstamp(new Date(tB))}.zip`, parts = [...vsDayParts(vsDayOf(tA)), "RohBewegung"];
+  let ort = "Downloads"; const h = await vsRoot(false);
+  if (h) { const dir = await vsSub(h, parts); await vsPut(dir, name, blob); ort = parts.join("/"); } else vsDownload(blob, name);
+  addEntry({ typ: "Daten", name: `Rohdaten Bewegung gespeichert: ${name}, ${nAll} Werte, ${(blob.size / 1e6).toFixed(1).replace(".", ",")} MB, ${ort}`, start: Date.now() });
+  return `${(blob.size / 1e6).toFixed(1).replace(".", ",")} MB, ${liste.length} Dateien, in ${ort}`; }
+$("rohbew").addEventListener("click", async () => {
+  const btn = $("rohbew"), lab = btn.textContent; if (btn.disabled) return; btn.disabled = true; btn.style.opacity = "0.6";
+  try { await vsRoot(true); } catch (e) {}
+  const t1 = Date.now(), say = m => { btn.textContent = m + ` (${Math.round((Date.now() - t1) / 1000)} s)`; $("savestatus").textContent = "Rohdaten Bewegung: " + m; };
+  try { const r = await rohBewExport(say); btn.textContent = "Gespeichert: " + r; $("savestatus").textContent = "Rohdaten Bewegung gespeichert: " + r; }
+  catch (e) { btn.textContent = "Fehler: " + (e.message || e); $("savestatus").textContent = "Rohdaten Bewegung fehlgeschlagen: " + (e.message || e); addEntry({ typ: "Fehler", name: "Rohdaten Bewegung fehlgeschlagen: " + (e.message || e), start: Date.now() }); }
+  finally { btn.disabled = false; btn.style.opacity = ""; setTimeout(() => { if (!btn.disabled) btn.textContent = lab; }, 15000); }
+});
 $("rohekg").addEventListener("click", async () => {
   const btn = $("rohekg"), lab = btn.textContent; if (btn.disabled) return; btn.disabled = true; btn.style.opacity = "0.6";
   try { await vsRoot(true); } catch (e) {}
@@ -4700,7 +4782,7 @@ async function vsDiagnose() {
 $("diagbtn").addEventListener("click", vsDiagnose);
 
 /* ===== 2.9: Leiste unten festhalten (Ecosia blendet die Adressleiste unten ein) ===== */
-const VS_VERSION = "3.1.1";
+const VS_VERSION = "3.1.2.1";
 function barPin() { try { const b = $("vsbar"), vv = window.visualViewport; if (!b || !vv) return;
   const off = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); const tr = off > 0 ? `translateY(${-off}px)` : "";
   if (b.style.transform !== tr) b.style.transform = tr; } catch (e) {} }
@@ -4737,6 +4819,7 @@ async function vFresh(why) {
   vReconn = true; try { vDev.gatt.disconnect(); } catch (e) {} await wait(1500); vReconn = false; vLast = 0; onVLost();
 }
 setInterval(() => { if (!vWanted || vReconn || !vAttT) return; const now = Date.now();
+  try { if (vsSw || document.visibilityState === "hidden" || !vsWdOk() || now - (VMX.visT || 0) < 30000) return; } catch (e) {} /* 3.1.2: nicht während des Abschlusses, nicht im Hintergrund, 30 s nach der Rückkehr (Punkte 98, 99) */
   if ((!vLast || vLast < vAttT) && now - vAttT > 12000) vFresh(`keine Daten ${Math.round((now - vAttT) / 1000)} s nach dem Verbinden`);
   else if (vLast && vLast > vAttT && now - vLast > 20000) vFresh(`keine Daten seit ${Math.round((now - vLast) / 1000)} s`); }, 2000);
 
@@ -4866,7 +4949,7 @@ function oxwExpand(RECS) { const FT = [], FN = [], V = [];
   /* Zeiten müssen steigen (für die Suche); an Abschnittsgrenzen notfalls nachziehen */
   for (let k = 1; k < n; k++) if (t[k] <= t[k - 1]) t[k] = t[k - 1] + 0.001;
   return { t, v, m, seg, abschnitte: sg }; }
-/* je Herzschlag: SpO2 und PI (letzter gültiger Wert bis 3 s davor), Pulsankunft und Pulshöhe (Ausschlag bis zum nächsten Schlag, geteilt durch den Median der 2 min davor).
+/* je Herzschlag: SpO2 und PI (letzter gültiger Wert bis 3 s davor), Pulsankunft und Pulsamplitude (Ausschlag bis zum nächsten Schlag, geteilt durch den Median der 2 min davor).
    2.9.7: Pulsankunft = Zeit von der R-Zacke bis zur halben Höhe des Anstiegs der Welle (zwischen Fuß und Gipfel um den steilsten Anstieg, linear zwischen zwei Werten),
    gesucht 60 bis 800 ms nach der R-Zacke, Anstieg mindestens 8 Einheiten, nicht am Anschlag, alles in einem Abschnitt der Welle. Angabe auf 0,1 ms. */
 function oxPat(W, tt, rr) {
@@ -6851,7 +6934,7 @@ function lvVergleich(now, chest, belt) {
 
 /* ---------- Liveansicht: Beschriftungsstufe der Herzschläge (nur nach unten) ---------- */
 function lvLabReset() { lv.lab = 2; }
-/* ===== 3.1.0: Pulsankunft, Pulshöhe, Muskelspannung und QNR laufend (Näherung; maßgeblich bleibt der Abschluss) ===== */
+/* ===== 3.1.0: Pulsankunft, Pulsamplitude, Muskelspannung und QNR laufend (Näherung; maßgeblich bleibt der Abschluss) ===== */
 function lvOxCalc(now) {
   if (lv.ox && now - lv.oxT < 900) return lv.ox; lv.oxT = now; const out = { t: [], pa: [], ph: [] }; lv.ox = out;
   if (!oxwLiveR.length || now - oxwLiveR[oxwLiveR.length - 1][0] > 10000) return out;
@@ -6865,18 +6948,17 @@ function lvOxCalc(now) {
   return out; }
 function lvOxOverlay(g, C, X, PH, L, pw, t0, t1, now, H, B) {
   const O = lvOxCalc(now), N = lv.nums = lv.nums || {}; N.pa = N.ph = null;
-  { const k = typeof oxLive !== "undefined" ? oxLive.t.length - 1 : -1; N.sp = k >= 0 && now - oxLive.t[k] < 10000 ? oxLive.s[k] : null; N.pi = k >= 0 && now - oxLive.t[k] < 10000 ? oxLive.pi[k] : null; }
+  { const k = typeof oxLive !== "undefined" ? oxLive.t.length - 1 : -1; N.sp = k >= 0 && now - oxLive.t[k] < 10000 ? oxLive.s[k] : null; N.pi = k >= 0 && now - oxLive.t[k] < 10000 && oxLive.pi[k] > 0 ? oxLive.pi[k] : null; } /* 3.1.2: PI 0 = kein Wert */
   if (!O || !O.t.length) return; const ymin = 2, ymax = H - B; const clampY = y => Math.max(ymin, Math.min(ymax, y));
   const idx = []; for (let k = 0; k < O.t.length; k++) if (O.t[k] >= t0 - 1500 && O.t[k] <= t1) idx.push(k);
   const med = (a) => { const v = a.filter(Number.isFinite).sort((p, q) => p - q); return v.length ? v[v.length >> 1] : null; };
   N.pa = med(O.t.map((t, k) => t > now - 10000 ? O.pa[k] : NaN).map(v => v === null ? NaN : v)); N.ph = med(O.t.map((t, k) => t > now - 10000 ? O.ph[k] : NaN));
   g.font = "10px system-ui, sans-serif"; g.textAlign = "left";
   const pav = idx.map(k => O.pa[k]).filter(v => v !== null && Number.isFinite(v) && v > 150 && v < 600).sort((p, q) => p - q);
-  if (pav.length >= 3) { let lo = Math.floor(pav[Math.floor(pav.length * 0.05)] / 10) * 10 - 10, hi = Math.ceil(pav[Math.min(pav.length - 1, Math.floor(pav.length * 0.95))] / 10) * 10 + 10; if (hi - lo < 40) { const m = (hi + lo) / 2; lo = m - 20; hi = m + 20; }
-    lv.paSc = lv.paSc && Math.abs(lv.paSc.lo - lo) < 15 && Math.abs(lv.paSc.hi - hi) < 15 ? lv.paSc : { lo, hi }; ({ lo, hi } = lv.paSc);
+  if (pav.length >= 3) { const lo = 300, hi = 500; /* 3.1.2: feste Skala (Punkt 96) */
     const Y = v => PH.y + (v - lo) / (hi - lo) * PH.h; g.strokeStyle = C.pa; g.lineWidth = 2; g.beginPath(); let on = false, last = -1e12;
-    for (const k of idx) { const v = O.pa[k]; if (v === null || !Number.isFinite(v) || v < 150 || v > 600) { on = false; continue; } const x = X(O.t[k]), y = clampY(Y(v)); if (on && O.t[k] - last > 4000) on = false; on ? g.lineTo(x, y) : g.moveTo(x, y); on = true; last = O.t[k]; } g.stroke(); g.lineWidth = 1;
-    g.fillStyle = C.pa; const st = hi - lo > 80 ? 20 : 10; for (let v = Math.ceil(lo / st) * st; v <= hi; v += st) { const yy = Y(v); if (yy > PH.y + 14 && yy < PH.y + PH.h - 4) g.fillText(String(v), L + pw + 36, yy + 4); } }
+    for (const k of idx) { const v = O.pa[k]; if (v === null || !Number.isFinite(v) || v < 150 || v > 600) continue; /* 3.1.2: ein fehlender Schlag (Fuß der Welle bei 0) unterbricht die Linie nicht (Punkt 100) */ const x = X(O.t[k]), y = clampY(Y(v)); if (on && O.t[k] - last > 4000) on = false; on ? g.lineTo(x, y) : g.moveTo(x, y); on = true; last = O.t[k]; } g.stroke(); g.lineWidth = 1;
+    g.fillStyle = C.pa; const st = 50; for (let v = lo; v <= hi; v += st) { const yy = Y(v); if (yy > PH.y + 8 && yy < PH.y + PH.h - 2) g.fillText(String(v), L + pw + 36, yy + 4); } }
   if (idx.some(k => Number.isFinite(O.ph[k]))) { const Y = v => PH.y + (Math.max(20, Math.min(160, v)) - 30) / 120 * PH.h; g.strokeStyle = C.ph; g.lineWidth = 1.5; g.setLineDash([4, 3]); g.beginPath(); let on = false, last = -1e12;
     for (const k of idx) { const v = O.ph[k]; if (!Number.isFinite(v)) { on = false; continue; } const x = X(O.t[k]), y = clampY(Y(v)); if (on && O.t[k] - last > 4000) on = false; on ? g.lineTo(x, y) : g.moveTo(x, y); on = true; last = O.t[k]; } g.stroke(); g.setLineDash([]); g.lineWidth = 1;
     g.fillStyle = C.ph; [50, 75, 100, 125].forEach(v => g.fillText(String(v), L + pw + 70, Y(v) + 4)); }
@@ -6894,6 +6976,16 @@ function lvBewCalc(now, beats, BT) {
       for (let k = a; k <= i; k++) { if (!use[k]) continue; sr += beats[k].rr; nr++; if (k > a && use[k - 1]) { const d = beats[k].rr - beats[k - 1].rr; s2 += d * d; nd++; } }
       if (nd >= 8 && beats[i].t - beats[a].t > 20000) { const m = sr / nr; out.qt.push(beats[i].t); out.qv.push(Math.sqrt(s2 / nd) * 60000 / (m * m)); } } }
   return out; }
+/* 3.1.2: kleine Bilder als Legende der Balken im Bewegungsfeld (Punkt 93): Fuß in der Farbe des Fußes, Brust grau */
+function lvIcons(g, C, L, pw, PB) {
+  const x = L + pw + 16, yF = PB.y + PB.h * 0.34, yB = PB.y + PB.h * 0.72, s = Math.max(0.7, Math.min(1.2, PB.h / 120));
+  g.save(); g.fillStyle = C.footg || "#b083ff";
+  g.beginPath(); g.ellipse(x, yF + 4 * s, 5 * s, 9 * s, -0.15, 0, 2 * Math.PI); g.fill();
+  [[-4.5, -8.5, 2.3], [-1.2, -10.2, 2], [1.9, -10, 1.8], [4.6, -8.6, 1.6], [6.6, -6.4, 1.4]].forEach(([dx, dy, r]) => { g.beginPath(); g.arc(x + dx * s, yF + dy * s, r * s, 0, 2 * Math.PI); g.fill(); });
+  g.fillStyle = C.chestg || "#9aa4b2";
+  g.beginPath(); g.arc(x, yB - 11 * s, 3.4 * s, 0, 2 * Math.PI); g.fill();
+  g.beginPath(); g.moveTo(x - 9 * s, yB - 6 * s); g.lineTo(x + 9 * s, yB - 6 * s); g.lineTo(x + 7 * s, yB + 9 * s); g.lineTo(x - 7 * s, yB + 9 * s); g.closePath(); g.fill();
+  g.restore(); }
 function lvBewOverlay(g, C, X, PB, L, pw, t0, t1, now, beats, BT, H, B) {
   const O = lvBewCalc(now, beats, BT), N = lv.nums = lv.nums || {}; N.qnr = O.qv.length && now - O.qt[O.qt.length - 1] < 10000 ? O.qv[O.qv.length - 1] : null; N.mus = O.mv.length ? O.mv[O.mv.length - 1] : null;
   const clampY = y => Math.max(2, Math.min(H - B, y)); g.font = "10px system-ui, sans-serif"; g.textAlign = "left";
@@ -6931,7 +7023,7 @@ function lvDraw(force) {
   if (!anyActive() && !lv.frozen) { g.fillStyle = C.fg; g.textAlign = "center"; g.font = "bold 15px system-ui, sans-serif"; g.fillText(lvStopT ? `Aufzeichnung beendet um ${hhmm(lvStopT)} Uhr` : "Keine Aufzeichnung aktiv", W / 2, H / 2);
     { const st = typeof vmSaveText === "function" ? vmSaveText() : null; if (st) { g.font = "13px system-ui, sans-serif"; g.fillStyle = st.err ? "#ff6b6b" : st.busy ? "#e3b341" : "#3fb950"; const words = st.txt.split(" "); let line = "", yy = H / 2 + 24; for (const w of words) { const t2 = line ? line + " " + w : w; if (g.measureText(t2).width > W - 30 && line) { g.fillText(line, W / 2, yy); yy += 17; line = w; } else line = t2; } if (line) g.fillText(line, W / 2, yy); } }
     g.font = "11px system-ui, sans-serif"; g.textAlign = "left";
-    $("lvnum").innerHTML = `<span><b>–</b> Puls</span><span><b>–</b> ms RMSSD</span><span><b>–</b> Atemzüge/min</span><span><b>–</b> ms Pulsankunft</span><span><b>–</b> % Pulshöhe</span><span><b>–</b> % SpO2</span><span><b>–</b> % PI</span><span><b>–</b> /min QNR</span>`; return; }
+    $("lvnum").innerHTML = `<span><b>–</b> Puls</span><span><b>–</b> ms RMSSD</span><span><b>–</b> Atemzüge/min</span><span><b>–</b> ms Pulsankunft</span><span><b>– %</b> Pulsamplitude</span><span><b>–</b> % SpO2</span><span><b>–</b> % PI</span><span><b>–</b> /min QNR</span>`; return; }
   const oxOn = typeof oxLive !== "undefined" && oxLive.t.length > 0 && Date.now() - oxLive.t[oxLive.t.length - 1] < 30000; /* 2.9.3 */
   const L = 40, R = 104, T = 14, B = 18, pw = W - L - R; /* 3.1.0: drei rechte Skalen */ /* 2.9.6: oben Platz für das Lageband */
   if (!lv.spanSet) { lv.span = lvAutoSpan(pw); lv.spanSet = true; document.querySelectorAll("#lvspan button").forEach(b => b.classList.toggle("on", +b.dataset.s === lv.span)); }
@@ -6985,7 +7077,7 @@ function lvDraw(force) {
   /* 2.9.3: PI des Oxymeters rot, Skala rechts außen 0 bis 20 % */
   if (oxOn) { const red = C.pi, YP = v => PA.y + Math.max(0, Math.min(20, v)) / 20 * PA.h; /* 3.1.0: Achse umgekehrt, oben = enger = mehr Sympathikus */
     g.save(); g.beginPath(); g.rect(PA.x, PA.y, PA.w, PA.h); g.clip(); g.strokeStyle = red; g.lineWidth = 1.6; g.beginPath(); let on = false;
-    for (let k = 0; k < oxLive.t.length; k++) { const tt = oxLive.t[k], v = oxLive.pi[k]; if (tt < t0 - 2000 || !Number.isFinite(v)) { on = false; continue; } const x = X(tt), yy = YP(v); if (on && tt - oxLive.t[k - 1] > 3000) on = false; on ? g.lineTo(x, yy) : g.moveTo(x, yy); on = true; }
+    for (let k = 0; k < oxLive.t.length; k++) { const tt = oxLive.t[k], v = oxLive.pi[k]; if (tt < t0 - 2000 || !Number.isFinite(v) || v <= 0) { on = false; continue; } const x = X(tt), yy = YP(v); if (on && tt - oxLive.t[k - 1] > 3000) on = false; on ? g.lineTo(x, yy) : g.moveTo(x, yy); on = true; }
     g.stroke(); g.restore(); g.lineWidth = 1; g.font = "10px system-ui, sans-serif"; g.fillStyle = red; g.textAlign = "left";
     [[0, PA.y + 9], [10, YP(10) + 4], [20, PA.y + PA.h - 3]].forEach(([v, yy]) => g.fillText(String(v), L + pw + 36, yy)); g.font = "11px system-ui, sans-serif";
     atemTxt.push(["PI ↕ (%)", red]);
@@ -7027,7 +7119,7 @@ function lvDraw(force) {
   /* Achse: Maximum und Minimum der letzten 10 Schläge, dazwischen das gleitende Mittel am linken Rand */
   if (m10) { const yh = YH(m10.hi), yl = YH(m10.lo); axTxt(Math.round(m10.hi), Math.max(PH.y + 6, yh), C.fg, false); axTxt(Math.round(m10.lo), Math.min(PH.y + PH.h - 6, yl), C.fg, false);
     if (avgFirst) { const ya = YH(avgFirst.m); if (Math.abs(ya - yh) >= 11 && Math.abs(ya - yl) >= 11) { g.font = "bold 11px system-ui, sans-serif"; axTxt(Math.round(avgFirst.m), ya, C.avg, false); g.font = "11px system-ui, sans-serif"; } } }
-  /* 3.1.0: Pulsankunft und Pulshöhe im Pulsfeld (SpO2 steht jetzt im Atemfeld) */
+  /* 3.1.0: Pulsankunft und Pulsamplitude im Pulsfeld (SpO2 steht jetzt im Atemfeld) */
   try { lvOxOverlay(g, C, X, PH, L, pw, t0, t1, now, H, B); } catch (e) {}
   if (noKontakt) lvLabel(g, "Herz: kein Kontakt (Brustgurt anfeuchten oder anlegen)", L + 4, PH.y + 13, C.zuck, C.bg); /* 3.1.1: Punkt 83 */
 
@@ -7055,6 +7147,7 @@ function lvDraw(force) {
         lastAct = tt; } }
     if (!lvF.t.length) lvLabel(g, "Fuß: keine Daten", L + 4, PB.y + 11, C.fg, C.bg); }
   try { lvBewOverlay(g, C, X, PB, L, pw, t0, t1, now, beats, BT, H, B); } catch (e) {}
+  try { lvIcons(g, C, L, pw, PB); } catch (e) {} /* 3.1.2: Punkt 93 */
   g.strokeStyle = "#e0b000"; g.lineWidth = 1.5; zuck.forEach(t => { if (t < t0) return; const x = X(t); g.beginPath(); g.moveTo(x, PA.y); g.lineTo(x, PB.y + PB.h); g.stroke(); }); g.lineWidth = 1;
 
   /* 1.5: Atemhilfe, Linie bei jedem Wechsel über Atem und Puls */
@@ -7102,7 +7195,7 @@ function lvDraw(force) {
   if (belt) { brl = belt.list.filter(b => b.te > now - 60000).map(b => b.dauer); bq = "Gurt"; }
   const md = brl.length >= 2 ? brl.slice().sort((x, y) => x - y)[brl.length >> 1] : null;
   { const N = lv.nums || {}, f1 = v => v === null || v === undefined || !Number.isFinite(v) ? "–" : v.toFixed(1).replace(".", ","), f0 = v => v === null || v === undefined || !Number.isFinite(v) ? "–" : String(Math.round(v));
-    $("lvnum").innerHTML = `<span><b>${noKontakt ? "kein Kontakt" : puls ?? "–"}</b> Puls</span><span><b>${rm ?? "–"}</b> ms RMSSD</span><span><b>${md ? (60 / md).toFixed(1).replace(".", ",") : "–"}</b> Atemzüge/min</span><span style="color:${C.pa}"><b>${f0(N.pa)}</b> ms Pulsankunft</span><span style="color:${C.ph}"><b>${f0(N.ph)}</b> % Pulshöhe</span><span style="color:${C.sp}"><b>${f0(N.sp)}</b> % SpO2</span><span style="color:${C.pi}"><b>${f1(N.pi)}</b> % PI</span><span style="color:${C.qnr}"><b>${f1(N.qnr)}</b> QNR /min</span>` + (GL.on ? `<span><b style="color:#b00020">Gurt locker</b> ${GL.v === null ? "" : GL.v.toFixed(1).replace(".", ",") + " N"}</span>` : ""); }
+    $("lvnum").innerHTML = `<span style="color:${C.beat}"><b>${noKontakt ? "kein Kontakt" : puls ?? "–"}</b> Puls</span><span><b>${rm ?? "–"}</b> ms RMSSD</span><span><b>${md ? (60 / md).toFixed(1).replace(".", ",") : "–"}</b> Atemzüge/min</span><span style="color:${C.pa}"><b>${f0(N.pa)}</b> ms Pulsankunft</span><span style="color:${C.ph}"><b>${f0(N.ph)} %</b> Pulsamplitude</span><span style="color:${C.sp}"><b>${f0(N.sp)}</b> % SpO2</span><span style="color:${C.pi}"><b>${f1(N.pi)}</b> % PI</span><span style="color:${C.qnr}"><b>${f1(N.qnr)}</b> QNR /min</span>` + (GL.on ? `<span><b style="color:#b00020">Gurt locker</b> ${GL.v === null ? "" : GL.v.toFixed(1).replace(".", ",") + " N"}</span>` : ""); }
 }
 
 function v131Start() {
@@ -7577,7 +7670,7 @@ function kipAll() {
 /* ===== 3.1.0: feste Farben je Größe (Tag), gleich in Großaufnahme und "Gemittelt" ===== */
 const VCOL = { puls: "#e8592c", pa: "#1565c0", ph: "#b8860b", pi: "#c2185b", sp: "#00838f", mus: "#558b2f", qnr: "#d32f2f", atem: "#2d6a4f", fuss: "#7b3fbf" };
 function vsFin(x) { return x !== null && x !== undefined && Number.isFinite(x); }
-/* Pulsankunft und Pulshöhe je Schlag im Pulsfeld; Ausreißer der Pulsankunft durch Median über 3 Schläge geglättet */
+/* Pulsankunft und Pulsamplitude je Schlag im Pulsfeld; Ausreißer der Pulsankunft durch Median über 3 Schläge geglättet */
 function vsOxOverlay(c, X, a, b, L, W, y0, y1) {
   const sc = J.schlaege || {}, PA = sc.pulsankunft_ms, PH = sc.pulshoehe_rel; if (!S || !S.bt) return; const j0 = lb(S.bt, a), j1 = lb(S.bt, b);
   const paOk = k => { const x = PA[k]; return vsFin(x) && x > 150 && x < 600 ? x : null; };
@@ -7629,7 +7722,7 @@ function mitTrack(T, V, t0, conv) { const out = new Array(MIT_G.length).fill(NaN
   for (let i = 0; i < MIT_G.length; i++) { const g = t0 + MIT_G[i] * 1000; while (k < T.length && T[k] <= g) k++; let j = k - 1; while (j >= 0 && !vsFin(V[j])) { if (g - T[j] > 3000) { j = -1; break; } j--; } if (j >= 0 && g - T[j] <= 3000) out[i] = conv ? conv(V[j], j) : V[j]; } return out; }
 function mitBelt(t0) { const out = new Array(MIT_G.length).fill(NaN), R = S.rb; if (!R || !R.t || R.t.length < 50) return out;
   for (let i = 0; i < MIT_G.length; i++) { const g = t0 + MIT_G[i] * 1000; let lo = Infinity, hi = -Infinity, n = 0; for (let k = lb(R.t, g - 2500); k < R.t.length && R.t[k] < g + 2500; k++) { const v = R.f[k]; if (!Number.isFinite(v)) continue; if (v < lo) lo = v; if (v > hi) hi = v; n++; } if (n >= 20) out[i] = hi - lo; } return out; }
-const MIT_SP = [["hr", "Puls", "1/min", 1, false, "puls"], ["pa", "Pulsankunft", "ms", -1, false, "pa"], ["ph", "Pulshöhe", "%", -1, true, "ph"], ["pi", "PI (Gerät, spät)", "%", -1, true, "pi"], ["mus", "Muskelspannung EKG (Mittel)", "µV", 1, false, "mus"], ["ba", "Atemtiefe (Gurt)", "%", 1, true, "atem"], ["sp", "SpO2 (Mittel)", "%", -1, false, "sp"]];
+const MIT_SP = [["hr", "Puls", "1/min", 1, false, "puls"], ["pa", "Pulsankunft", "ms", -1, false, "pa"], ["ph", "Pulsamplitude", "%", -1, true, "ph"], ["pi", "PI (Gerät, spät)", "%", -1, true, "pi"], ["mus", "Muskelspannung EKG (Mittel)", "µV", 1, false, "mus"], ["ba", "Atemtiefe (Gurt)", "%", 1, true, "atem"], ["sp", "SpO2 (Mittel)", "%", -1, false, "sp"]];
 function mitCompute(list) {
   const sc = J.schlaege || {}, o = J.oxi || {}, okHr = S.bt ? Array.from(S.bpm, (v, i) => S.ok[i] ? v : NaN) : null;
   const tr = { hr: [], pa: [], ph: [], pi: [], mus: [], ba: [], sp: [] };
@@ -7747,7 +7840,7 @@ function drawDetail() {
       c.save(); c.beginPath(); c.rect(L, y0, W, y1 - y0); c.clip(); c.strokeStyle = blue; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(L, Math.round(YS(90)) + 0.5); c.lineTo(L + W, Math.round(YS(90)) + 0.5); c.stroke(); c.setLineDash([]);
       c.setLineDash([5, 3]); curve(o.spo2, YS, blue, 1.6, low); c.setLineDash([]); c.fillStyle = blue; low.filter((p, i) => !i || p[0] - low[i - 1][0] > 40).forEach(([x, v]) => { c.beginPath(); c.moveTo(x - 5, y1 - 9); c.lineTo(x + 5, y1 - 9); c.lineTo(x, y1 - 1); c.fill(); c.font = "10px system-ui, sans-serif"; c.textAlign = "center"; c.fillText(v + " %", x, y1 - 12); });
       c.restore(); c.font = "10px system-ui, sans-serif"; c.fillStyle = blue; c.textAlign = "left"; [100, 90, 80, 70].forEach(v => c.fillText(v + (v === 100 ? " SpO2" : ""), L + W + 70, Math.min(y1 - 3, Math.max(y0 + 9, YS(v) + 4)))); c.font = "11px system-ui, sans-serif"; } }
-  /* 3.1.0: Pulsankunft (blau) und Pulshöhe (gelb, gestrichelt) im Pulsfeld, beide Achsen umgekehrt: oben = mehr Sympathikus */
+  /* 3.1.0: Pulsankunft (blau) und Pulsamplitude (gelb, gestrichelt) im Pulsfeld, beide Achsen umgekehrt: oben = mehr Sympathikus */
   vsOxOverlay(c, X, a, b, L, W, P.puls[0], P.puls[1]);
   /* Bewegung */
   const F = S.st.f, B = S.st.b; c.fillStyle = "#555"; c.fillText("Bewegung in mg, logarithmisch: Fuß (violett), Brust Stoß (grau) · Muskel µV (hellgrün) · QNR (rot)", L, P.bew[0] - 2);
@@ -8880,7 +8973,8 @@ function vmDevState(d) { const now = Date.now(), fresh = (t, s) => t && now - t 
   try {
     if (d === "h10") return !hrWanted ? "off" : fresh(hrLast, 10) ? "ok" : "wait";
     if (d === "sense") return !vWanted ? "off" : !fresh(vLast, 10) ? "wait" : hrWanted && syncGate.open ? "nocal" : "ok"; /* 3.1.1: gestrichelt bis zum Klopfabgleich (Punkt 80) */
-    if (d === "gurt") return rbBusy && !rbHas() ? "wait" : !rbHas() && !rbWanted ? "off" : rbLive.t.length && fresh(rbLive.t[rbLive.t.length - 1], 10) ? "ok" : "wait";
+    if (d === "gurt") { const st = rbBusy && !rbHas() ? "wait" : !rbHas() && !rbWanted ? "off" : rbLive.t.length && fresh(rbLive.t[rbLive.t.length - 1], 10) ? "ok" : "wait";
+      if (st !== "ok") return st; try { const r = calLastEntry(), t = r ? (r.tm || r.start) : 0; if (cal.on || cal.pend || !r || !rbT0 || t < rbT0) return "nocal"; } catch (e) {} return st; } /* 3.1.2: gestrichelt bis kalibriert (Punkt 92) */
     if (d === "oxy") return !oxWanted ? "off" : fresh(oxLastT, 10) ? "ok" : "wait";
     if (d === "uhr") return !bgWanted ? "off" : bgDev && bgDev.gatt && bgDev.gatt.connected ? "ok" : "wait";
     if (d === "temp") { const any = !!tpDev || !!tp2Dev || ruWanted; if (!any) return "off"; if (ruWanted && !fresh(ruLast, 120)) return "wait"; return "ok"; }
@@ -8897,7 +8991,7 @@ function vmTick() {
   { const on = typeof anyActive === "function" && anyActive(), lp = document.getElementById("vmLamp"); lp.textContent = on ? "●" : "✕"; lp.className = on ? "on" : "off"; } /* Punkt 79 */
   vmInfoShow(); vmFotoShow(); if (!(typeof anyActive === "function" && anyActive())) { try { lvDraw(true); } catch (e) {} }
   const M = $("master"), R = $("vmRec"), act = typeof anyActive === "function" && anyActive(); const mt = M.textContent || "Aufzeichnung"; R.textContent = /Wirklich|Klopfen|Atemz/.test(mt) ? mt : act ? "■ " + mt.split(" · ")[0] : "● " + mt.split(" · ")[0]; R.disabled = M.disabled; R.classList.toggle("on", act);
-  const P = $("vmPhase"); P.textContent = (vsSw ? "Abschluss läuft …" : $("vsphase").textContent.replace(/\s*\(.*\)\s*$/, "")) + (night ? " ☾" : ""); P.classList.toggle("nightsw", night);
+  const P = $("vmPhase"); P.textContent = (vsSw ? "Abschluss läuft …" : $("vsphase").textContent.replace(/\s*\(.*\)\s*$/, "")) ; P.textContent = (night ? "☾ " : "☀ ") + P.textContent; P.classList.toggle("nightsw", night); P.classList.toggle("daysw", !night); /* 3.1.2: Punkt 97 */
   { const Se = $("vmSes"); Se.disabled = false; /* 3.1.1: nie grau (Punkt 87) */
     if (VS && VS.ses) { const sec = Math.round((Date.now() - VS.ses.start) / 1000); Se.textContent = `■ ${VS.ses.name} ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`; }
     else Se.textContent = "Tätigkeit · Session" + (typeof vsActSel !== "undefined" && vsActSel ? `: ${vsActSel}` : ""); }
@@ -8929,6 +9023,12 @@ function vmInfoShow() { const el = document.getElementById("vmInfo"); if (!el) r
   try { if (typeof rbBusy !== "undefined" && rbBusy && !rbHas()) x.push("Atem: " + (($("rbstatus") || {}).textContent || "verbindet …")); } catch (e) {}
   try { const on = anyActive(); if (on) { const sv = vmSaveText(); if (sv && (sv.busy || Date.now() - VMX.saveT < 20000)) x.push(sv.txt); }
     const s = on && typeof statusLine === "function" ? statusLine() : ""; if (s && /unterbroch|kein|getrennt|fehlt/i.test(s)) x.push(s); } catch (e) {}
+  const lg = [];
+  try { if (oxWanted && oxDev && oxDev.gatt && oxDev.gatt.connected && oxLastT && Date.now() - oxLastT > 4000) { const m = `Oxymeter sucht (${Math.round((Date.now() - oxLastT) / 1000)} s ohne Werte)`; x.push(m); lg.push("Oxymeter sucht"); } } catch (e) {} /* 3.1.2: Punkt 100 */
+  if (VMX.flash && Date.now() - VMX.flashT < 6000) lg.push(VMX.flash);
+  try { const s2 = anyActive() && typeof statusLine === "function" ? statusLine() : ""; if (s2 && /unterbroch|kein|getrennt|fehlt/i.test(s2)) lg.push(s2); } catch (e) {}
+  /* 3.1.2: Meldungen der Hinweiszeile mit Uhrzeit ins Protokoll, damit sie nachzulesen sind (Punkt 100) */
+  lg.forEach(m => { const k = m.replace(/\d+/g, "#"); if (!VMX.logged) VMX.logged = new Map(); const t = VMX.logged.get(k) || 0; if (Date.now() - t > 120000) { VMX.logged.set(k, Date.now()); try { addEntry({ typ: "Hauptansicht", name: "Hinweis: " + m, start: Date.now() }); } catch (e) {} } });
   const h = x.join(" · "); if (el.textContent !== h) el.textContent = h; }
 /* Punkt 86: Rückmeldung am Fotoknopf */
 function vmFotoShow() { const b = document.getElementById("vmFoto"); if (!b) return; const d = (Date.now() - VMX.foto) / 1000;
@@ -8941,6 +9041,13 @@ function vmNoteOpen() { const box = document.getElementById("vmNoteBox"); if (bo
 function vmNoteClose() { const box = document.getElementById("vmNoteBox"); if (box.style.display !== "flex") return; if (($("barnote").value || "").trim()) return;
   const prev = VMX.noteHome || $("moonbtn"); prev.after($("barnbox"), $("barok"));
   box.innerHTML = ""; box.style.display = "none"; try { barNoteT = null; const el = $("barnt"); if (el) el.textContent = ""; } catch (e) {} }
+/* 3.1.2 (Punkt 95): Prüfung der Uhren nicht möglich: fragen */
+function vmAskSync(why, announce, grund) { const p = document.getElementById("vmPopIn"); p.innerHTML = "";
+  const h = document.createElement("div"); h.textContent = `Neu abgleichen? (${why}; Prüfung der Uhren nicht möglich: ${grund})`; h.style.margin = "0 0 .4rem"; p.appendChild(h);
+  const ja = document.createElement("button"); ja.textContent = "Ja, klopfen"; ja.addEventListener("click", () => { vmPopClose(); syncOpen(why, true, "neu"); }); p.appendChild(ja);
+  const nein = document.createElement("button"); nein.textContent = "Nein, alten Abgleich behalten"; nein.addEventListener("click", () => { vmPopClose(); syncGate.open = false; syncGate.at = 0;
+    addEntry({ typ: "Abgleich", name: `Alter Abgleich behalten (von Hand, ${why})` + (syncGate.last ? `, von ${stamp(new Date(syncGate.last)).slice(0, 8)} Uhr` : ""), start: Date.now() }); try { masterShow(); } catch (e) {} }); p.appendChild(nein);
+  document.getElementById("vmPop").style.display = "flex"; if (announce) say("Neu abgleichen?"); }
 /* Punkt 89: Auswahl beim Kalibrieren */
 function vmPopClose() { document.getElementById("vmPop").style.display = "none"; }
 function vmCalPop() { const p = document.getElementById("vmPopIn"); p.innerHTML = "";
@@ -8968,11 +9075,12 @@ function vmInit() {
     vmShowMenu(true, stEl); }));
   $("vmMenu").addEventListener("click", () => vmShowMenu(true)); $("vmCfg").addEventListener("click", () => vmShowMenu(true, "vsphase")); $("vmBack").addEventListener("click", () => vmShowMenu(false));
   $("vmBack2").addEventListener("click", () => vmShowMenu(false));
+  $("sesSync").addEventListener("click", () => { if (!hrWanted || !vWanted) { vmFlash("Für den Klopfabgleich H10 und Sense verbinden"); return; } addEntry({ typ: "Abgleich", name: "Klopfabgleich von Hand angefordert (Untermenü Session)", start: Date.now() }); syncOpen("von Hand", true); });
   $("vmRec").addEventListener("click", () => $("master").click()); $("vmPhase").addEventListener("click", () => { if (vsSw) { vmFlash("Abschluss läuft, der Schalter geht danach wieder."); return; } $("vsphase").click(); });
   $("vmSes").addEventListener("click", () => vmShowMenu(true, "sesbtn", "ses")); /* 3.1.1: Untermenü Tätigkeit · Session (Punkt 87, 88) */
   $("vmWk").addEventListener("click", () => { vmShowMenu(true, "wkzeit"); setTimeout(() => { try { $("wkzeit").focus(); } catch (e) {} }, 60); });
   $("vmMark").addEventListener("click", () => { try { marker("Marker (Handy)"); if (typeof flush === "function") flush(); $("vmMark").textContent = "✓ Marker"; setTimeout(() => $("vmMark").textContent = "Marker", 1500); } catch (e) {} });
-  $("vmNote").addEventListener("click", vmNoteOpen); $("vmFoto").addEventListener("click", () => { $("barfoto").click(); VMX.foto = Date.now(); vmFotoShow(); }); /* Punkt 86 */
+  $("vmNote").addEventListener("click", vmNoteOpen); $("vmFoto").addEventListener("click", () => { $("barfoto").click(); VMX.foto = Date.now(); vmFotoShow(); try { vmNoteOpen(); } catch (e) {} }); /* Punkt 86; 3.1.2: Notiz zum Foto (Punkt 101) */
   $("barok").addEventListener("click", () => setTimeout(vmNoteClose, 50)); $("barnote").addEventListener("keydown", e => { if (e.key === "Enter") setTimeout(vmNoteClose, 50); });
   $("vmCal").addEventListener("click", vmCalPop); $("vmBlack").addEventListener("click", () => $("blackbtn").click()); /* Punkt 89 */
   $("vmPop").addEventListener("click", e => { if (e.target.id === "vmPop") vmPopClose(); });
