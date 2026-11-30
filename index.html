@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vitalspur 3.1.2.1</title>
+<title>Vitalspur 3.1.2.2</title>
 <style>
   body { font-family: system-ui, sans-serif; max-width: 680px; margin: 1.5rem auto; padding: 0 1rem; color: #222; background: #fafaf7; line-height: 1.5; }
   h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.2rem; }
@@ -171,7 +171,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="recbar" class="off">● Aufzeichnung gestoppt</div>
 <div id="dirwarn">Speicherordner nicht freigegeben. Die Daten bleiben im Gerätespeicher, bis der Ordner wieder freigegeben ist.<br><button id="dirbtn">Ordner freigeben</button></div>
 <div id="vmain" class="day">
-  <div id="vmHead"><b id="vmTitle">Vitalspur 3.1.2.1</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
+  <div id="vmHead"><b id="vmTitle">Vitalspur 3.1.2.2</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
   <div id="vmDev"><button data-d="h10"><i>●</i>H10</button><button data-d="sense"><i>●</i>Sense</button><button data-d="gurt"><i>●</i>Atem</button><button data-d="oxy"><i>●</i>Oxy</button><button data-d="uhr"><i>●</i>Uhr</button><button data-d="temp"><i>●</i>Temp</button></div>
   <div id="vmInfo"></div>
   <div id="vmNoteBox"></div>
@@ -184,7 +184,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="vmPop"><div id="vmPopIn"></div></div>
 <div id="vmenu" style="display:none">
 <button id="vmBack">◀ Zur Hauptansicht</button>
-<h1>Vitalspur 3.1.2.1</h1>
+<h1>Vitalspur 3.1.2.2</h1>
 <div id="verbanner"></div>
 <div class="hint">Herz, Atmung, Bewegung, Klang und Musik mit derselben Uhr, für Tag und Nacht. Die App schreibt alle 5 Minuten in den Speicherordner.</div>
 
@@ -503,6 +503,8 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
   <button id="fsend2" title="Alle neuen Ausschnitte der letzten 10 Tage in eine ZIP">Ausschnitte senden</button> <button class="main" id="saveall">Aktuellen Abschnitt als ZIP (ohne Rohdaten)</button> <button id="ordnew">Speicherordner wählen</button>
   <div id="diagmsg"></div>
   <button id="diagbtn" title="Version, letzte Fehler, Rechenzeiten und Speicherstand in eine kleine Datei (Ordner Diagnose)">Diagnose</button>
+  <button id="rohall" title="Alle Rohdaten aus dem Gerätespeicher (rund 36 h) Stunde für Stunde als einzelne Dateien in den Ordner des heutigen Tages, Unterordner RohAlles; ohne Speicherordner je Stunde eine ZIP in die Downloads. Für die Rechnung am Rechner, wenn der Bericht auf dem Handy nicht fertig wird.">Alle Rohdaten exportieren</button>
+  <button id="catchgo" title="Fehlenden Bericht jetzt nachholen (läuft sonst von selbst, außer ein früherer Versuch hat die Seite beendet)">Bericht nachholen</button>
   <button id="rohbew" title="Rohwerte von Fuß (Sense), Drehrate und Brust (H10) aus dem Gerätespeicher (rund 36 h) als gepackte Datei in den Tagesordner, Unterordner RohBewegung">Rohdaten Bewegung exportieren</button>
   <button id="rohekg" title="Ganzes EKG aus dem Gerätespeicher (rund 36 h) als gepackte Datei in den Tagesordner, Unterordner RohEKG">Roh-EKG exportieren</button>
   <button class="main" id="shareall">Teilen</button>
@@ -4678,6 +4680,65 @@ async function rohBewExport(say) {
   if (h) { const dir = await vsSub(h, parts); await vsPut(dir, name, blob); ort = parts.join("/"); } else vsDownload(blob, name);
   addEntry({ typ: "Daten", name: `Rohdaten Bewegung gespeichert: ${name}, ${nAll} Werte, ${(blob.size / 1e6).toFixed(1).replace(".", ",")} MB, ${ort}`, start: Date.now() });
   return `${(blob.size / 1e6).toFixed(1).replace(".", ",")} MB, ${liste.length} Dateien, in ${ort}`; }
+/* ===== 3.1.2.2: alle Rohdaten aus dem Gerätespeicher exportieren, Stunde für Stunde, ohne alles im Speicher zu halten ===== */
+const ROH_BIN = ["foot", "gyro", "acc"], ROH_BIG = ["ecg", "oxw", "snd", "ppg"];
+async function rohAllExport(say) {
+  await flush(); const now = Date.now(), fl = await vsFirstLast(); if (fl.f == null) throw new Error("Gerätespeicher ist leer");
+  const first = await vsRecAt(fl.f); let a0 = first && Number.isFinite(recTime(first.k || "", first) ) ? recTime(first.k || "", first) : (first && Number.isFinite(first.t) ? first.t : now - 40 * 3600000);
+  if (!Number.isFinite(a0) || a0 < now - 48 * 3600000) a0 = now - 48 * 3600000;
+  const H = 3600000, h = await vsRoot(false), stampNow = idstamp(new Date(now)), sub = "RohAlles_" + stampNow;
+  const parts = [...vsDayParts(vsDayOf(now)), "RohAlles", sub]; const dir = h ? await vsSub(h, parts) : null;
+  const liste = [], ALL = ["acc", "atem", "bat", "beat", "ecg", "evt", "foot", "gyro", "log", "ox", "oxw", "ppg", "rb", "ruuvi", "snd", "sync", "temp", "vhr"];
+  const SMALL = ALL.filter(k => !ROH_BIN.includes(k) && !ROH_BIG.includes(k));
+  let nAll = 0, bytes = 0, tA = null, tB = null;
+  const out = async (name, blob) => { bytes += blob.size; if (dir) await vsPut(dir, name, blob); else hourFiles.push({ name, data: new Uint8Array(await blob.arrayBuffer()) }); };
+  let hourFiles = [];
+  for (let a = Math.floor(a0 / H) * H; a < now; a += H) {
+    const b = Math.min(a + H, now), hs = idstamp(new Date(a)).slice(0, 11); hourFiles = [];
+    for (const grp of [...ROH_BIN.map(k => [k]), ...ROH_BIG.map(k => [k]), SMALL]) {
+      say(`Lese ${grp.length > 1 ? "Übriges" : grp[0]} ${pad(new Date(a).getHours())}:00 …`);
+      const Rr = await readKinds(grp, a, b);
+      for (const k of grp) {
+        const L = (Rr[k] || []).filter(d => d && Number.isFinite(recTime(k, d))); if (!L.length) continue;
+        L.sort((p, q) => recTime(k, p) - recTime(k, q)); const t0 = recTime(k, L[0]), t1 = recTime(k, L[L.length - 1]);
+        if (tA === null || t0 < tA) tA = t0; if (tB === null || t1 > tB) tB = t1;
+        if (ROH_BIN.includes(k)) {
+          const pk = L.filter(p => p.v && p.v.length); if (!pk.length) continue;
+          const n = pk.length; let m = 0; pk.forEach(p => m += p.v.length);
+          const meta = new Float64Array(4 * n), cnt = new Uint32Array(n), val = new Float32Array(m), sl = []; let j = 0;
+          pk.forEach((p, i) => { let si = sl.indexOf(String(p.s)); if (si < 0) { sl.push(String(p.s)); si = sl.length - 1; }
+            meta[4 * i] = p.t; meta[4 * i + 1] = Number.isFinite(p.us) ? p.us : NaN; meta[4 * i + 2] = si; meta[4 * i + 3] = p.r || 0; cnt[i] = p.v.length; for (const x of p.v) val[j++] = x; });
+          const name = `${k}_${hs}.bin`; await out(name, new Blob([new Uint32Array([0x31525356, n, m, 0]), meta, cnt, val]));
+          liste.push({ datei: name, art: k, format: "VSR1", sitzungen: sl, pakete: n, werte: m, von: stamp(new Date(pk[0].t)), bis: stamp(new Date(pk[n - 1].t)),
+            ort: k === "foot" ? (pk.find(p => p.w) || {}).w || null : null, faktor_drehrate: k === "gyro" ? (pk.find(p => p.fo) || {}).fo || null : null }); nAll += m;
+        } else {
+          const lines = L.map(d => JSON.stringify(d) + "\n"), name = `${k}_${hs}.jsonl`; await out(name, new Blob(lines));
+          liste.push({ datei: name, art: k, format: "JSON je Zeile", saetze: L.length, von: stamp(new Date(t0)), bis: stamp(new Date(t1)) }); nAll += L.length; }
+      }
+      await new Promise(r => setTimeout(r, 0));
+    }
+    if (!dir && hourFiles.length) { say(`Packe ${pad(new Date(a).getHours())}:00 …`); vsDownload(await makeZip8(hourFiles), `RohAlles_${hs}.zip`); await new Promise(r => setTimeout(r, 800)); }
+    hourFiles = [];
+  }
+  if (!liste.length) throw new Error("keine Daten im Gerätespeicher");
+  const info = { format: "Vitalspur-RohAlles", version: 1, player: "Vitalspur " + VS_VERSION, erstellt: new Date().toISOString(), von_epoch_ms: Math.round(tA), bis_epoch_ms: Math.round(tB), phase: VS ? { phase: VS.phase, beginn: VS.phaseStart, nacht: vsNight() } : null,
+    aufbau: "Je Art und Stunde eine Datei. foot, gyro, acc als <art>_JJJJMMTT-HH.bin im Format VSR1 (wie RohBewegung: Uint32 'VSR1', n, m, 0; Float64[4n] t_ms, us, Index in sitzungen, Rate; Uint32[n] Werte je Paket; Float32[m] Werte, je drei ein Zeitpunkt). Alle anderen Arten als <art>_JJJJMMTT-HH.jsonl, je Zeile ein Datensatz so, wie er im Gerätespeicher liegt (beat: [t, rr, Sitzung, Ankunft …]; log: {typ, name, start, end …}; ecg: {t, us, r, s, v}; ox, oxw, rb, temp, bat, sync usw.).",
+    zeit: "Zeitpunkt eines Datensatzes: log start, beat [0], sonst t (Epoch ms, Handyuhr).", dateien: liste };
+  const ib = new Blob([JSON.stringify(info, null, 1)]);
+  if (dir) await vsPut(dir, "info.json", ib); else vsDownload(ib, `RohAlles_${stampNow}_info.json`);
+  const ort = dir ? parts.join("/") : "Downloads";
+  addEntry({ typ: "Daten", name: `Alle Rohdaten gespeichert: ${liste.length} Dateien, ${(bytes / 1e6).toFixed(1).replace(".", ",")} MB, ${ort}`, start: Date.now() });
+  return `${liste.length} Dateien, ${(bytes / 1e6).toFixed(1).replace(".", ",")} MB, in ${ort}`;
+}
+$("rohall").addEventListener("click", async () => {
+  const btn = $("rohall"), lab = btn.textContent; if (btn.disabled) return; btn.disabled = true; btn.style.opacity = "0.6";
+  try { await vsRoot(true); } catch (e) {}
+  const t1 = Date.now(), say = m => { btn.textContent = m + ` (${Math.round((Date.now() - t1) / 1000)} s)`; $("savestatus").textContent = "Alle Rohdaten: " + m; };
+  try { const r = await rohAllExport(say); btn.textContent = "Gespeichert: " + r; $("savestatus").textContent = "Alle Rohdaten gespeichert: " + r; }
+  catch (e) { btn.textContent = "Fehler: " + (e.message || e); $("savestatus").textContent = "Alle Rohdaten fehlgeschlagen: " + (e.message || e); addEntry({ typ: "Fehler", name: "Alle Rohdaten fehlgeschlagen: " + (e.message || e), start: Date.now() }); }
+  finally { btn.disabled = false; btn.style.opacity = ""; setTimeout(() => { if (!btn.disabled) btn.textContent = lab; }, 30000); }
+});
+$("catchgo").addEventListener("click", async () => { try { await vsRoot(true); } catch (e) {} vsCatchMark(false); $("savestatus").textContent = "Bericht wird nachgeholt …"; await vsCatchUp(true); });
 $("rohbew").addEventListener("click", async () => {
   const btn = $("rohbew"), lab = btn.textContent; if (btn.disabled) return; btn.disabled = true; btn.style.opacity = "0.6";
   try { await vsRoot(true); } catch (e) {}
@@ -4782,7 +4843,7 @@ async function vsDiagnose() {
 $("diagbtn").addEventListener("click", vsDiagnose);
 
 /* ===== 2.9: Leiste unten festhalten (Ecosia blendet die Adressleiste unten ein) ===== */
-const VS_VERSION = "3.1.2.1";
+const VS_VERSION = "3.1.2.2";
 function barPin() { try { const b = $("vsbar"), vv = window.visualViewport; if (!b || !vv) return;
   const off = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); const tr = off > 0 ? `translateY(${-off}px)` : "";
   if (b.style.transform !== tr) b.style.transform = tr; } catch (e) {} }
@@ -6248,10 +6309,27 @@ async function vsLastData() {
   return m;
 }
 /* 1.9: beim Start Berichte nachholen, solange die Daten noch im Gerätespeicher liegen */
-async function vsCatchUp() {
+/* 3.1.2.2: Schutz gegen eine Absturzschleife. Beendet das Nachholen die Seite (Speicher), startete es bisher bei jedem Laden neu.
+   Vor dem Rechnen steht ein Vermerk in localStorage, danach wird er gelöscht. Steht er beim nächsten Laden noch da, oder steht im Protokoll
+   seit Beginn der Phase ein „Bericht nachgeholt“ ohne spätere „Dauer des Abschlusses“, holt die Seite nicht mehr von selbst nach. */
+var vsCatchBlocked = null;
+function vsCatchKey() { return VS ? (VS.pend ? "p" + VS.pend.a : "l" + VS.phaseStart) : ""; }
+async function vsCatchCrashed() {
+  try { const m = JSON.parse(localStorage.getItem("vs_catch_try") || "null"); if (m && m.k === vsCatchKey()) return "Vermerk"; } catch (e) {}
+  try { const a = VS.pend ? VS.pend.a : VS.phaseStart, L = (await readKind("log", a - 60000, Date.now() + 60000)).sort((x, y) => x.start - y.start);
+    let off = false; for (const r of L) { const n = String(r.name || ""); if (/^Bericht nachgeholt/.test(n)) off = true; else if (/^Dauer des Abschlusses/.test(n)) off = false; }
+    if (off) return "Protokoll"; } catch (e) {}
+  return null;
+}
+function vsCatchMark(on) { try { if (on) localStorage.setItem("vs_catch_try", JSON.stringify({ k: vsCatchKey(), t: Date.now() })); else localStorage.removeItem("vs_catch_try"); } catch (e) {} }
+async function vsCatchUp(force) {
   if (!VS || !db || vsSw || vsRepBusy) return;
   const h = await vsRoot(false); if (!h) { vsCatchWait = true; return; } vsCatchWait = false;
-  vsRepBusy = true;
+  if (!force) { const why = await vsCatchCrashed();
+    if (why) { if (vsCatchBlocked !== vsCatchKey()) { vsCatchBlocked = vsCatchKey(); addEntry({ typ: "Daten", name: `Bericht nachholen nicht von selbst gestartet: ein früherer Versuch hat die Seite beendet (${why}). Rohdaten bleiben im Gerätespeicher; ☰ „Alle Rohdaten exportieren“ oder „Bericht nachholen“.`, start: Date.now() }); }
+      try { $("savestatus").textContent = "Bericht fehlt: Das Nachholen hat beim letzten Mal die Seite beendet und startet nicht mehr von selbst. Unter ☰ bei „Daten als ZIP“: „Alle Rohdaten exportieren“ (für die Rechnung am Rechner) oder „Bericht nachholen“."; } catch (e) {}
+      return; } }
+  vsRepBusy = true; vsCatchMark(true);
   try {
     if (VS.pend) { const p = VS.pend;
       if (Date.now() - p.b < 36 * 3600000) { addEntry({ typ: "Daten", name: `Bericht nachgeholt: ${p.night ? "Nacht" : "Tag"} ab ${hhmm(p.a)} Uhr (beim Schalter nicht fertig geworden)`, start: Date.now() });
@@ -6263,7 +6341,7 @@ async function vsCatchUp() {
         addEntry({ typ: "Daten", name: `Bericht nachgeholt: ${VS.phase} bis ${hhmm(last)} Uhr (Aufnahme ohne Bericht beendet)`, start: Date.now() });
         await vsFlush("Nachholen"); await vsReport(VS.phaseStart, last + 1000, vsNight(), vsDayParts(), VS.dayStart); } }
   } catch (e) { addEntry({ typ: "Fehler", name: "Bericht nachholen: " + (e.message || e), start: Date.now() }); }
-  finally { vsRepBusy = false; }
+  finally { vsRepBusy = false; vsCatchMark(false); }
 }
 
 /* ---------- Schalter Tag/Nacht ---------- */
