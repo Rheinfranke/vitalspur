@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vitalspur 3.1.2.2</title>
+<title>Vitalspur 3.1.3</title>
 <style>
   body { font-family: system-ui, sans-serif; max-width: 680px; margin: 1.5rem auto; padding: 0 1rem; color: #222; background: #fafaf7; line-height: 1.5; }
   h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.2rem; }
@@ -171,7 +171,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="recbar" class="off">● Aufzeichnung gestoppt</div>
 <div id="dirwarn">Speicherordner nicht freigegeben. Die Daten bleiben im Gerätespeicher, bis der Ordner wieder freigegeben ist.<br><button id="dirbtn">Ordner freigeben</button></div>
 <div id="vmain" class="day">
-  <div id="vmHead"><b id="vmTitle">Vitalspur 3.1.2.2</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
+  <div id="vmHead"><b id="vmTitle">Vitalspur 3.1.3</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
   <div id="vmDev"><button data-d="h10"><i>●</i>H10</button><button data-d="sense"><i>●</i>Sense</button><button data-d="gurt"><i>●</i>Atem</button><button data-d="oxy"><i>●</i>Oxy</button><button data-d="uhr"><i>●</i>Uhr</button><button data-d="temp"><i>●</i>Temp</button></div>
   <div id="vmInfo"></div>
   <div id="vmNoteBox"></div>
@@ -184,7 +184,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="vmPop"><div id="vmPopIn"></div></div>
 <div id="vmenu" style="display:none">
 <button id="vmBack">◀ Zur Hauptansicht</button>
-<h1>Vitalspur 3.1.2.2</h1>
+<h1>Vitalspur 3.1.3</h1>
 <div id="verbanner"></div>
 <div class="hint">Herz, Atmung, Bewegung, Klang und Musik mit derselben Uhr, für Tag und Nacht. Die App schreibt alle 5 Minuten in den Speicherordner.</div>
 
@@ -3436,7 +3436,7 @@ function nightJson(NE, A, F, G, E, R, T0) {
 /* ================= Sparmodus: alles auf Herzschläge umbrechen ================= */
 async function buildSpar(D, stamp8) {
   const say2 = t => { $("savestatus").textContent = t; };
-  const { L, BT, AC, EC, SY, AT, TP, FT, FA, GY, offs, nacht } = D;
+  let { L, BT, AC, EC, SY, AT, TP, FT, FA, GY, offs, nacht } = D;
   say2("Rechne: Zeitreihen …"); await wait(20);
   const A = AC.length ? expand(AC, offs, "a", 3) : null;
   const E = EC.length ? expand(EC, offs, "e", 1) : null;
@@ -3444,12 +3444,19 @@ async function buildSpar(D, stamp8) {
   const G = GY.length ? expand(GY, offs, "f", 3, p => p.f || 1) : null;
   say2("Rechne: Klopfabgleich …"); await wait(20);
   /* Abgleich mit allen Sense-Daten, egal ob am Fuß oder am Arm getragen: es ist dieselbe Uhr */
-  const SA = FA && FA.length ? expand(FA, offs, "f", 3, p => p.r === 52 ? 4.096 : 1) : F;
+  let SA = FA && FA.length ? expand(FA, offs, "f", 3, p => p.r === 52 ? 4.096 : 1) : F;
+  /* 3.1.3: Pakete werden nicht mehr gebraucht (nur noch die Angaben zur Drehrate); freigeben, damit lange Aufnahmen in den Speicher passen */
+  const gyInfo = GY && GY.length ? `${GY.length} Pakete, Format ${GY[0].ft}, Faktor ${GY[0].fo ?? "keiner"}` : "keine";
+  D.AC = D.FT = D.FA = D.GY = D.EC = null; AC = FT = FA = GY = EC = null; /* EC: das EKG-Paket liest die Stunden danach selbst */
   const hints = L.filter(r => r.typ === "Abgleich" && /erkannt/.test(r.name)).map(r => r.start);
   const reqs = L.filter(r => r.typ === "Abgleich" && /offen/.test(r.name)).map(r => r.start);
   const preW = F ? stepsDetect(F, G, A).filter(s => s.sicher).map(s => s.t) : [], walkAt = t => { let c = 0; for (const x of preW) if (Math.abs(x - t) <= 5000 && ++c >= 3) return true; return false; };
   const sync = A && SA ? tapSync(A, SA, hints.filter(h => !walkAt(h)), reqs, walkAt) : { gc: [], gf: [], pairs: [], fn: () => 0, drift: null };
   if (A && SA && hints.length && !sync.pairs.length) addEntry({ typ: "Abgleich", name: "Abgleich ohne genaues Paar: Sense nur grob abgestimmt, beim nächsten Mal neu klopfen", start: Date.now() });
+  /* 3.1.3: Von SA (alle Trageorte, nicht verschoben) braucht es danach nur die Fenster nach den Aufforderungen zum Klopfen (9.3); den Rest freigeben */
+  if (SA && SA !== F) { const win = L.filter(r => r.typ === "Abgleich" && /offen/.test(r.name)).map(r => [r.start, r.start + 60000]), idx = [];
+    for (let i = 0; i < SA.t.length; i++) { const t = SA.t[i]; if (win.some(w => t >= w[0] && t < w[1])) idx.push(i); }
+    SA = { t: Float64Array.from(idx, i => SA.t[i]), c: SA.c.map(a => Float32Array.from(idx, i => a[i])) }; }
   if (sync.pairs.length) { if (F) for (let i = 0; i < F.t.length; i++) F.t[i] += sync.fn(F.t[i]); if (G) for (let i = 0; i < G.t.length; i++) G.t[i] += sync.fn(G.t[i]); }
   say2("Rechne: Herzschläge und EKG …"); await wait(20);
   const B = BT.map(b => ({ t: b[0], rr: b[1] })).sort((a, b) => a.t - b.t).filter((b, i, a) => !i || b.t - a[i - 1].t > 200);
@@ -3563,7 +3570,6 @@ async function buildSpar(D, stamp8) {
   ev.forEach(r => PR.push([r.session || null, r.typ, r.block ?? null, r.pos ?? null, r.name, tx(r.start), (r.start - T0) / 1000, r.end ? tx(r.end) : null, r.end ? (r.end - r.start) / 1000 : null, Math.round(r.start)]));
   let nZ = 0, lastZ = -1e15; rows.slice(1).forEach(r => { if (r[19] === "ja") { if (r[34] - lastZ >= 8000) nZ++; lastZ = r[34]; } });
   const nR = steps.filter(s => s.side === "R" && s.sicher).length, nL = steps.filter(s => s.side === "L" && s.sicher).length;
-  const gyInfo = GY.length ? `${GY.length} Pakete, Format ${GY[0].ft}, Faktor ${GY[0].fo ?? "keiner"}` : "keine";
   const KG = L.filter(r => r.typ === "Gewicht").map(r => parseFloat(r.name.replace(",", "."))).filter(Number.isFinite), KGv = KG.length ? KG[KG.length - 1] : null;
   const KR = [["Feld", "Wert"], ["Version", "Vitalspur " + VS_VERSION], ["Gewicht_kg", KGv], ["Datei", stamp8], ["Beginn", dstamp(new Date(T0)) + " " + tx(T0)], ["T0_Epoch_ms", Math.round(T0)],
     ["BigData", $("bigdata").checked ? "an" : "aus"], ["Herzschläge", B.length], ["davon im EKG bestätigt", R.length ? al.ok : "kein EKG"],
@@ -4426,8 +4432,8 @@ async function buildZip(opts) {
   $("savestatus").textContent = "Stelle Daten zusammen …"; vsStep("Lesen");
   await flush();
   const KINDS = ["log", "beat", "snd", "evt", "acc", "ecg", "sync", "atem", "temp", "foot", "ppg", "vhr", "gyro", "ruuvi", "bat", "rb", "ox", "oxw"];
-  const RM = await readKinds(KINDS.filter(k => k !== "log"), A0, B0); const ALL = await Promise.all(KINDS.map(k => k === "log" ? readKind(k) : RM[k])); /* 2.7: ein Durchlauf über den Zeitbereich */
-  const W = ALL.map((arr, i) => arr.filter(d => { const t = recTime(KINDS[i], d); return t >= A0 && t < B0; }));
+  let RM = await readKinds(KINDS.filter(k => k !== "log"), A0, B0); let ALL = await Promise.all(KINDS.map(k => k === "log" ? readKind(k) : RM[k])); /* 2.7: ein Durchlauf über den Zeitbereich */
+  let W = ALL.map((arr, i) => arr.filter(d => { const t = recTime(KINDS[i], d); return t >= A0 && t < B0; }));
   /* Trageorte gelten weiter: letzter Eintrag vor dem Fenster wird an den Anfang gelegt */
   if (Number.isFinite(A0)) ["Trageort", "Trageort Ruuvi", "Trageort Sense", "Proband"].forEach(typ => { const r = ALL[0].filter(x => x.typ === typ && x.start < A0).pop(); if (r && !W[0].some(x => x.typ === typ && x.start < A0 + 60000)) W[0].unshift(Object.assign({}, r, { start: A0 })); });
   /* 2.9.9: Das Gewicht gilt weiter: die letzte Wägung vor dem Fenster (höchstens 7 Tage alt) steht am Anfang, wenn im Fenster selbst nicht gewogen wurde */
@@ -4442,7 +4448,7 @@ async function buildZip(opts) {
     if (ub && Number.isFinite(A0) && !W[0].some(r => r.typ === "Abgleich" && /erkannt/.test(r.name || ""))) { const ra = ub.ref - 8000, rz = Math.min(A0, ub.ref + 8000);
       if (rz > ra) { for (const [i, k] of [[4, "acc"], [9, "foot"], [12, "gyro"]]) { const x = (await readKind(k, ra, rz)).filter(d => { const t = recTime(k, d); return t >= ra && t < rz; }); W[i] = x.concat(W[i]); }
         const hh = ALL[0].find(r => r.typ === "Abgleich" && /erkannt/.test(r.name || "") && Math.abs(r.start - ub.ref) < 3000); if (hh) W[0].unshift(Object.assign({}, hh, { name: hh.name + " (Referenz, übernommen)" })); } } }
-  const [L, BT, SN, EV, AC, EC, SY, AT, TP, FT0, PP, VH, GY, RU, BA, RB, OX, OXW] = W; window.lastOxi = (OX || []).slice().sort((p, q) => p.t - q.t);
+  let [L, BT, SN, EV, AC, EC, SY, AT, TP, FT0, PP, VH, GY, RU, BA, RB, OX, OXW] = W; window.lastOxi = (OX || []).slice().sort((p, q) => p.t - q.t);
   const belt = RB.length ? rbBreaths(RB, calRefs(ALL[0])) : null;
   const files = [], big = $("bigdata").checked && !opts.noRaw && !opts.noBig;
   const pid = (typeof pidVal === "function" && pidVal()) || "ohneID", id = idstamp(new Date());
@@ -4491,7 +4497,10 @@ async function buildZip(opts) {
   const nacht = opts.nacht !== undefined ? !!opts.nacht : $("nacht").checked;
   try {
     vsStep("Rechnen");
-    sp = await buildSpar({ L, BT, AC, EC, SY, AT, TP, FT: FT0.filter(c => (c.w || "Fuß") === "Fuß"), FA: FT0, GY, RU, BA, offs, nacht, belt, rbF: RB.length ? rbFlat(RB) : null, OX: OX || [], OXW: OXW || [] }, id);
+    { /* 3.1.3 (Umbau 106, Stufe A): Die Pakete von Brust, Fuß und Drehrate gehören ab hier nur noch der Rechnung; sie werden dort nach dem Aufbereiten freigegeben. Vorher hielt der Abschluss sie bis zum Ende, und lange Aufnahmen mit 220 Hz beendeten die Seite. */
+      const D = { L, BT, AC, EC, SY, AT, TP, FT: FT0.filter(c => (c.w || "Fuß") === "Fuß"), FA: FT0, GY, RU, BA, offs, nacht, belt, rbF: RB.length ? rbFlat(RB) : null, OX: OX || [], OXW: OXW || [] };
+      RM = null; ALL = null; W = null; AC = null; FT0 = null; GY = null; PP = null; EC = null;
+      sp = await buildSpar(D, id); }
     if (sp && sp.raw && belt) sp.raw.belt = belt;
     try { beltCsv(); } catch (e) {}
     if (sp && sp.raw) sp.raw.rbRaw = RB.length ? rbFlat(RB) : null; /* 1.9.1: Atem um die Zuckung aus dem Gurt */
@@ -4543,9 +4552,9 @@ async function buildZip(opts) {
   JoZ = null; kernObj = null;
   $("savestatus").textContent = "Packe ZIP …"; vsStep("Packen");
   if (opts.zipLater) { const zipP = makeZip8(out); zipP.catch(() => {}); vsStep(null); /* 3.0.0: das ZIP entsteht im Hintergrund, während die Dateien geschrieben werden */
-    return { blob: null, zipP, name: P + (opts.kind || "Messung") + ".zip", list: out.map(f => f.name).join(", "), kern, out, sp, raw: { EC, OXW } }; }
+    return { blob: null, zipP, name: P + (opts.kind || "Messung") + ".zip", list: out.map(f => f.name).join(", "), kern, out, sp, raw: { EC: null, OXW } }; }
   const blob = await makeZip8(out); vsStep(null);
-  return { blob, name: P + (opts.kind || "Messung") + ".zip", list: out.map(f => f.name).join(", "), kern, out, sp, raw: { EC, OXW } };
+  return { blob, name: P + (opts.kind || "Messung") + ".zip", list: out.map(f => f.name).join(", "), kern, out, sp, raw: { EC: null, OXW } };
 }
 /* Ordner merken: Handle in eigener IndexedDB, je Player ein Ordner (Tagesdaten oder Nachtdaten) */
 const ORD = { key: () => "vitalspur", name: () => "Vitalspur" };
@@ -4843,7 +4852,7 @@ async function vsDiagnose() {
 $("diagbtn").addEventListener("click", vsDiagnose);
 
 /* ===== 2.9: Leiste unten festhalten (Ecosia blendet die Adressleiste unten ein) ===== */
-const VS_VERSION = "3.1.2.2";
+const VS_VERSION = "3.1.3";
 function barPin() { try { const b = $("vsbar"), vv = window.visualViewport; if (!b || !vv) return;
   const off = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); const tr = off > 0 ? `translateY(${-off}px)` : "";
   if (b.style.transform !== tr) b.style.transform = tr; } catch (e) {} }
