@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulsankunft an vier Stellen</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:14px;background:#111;color:#eee;font-size:17px;line-height:1.4}
+button{font-size:17px;padding:12px 14px;margin:5px 0;border-radius:8px;border:2px solid #666;background:#2a2a2a;color:#eee;width:100%}
+button:active{background:#555;border-color:#ddd}
+button.busy{border-color:#f2a600;background:#3a3220}button.done{border-color:#5ce07a}button.err{border-color:#ff6b6b}
+.row{display:flex;gap:8px;align-items:center}.row button{flex:1}.st{flex:1.2;font-size:14px;color:#9ab}
+.ok{color:#5ce07a}.bad{color:#ff6b6b}.info{color:#9ab}
+pre{white-space:pre-wrap;word-break:break-all;background:#1b1b1b;padding:8px;border-radius:6px;font-size:13px;max-height:40vh;overflow:auto}
+h1{font-size:20px}h2{font-size:17px;margin:14px 0 4px}
+</style></head><body>
+<h1>Pulsankunft an vier Stellen</h1>
+<p class="info">H10 an der Brust (EKG), Sense am Handgelenk (PPG), PC-60FW an der Fingerkuppe, O2Ring am Fingeranfang. Erst alle vier verbinden, dann „Aufnahme starten“, ruhig liegen, nach 20 bis 30 min „Aufnahme beenden“ und „Rohdaten speichern“. Bildschirm bleibt an; Seite im Vordergrund lassen.</p>
+<h2>Geräte</h2>
+<div class="row"><button id="bh">H10 verbinden</button><span class="st" id="sh">aus</span></div>
+<div class="row"><button id="bs">Sense verbinden</button><span class="st" id="ss">aus</span></div>
+<div class="row"><button id="bp">PC-60FW verbinden</button><span class="st" id="sp">aus</span></div>
+<div class="row"><button id="bo">O2Ring verbinden</button><span class="st" id="so">aus</span></div>
+<h2>Aufnahme</h2>
+<button id="rec">Aufnahme starten</button>
+<button id="mark">Marke setzen</button>
+<button id="save">Rohdaten speichern</button>
+<pre id="out">Bereit.</pre>
+<script>
+const $=id=>document.getElementById(id), out=$("out");
+const PMD_SVC="fb005c80-02e7-f387-1cad-8acd2d8df0c8",PMD_CP="fb005c81-02e7-f387-1cad-8acd2d8df0c8",PMD_DATA="fb005c82-02e7-f387-1cad-8acd2d8df0c8";
+const NUS="6e400001-b5a3-f393-e0a9-e50e24dcca9e",NUS_TX="6e400003-b5a3-f393-e0a9-e50e24dcca9e";
+const O2S="e8fb0001-a14b-98f9-831b-4e2941d01248";
+const T0=performance.now(), E0=Date.now();
+const now=()=>+(performance.now()-T0).toFixed(1);
+const log=(t,c)=>{if(out.textContent==="Bereit.")out.textContent="";const s=document.createElement("div");if(c)s.className=c;s.textContent=new Date().toTimeString().slice(0,8)+"  "+t;out.appendChild(s);out.scrollTop=out.scrollHeight;};
+const hx=u=>{let s="";for(const b of u)s+=(b<16?"0":"")+b.toString(16);return s;};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let recOn=false; const R={h10:[],sense:[],pc60:[],o2:[],cp:[],marks:[]}; const N={h10:0,sense:0,pc60:0,o2:0};
+function keep(k,u){N[k]++; if(recOn)R[k].push([now(),hx(u)]);}
+/* Todo 125: Knopf zeigt sofort, dass er gedrückt wurde */
+function btn(id,label,fn){const b=$(id);b.onclick=async()=>{b.className="busy";b.textContent=label+" · läuft …";try{const r=await fn();b.className=r===false?"err":"done";b.textContent=label+(r===false?" · Fehler":" · fertig");}catch(e){b.className="err";b.textContent=label+" · Fehler";log(label+": "+(e.message||e),"bad");}};}
+setInterval(()=>{for(const [k,id] of [["h10","sh"],["sense","ss"],["pc60","sp"],["o2","so"]]){const el=$(id);if(el.dataset.on)el.textContent=el.dataset.on+" · Pakete "+N[k]+(recOn?" · aufgenommen "+R[k].length:"");}},1000);
+
+/* Polar: Antworten am Steuerkanal */
+function polar(name){const o={cp:null,resp:null};o.onCp=e=>{const v=new Uint8Array(e.target.value.buffer.slice(0));R.cp.push([now(),name,hx(v)]);if(v[0]===0xF0&&o.resp){const r=o.resp;o.resp=null;r(v);}};
+ o.send=bytes=>new Promise(async res=>{const to=setTimeout(()=>{o.resp=null;res(null);},4000);o.resp=v=>{clearTimeout(to);res(v);};try{await o.cp.writeValueWithResponse(new Uint8Array(bytes));}catch(e){clearTimeout(to);o.resp=null;res(null);}});return o;}
+btn("bh","H10 verbinden",async()=>{
+  const dev=await navigator.bluetooth.requestDevice({filters:[{namePrefix:"Polar H"}],optionalServices:[PMD_SVC]});
+  const g=await dev.gatt.connect(),s=await g.getPrimaryService(PMD_SVC),P=polar("h10");P.cp=await s.getCharacteristic(PMD_CP);const d=await s.getCharacteristic(PMD_DATA);
+  P.cp.addEventListener("characteristicvaluechanged",P.onCp);d.addEventListener("characteristicvaluechanged",e=>keep("h10",new Uint8Array(e.target.value.buffer.slice(0))));
+  await P.cp.startNotifications();await d.startNotifications();
+  const r=await P.send([0x02,0x00,0x00,0x01,0x82,0x00,0x01,0x01,0x0E,0x00]);
+  const ok=r&&r[3]===0;log("H10 "+dev.name+": EKG 130 Hz "+(ok?"gestartet":"Antwort "+(r?hx(r):"keine")),ok?"ok":"bad");$("sh").dataset.on=dev.name+(ok?" · EKG":" · EKG?");return ok;});
+btn("bs","Sense verbinden",async()=>{
+  const dev=await navigator.bluetooth.requestDevice({filters:[{namePrefix:"Polar Sense"}],optionalServices:[PMD_SVC]});
+  const g=await dev.gatt.connect(),s=await g.getPrimaryService(PMD_SVC),P=polar("sense");P.cp=await s.getCharacteristic(PMD_CP);const d=await s.getCharacteristic(PMD_DATA);
+  P.cp.addEventListener("characteristicvaluechanged",P.onCp);d.addEventListener("characteristicvaluechanged",e=>keep("sense",new Uint8Array(e.target.value.buffer.slice(0))));
+  await P.cp.startNotifications();await d.startNotifications();
+  const sd=await P.send([0x02,0x09]);log("Sense SDK-Modus: "+(sd?hx(sd):"keine Antwort"));await wait(500);
+  let ok=false,used=0;for(const rate of [176,135,55]){const r=await P.send([0x02,0x01,0x00,0x01,rate&255,rate>>8,0x01,0x01,0x16,0x00,0x04,0x01,0x04]);
+    log(`Sense PPG ${rate} Hz: `+(r?hx(r):"keine Antwort"));if(r&&r[3]===0){ok=true;used=rate;break;}await wait(300);}
+  $("ss").dataset.on=dev.name+(ok?" · PPG "+used+" Hz":" · PPG?");return ok;});
+btn("bp","PC-60FW verbinden",async()=>{
+  const dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[NUS]});
+  const g=await dev.gatt.connect(),s=await g.getPrimaryService(NUS),c=await s.getCharacteristic(NUS_TX);
+  c.addEventListener("characteristicvaluechanged",e=>keep("pc60",new Uint8Array(e.target.value.buffer.slice(0))));await c.startNotifications();
+  log("PC-60FW "+(dev.name||"")+": verbunden","ok");$("sp").dataset.on=(dev.name||"PC-60FW");});
+/* O2Ring: Abfrage alle 250 ms (Befund 01.12.) */
+function crc8(a,n){let c=0;for(let i=0;i<n;i++){c^=a[i];for(let k=0;k<8;k++)c=(c&0x80)?((c<<1)^7)&255:(c<<1)&255;}return c;}
+let o2seq=0;
+function o2frame(cmd,pl=[]){const n=pl.length,f=new Uint8Array(8+n);f[0]=0xA5;f[1]=cmd;f[2]=(~cmd)&255;f[3]=0;f[4]=(o2seq++)&255;f[5]=n&255;f[6]=n>>8;f.set(pl,7);f[7+n]=crc8(f,7+n);return f;}
+btn("bo","O2Ring verbinden",async()=>{
+  const dev=await navigator.bluetooth.requestDevice({filters:[{namePrefix:"O2"}],optionalServices:[O2S]});
+  const g=await dev.gatt.connect(),s=await g.getPrimaryService(O2S),cs=await s.getCharacteristics();let wr=null,nt=null;
+  for(const c of cs){if(!wr&&(c.properties.writeWithoutResponse||c.properties.write))wr=c;if(!nt&&c.properties.notify)nt=c;}
+  let buf=new Uint8Array(0),wait1=null;
+  nt.addEventListener("characteristicvaluechanged",e=>{const v=new Uint8Array(e.target.value.buffer.slice(0));const nb=new Uint8Array(buf.length+v.length);nb.set(buf);nb.set(v,buf.length);buf=nb;
+    while(buf.length>=8){let i=buf.indexOf(0xA5);if(i<0){buf=new Uint8Array(0);break;}if(i)buf=buf.slice(i);if(buf.length<8)break;const L=buf[5]|(buf[6]<<8),tot=8+L;if(buf.length<tot)break;const f=buf.slice(0,tot);buf=buf.slice(tot);keep("o2",f);if(wait1){const w=wait1;wait1=null;w(f);}}});
+  await nt.startNotifications();
+  const ask=(cmd,pl,ms=1200)=>new Promise(async r=>{let d=false;wait1=f=>{d=true;r(f);};const f=o2frame(cmd,pl);for(let i=0;i<f.length;i+=20){const c=f.slice(i,i+20);wr.properties.writeWithoutResponse?await wr.writeValueWithoutResponse(c):await wr.writeValue(c);}setTimeout(()=>{if(!d){wait1=null;r(null);}},ms);});
+  await ask(0xFF,[],1000);await ask(0x10,[0x00]);
+  log("O2Ring "+dev.name+": frage alle 250 ms ab","ok");$("so").dataset.on=dev.name;
+  (async()=>{while(dev.gatt.connected){const t=performance.now();await ask(0x04,[],800);const r=250-(performance.now()-t);if(r>0)await wait(r);}log("O2Ring getrennt","bad");})();});
+let lock=null;
+btn("rec","Aufnahme",async()=>{
+  if(!recOn){recOn=true;R.marks.push([now(),"Beginn"]);try{lock=await navigator.wakeLock.request("screen");}catch(e){log("Bildschirm-Sperre nicht verhindert: "+(e.message||e),"bad");}
+    log("Aufnahme läuft. Ruhig liegen.","ok");setTimeout(()=>{$("rec").textContent="Aufnahme beenden";$("rec").className="busy";},50);}
+  else{recOn=false;R.marks.push([now(),"Ende"]);try{lock&&lock.release();}catch(e){}log(`Aufnahme beendet: H10 ${R.h10.length}, Sense ${R.sense.length}, PC-60FW ${R.pc60.length}, O2Ring ${R.o2.length} Pakete.`,"ok");setTimeout(()=>{$("rec").textContent="Aufnahme starten";$("rec").className="done";},50);}});
+btn("mark","Marke",async()=>{R.marks.push([now(),"Marke"]);log("Marke gesetzt");});
+btn("save","Rohdaten speichern",async()=>{const b=new Blob([JSON.stringify({format:"ZZ_puls4_test",version:1,erstellt:new Date().toISOString(),t0_epoch_ms:E0,hinweis:"Zeiten in ms ab t0 (performance.now), Pakete als Hex",daten:R})],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ZZ_puls4_"+new Date().toISOString().replace(/[:.]/g,"-")+".json";a.click();log("Gespeichert (Downloads), "+(b.size/1e6).toFixed(1)+" MB","ok");});
+</script>
+</body></html>
