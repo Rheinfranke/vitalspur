@@ -44,8 +44,8 @@ const go=$("go");
 go.onclick=async()=>{go.className="busy";go.textContent="Test läuft …";
  try{await run();go.className="done";go.textContent="Test fertig";}catch(e){log("Fehler: "+(e.message||e),"bad");go.className="err";go.textContent="Test: Fehler";}};
 async function run(){
+  const dev=await navigator.bluetooth.requestDevice({filters:[{namePrefix:"O2"}],optionalServices:[SVC]});
   frames=[];raw=[];waveAll=[];buf=new Uint8Array(0);wr=null;seq=0;
-  const dev=await navigator.bluetooth.requestDevice({filters:[{namePrefix:"O2"}],optionalServices:[SVC]}).catch(async()=>navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[SVC]}));
   log("Gewählt: "+(dev.name||"(ohne Namen)"),"ok");
   const g=await dev.gatt.connect(), sv=await g.getPrimaryService(SVC), chs=await sv.getCharacteristics();
   let nt=null;for(const c of chs){const p=c.properties;log("Merkmal "+c.uuid+" ["+["read","write","writeWithoutResponse","notify","indicate"].filter(k=>p[k]).join(", ")+"]");if(!wr&&(p.writeWithoutResponse||p.write))wr=c;if(!nt&&(p.notify||p.indicate))nt=c;}
@@ -71,8 +71,9 @@ async function run(){
   log("── Zusammenfassung ──","ok");
   log(`Abfragen ${polls}, ohne Antwort ${fails}, Prüfsumme falsch ${bad}`);
   log(`Werte der Welle empfangen: ${samples} in ${secs.toFixed(1)} s = ${(secs?samples/secs:0).toFixed(1)} je s`);
-  log(`Zähler (offset) lief ${(last&&first)?(last.off-first.off):0} in derselben Zeit = ${byOff.toFixed(1)} je s`);
-  log(`Lücken laut Zähler: ${gaps} Werte · doppelt: ${ovl} Werte`,gaps?"bad":"ok");
+  const ohne1=waveAll.slice(1), s1=ohne1.reduce((a,x)=>a+x.n,0), d1=ohne1.length>1?(ohne1[ohne1.length-1].t-waveAll[0].t)/1000:0;
+  log(`ohne die erste Antwort (Vorrat): ${s1} Werte in ${d1.toFixed(1)} s = ${(d1?s1/d1:0).toFixed(1)} je s`);
+  log("Feld offset ist kein Zähler (immer "+[...new Set(waveAll.map(x=>x.off))].join(", ")+").","info");
   const ns=waveAll.map(x=>x.n);if(ns.length)log(`Werte je Antwort: min ${Math.min(...ns)}, max ${Math.max(...ns)}`);
   const rts=waveAll.map(x=>x.rt).sort((a,b)=>a-b);if(rts.length)log(`Antwortzeit: Median ${rts[rts.length>>1]} ms, 95 % unter ${rts[Math.floor(rts.length*.95)]} ms`);
 }
