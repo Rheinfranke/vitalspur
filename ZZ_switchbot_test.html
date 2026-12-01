@@ -24,6 +24,10 @@ h1{font-size:21px}h2{font-size:18px;margin-top:20px}
 <h2>Test C: Verbinden und Dienste auflisten</h2>
 <button id="tc">Test C starten</button>
 
+<h2>Test D: Werte über die Verbindung abfragen</h2>
+<p class="info">Bitte vorher die Werte am Display des SwitchBot notieren (Temperatur, Feuchte, CO2).</p>
+<button id="td">Test D starten</button>
+
 <h2>Ergebnis</h2>
 <pre id="out">Noch kein Test gelaufen.</pre>
 <button id="copy">Ergebnis kopieren</button>
@@ -69,6 +73,19 @@ btn("tc","Test C",async()=>{
   try{const sv=await g.getPrimaryServices(); for(const s of sv){log("Dienst "+s.uuid); try{const ch=await s.getCharacteristics(); ch.forEach(c=>log("   Merkmal "+c.uuid+" ["+Object.keys(c.properties.__proto__).filter(k=>c.properties[k]===true).join(", ")+"]"));}catch(e){log("   Merkmale nicht lesbar: "+(e.message||e));}}}
   catch(e){log("Dienste nicht lesbar: "+(e.message||e),"bad");}
   try{g.disconnect();log("Getrennt.","info");}catch(e){}
+});
+btn("td","Test D",async()=>{
+  if(!dev){log("Erst Test B (Gerät wählen).","bad");return false;}
+  log("Verbinde …","info"); const g=await dev.gatt.connect();
+  const sv=await g.getPrimaryService(SB_SVC), rx=await sv.getCharacteristic("cba20002-224d-11e6-9fb8-0002a5d5c51b"), tx=await sv.getCharacteristic("cba20003-224d-11e6-9fb8-0002a5d5c51b");
+  let got=0; tx.addEventListener("characteristicvaluechanged",e=>{got++;const v=e.target.value;log("Antwort: "+hex(v),"ok");
+    try{if(v.byteLength>=4&&v.getUint8(0)===1){const fr=v.getUint8(1)&15,b2=v.getUint8(2),t=(b2&127)+fr/10,sg=(b2&128)?1:-1,h=v.getUint8(3)&127;log(`   gedeutet: ${(sg*t).toFixed(1)} °C, Feuchte ${h} %`+(v.byteLength>=6?`, Bytes danach (CO2?): ${hex(new DataView(v.buffer,v.byteOffset+4))}`:""),"info");}}catch(x){}});
+  await tx.startNotifications(); log("Höre auf Antworten.","info");
+  const cmds=[["57 0f 31","Temperatur und Feuchte"],["57 02","Grundangaben"],["57 0f 32","unbekannt 0f 32"],["57 0f 33","unbekannt 0f 33"]];
+  for(const [c,what] of cmds){const b=new Uint8Array(c.split(" ").map(x=>parseInt(x,16)));log(`Sende ${c} (${what})`,"info");
+    try{await rx.writeValueWithResponse(b);}catch(e){try{await rx.writeValueWithoutResponse(b);}catch(e2){log("Senden gescheitert: "+(e2.message||e2),"bad");}}
+    await new Promise(r=>setTimeout(r,2500));}
+  try{g.disconnect();}catch(e){} log(`Getrennt. ${got} Antworten.`,got?"ok":"bad"); return got>0;
 });
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(out.innerText);$("copy").textContent="Kopiert";$("copy").className="done";}catch(e){$("copy").textContent="Kopieren ging nicht, bitte Bildschirmfoto";$("copy").className="err";}};
 </script>
