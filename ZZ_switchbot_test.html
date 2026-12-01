@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SwitchBot-Test für Vitalspur</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:16px;background:#111;color:#eee;font-size:17px;line-height:1.4}
+button{font-size:17px;padding:12px 14px;margin:6px 0;border-radius:8px;border:2px solid #666;background:#2a2a2a;color:#eee;width:100%;transition:background .1s}
+button:active{background:#555;border-color:#ddd}
+button.busy{border-color:#f2a600;background:#3a3220}
+button.done{border-color:#5ce07a}
+button.err{border-color:#ff6b6b}
+.ok{color:#5ce07a}.bad{color:#ff6b6b}.info{color:#9ab}
+pre{white-space:pre-wrap;word-break:break-all;background:#1b1b1b;padding:8px;border-radius:6px;font-size:13px;max-height:55vh;overflow:auto}
+h1{font-size:21px}h2{font-size:18px;margin-top:20px}
+</style></head><body>
+<h1>SwitchBot-Test für Vitalspur</h1>
+<p class="info">Prüft, ob der Browser die Werte des SwitchBot Meter Pro (CO2) empfangen kann. Es wird nichts gespeichert.</p>
+
+<h2>Test A: Browser kann Werbepakete lesen?</h2>
+<button id="ta">Test A starten</button>
+
+<h2>Test B: Gerät wählen und mithören</h2>
+<button id="tb">Test B starten (Auswahl öffnet sich)</button>
+
+<h2>Test C: Verbinden und Dienste auflisten</h2>
+<button id="tc">Test C starten</button>
+
+<h2>Ergebnis</h2>
+<pre id="out">Noch kein Test gelaufen.</pre>
+<button id="copy">Ergebnis kopieren</button>
+
+<script>
+const $=id=>document.getElementById(id), out=$("out");
+const SB_SVC="cba20d00-224d-11e6-9fb8-0002a5d5c51b", SB_CID=0x0969;
+let dev=null, nAdv=0;
+const log=(t,c)=>{if(out.textContent==="Noch kein Test gelaufen.")out.textContent="";const s=document.createElement("div");if(c)s.className=c;s.textContent=new Date().toTimeString().slice(0,8)+"  "+t;out.appendChild(s);out.scrollTop=out.scrollHeight;};
+const hex=dv=>Array.from(new Uint8Array(dv.buffer,dv.byteOffset,dv.byteLength)).map(b=>b.toString(16).padStart(2,"0")).join(" ");
+/* Todo 125: jeder Knopf zeigt sofort, dass er gedrückt wurde */
+function btn(id,label,fn){const b=$(id);b.onclick=async()=>{b.className="busy";b.textContent=label+" · läuft …";try{const r=await fn();b.className=r===false?"err":"done";b.textContent=label+(r===false?" · Fehler":" · fertig");}catch(e){b.className="err";b.textContent=label+" · Fehler";log("Fehler: "+(e.message||e),"bad");}};}
+btn("ta","Test A",async()=>{
+  const bt=navigator.bluetooth;
+  log("Web Bluetooth vorhanden: "+(bt?"ja":"nein"),bt?"ok":"bad"); if(!bt)return false;
+  log("requestLEScan (alle Werbepakete): "+(typeof bt.requestLEScan==="function"?"ja":"nein"));
+  log("watchAdvertisements (Werbepakete eines gewählten Geräts): "+(typeof BluetoothDevice!=="undefined"&&"watchAdvertisements" in BluetoothDevice.prototype?"ja":"nein"));
+  try{log("Bluetooth verfügbar: "+(await bt.getAvailability()?"ja":"nein"));}catch(e){}
+  log("Browser: "+navigator.userAgent,"info");
+});
+function onAdv(ev){
+  nAdv++; const parts=[`Werbepaket ${nAdv}: RSSI ${ev.rssi}`];
+  ev.manufacturerData.forEach((dv,cid)=>parts.push(`Hersteller 0x${cid.toString(16).padStart(4,"0")}: ${hex(dv)}`));
+  ev.serviceData.forEach((dv,uuid)=>parts.push(`Dienst ${uuid}: ${hex(dv)}`));
+  log(parts.join(" | "),"ok");
+}
+btn("tb","Test B",async()=>{
+  const bt=navigator.bluetooth; if(!bt){log("kein Web Bluetooth","bad");return false;}
+  log("Auswahl öffnet sich: bitte das SwitchBot-Gerät wählen (Name oft „WoSensor…“, „Meter…“ oder ohne Namen).","info");
+  dev=await bt.requestDevice({acceptAllDevices:true,optionalServices:[SB_SVC,"0000fd3d-0000-1000-8000-00805f9b34fb"],optionalManufacturerData:[SB_CID]});
+  log("Gewählt: "+(dev.name||"(ohne Namen)")+" · Kennung "+dev.id,"ok");
+  if(!("watchAdvertisements" in dev)){log("watchAdvertisements fehlt: Werbepakete im Browser nicht lesbar (Einstellung „Experimental Web Platform features“ einschalten).","bad");return false;}
+  dev.addEventListener("advertisementreceived",onAdv);
+  try{await dev.watchAdvertisements();log("Höre mit … 60 s. Werbepakete erscheinen unten, wenn welche kommen.","info");}
+  catch(e){log("watchAdvertisements gescheitert: "+(e.message||e),"bad");return false;}
+  await new Promise(r=>setTimeout(r,60000));
+  try{dev.unwatchAdvertisements&&dev.unwatchAdvertisements();}catch(e){}
+  log(`Ende des Mithörens: ${nAdv} Werbepakete empfangen.`,nAdv?"ok":"bad"); return nAdv>0;
+});
+btn("tc","Test C",async()=>{
+  if(!dev){log("Erst Test B (Gerät wählen).","bad");return false;}
+  log("Verbinde …","info"); const g=await dev.gatt.connect(); log("Verbunden.","ok");
+  try{const sv=await g.getPrimaryServices(); for(const s of sv){log("Dienst "+s.uuid); try{const ch=await s.getCharacteristics(); ch.forEach(c=>log("   Merkmal "+c.uuid+" ["+Object.keys(c.properties.__proto__).filter(k=>c.properties[k]===true).join(", ")+"]"));}catch(e){log("   Merkmale nicht lesbar: "+(e.message||e));}}}
+  catch(e){log("Dienste nicht lesbar: "+(e.message||e),"bad");}
+  try{g.disconnect();log("Getrennt.","info");}catch(e){}
+});
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(out.innerText);$("copy").textContent="Kopiert";$("copy").className="done";}catch(e){$("copy").textContent="Kopieren ging nicht, bitte Bildschirmfoto";$("copy").className="err";}};
+</script>
+</body></html>
