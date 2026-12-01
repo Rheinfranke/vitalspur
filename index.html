@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vitalspur 3.1.3</title>
+<title>Vitalspur 4.0.0</title>
 <style>
   body { font-family: system-ui, sans-serif; max-width: 680px; margin: 1.5rem auto; padding: 0 1rem; color: #222; background: #fafaf7; line-height: 1.5; }
   h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.2rem; }
@@ -120,6 +120,9 @@ details.legbox > summary { font-size: 12px; color: #666; cursor: pointer; }
 #vmain.night { background: #0d1117; color: #e6edf3; } #vmain.day { background: #ffffff; color: #222; }
 #vmHead { display: flex; align-items: center; gap: .4rem; } #vmHead b { font-size: 1.05rem; } #vmClock { font-variant-numeric: tabular-nums; opacity: .85; }
 #vmHead button { margin: 0; padding: .25rem .7rem; }
+#ksLine { font-size: .78rem; opacity: .8; margin: .1rem 0 .2rem; } #ksLine.bad { color: #fff; background: #c0392b; opacity: 1; padding: .15rem .4rem; border-radius: 4px; }
+#kswarn { display: none; background: #c0392b; color: #fff; padding: .6rem .8rem; font-weight: 600; border-radius: 6px; margin: .3rem 0; } #kswarn button { margin-top: .4rem; background: #fff; color: #b00020; font-weight: 700; }
+button.ksTap { outline: 3px solid #888; outline-offset: 1px; filter: brightness(.85); }
 #vmDev { display: grid; grid-template-columns: repeat(6, 1fr); gap: .3rem; margin: .35rem 0; }
 #vmDev button { margin: 0; padding: .3rem .2rem; font-size: .85rem; border-width: 2px; white-space: nowrap; overflow: hidden; }
 #vmDev button i { font-style: normal; margin-right: .2rem; }
@@ -171,7 +174,9 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="recbar" class="off">● Aufzeichnung gestoppt</div>
 <div id="dirwarn">Speicherordner nicht freigegeben. Die Daten bleiben im Gerätespeicher, bis der Ordner wieder freigegeben ist.<br><button id="dirbtn">Ordner freigeben</button></div>
 <div id="vmain" class="day">
-  <div id="vmHead"><b id="vmTitle">Vitalspur 3.1.3</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
+  <div id="vmHead"><b id="vmTitle">Vitalspur 4.0.0</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
+  <div id="kswarn"><b>Kartenspeicher</b> <span id="kswarnTxt"></span><br><button id="ksbtn">Ordner freigeben und nachschreiben</button></div>
+  <div id="ksLine" class="ok">Karte: bereit</div>
   <div id="vmDev"><button data-d="h10"><i>●</i>H10</button><button data-d="sense"><i>●</i>Sense</button><button data-d="gurt"><i>●</i>Atem</button><button data-d="oxy"><i>●</i>Oxy</button><button data-d="uhr"><i>●</i>Uhr</button><button data-d="temp"><i>●</i>Temp</button></div>
   <div id="vmInfo"></div>
   <div id="vmNoteBox"></div>
@@ -184,7 +189,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="vmPop"><div id="vmPopIn"></div></div>
 <div id="vmenu" style="display:none">
 <button id="vmBack">◀ Zur Hauptansicht</button>
-<h1>Vitalspur 3.1.3</h1>
+<h1>Vitalspur 4.0.0</h1>
 <div id="verbanner"></div>
 <div class="hint">Herz, Atmung, Bewegung, Klang und Musik mit derselben Uhr, für Tag und Nacht. Die App schreibt alle 5 Minuten in den Speicherordner.</div>
 
@@ -561,7 +566,7 @@ function openDb() {
     r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
   });
 }
-function put(k, d) { queue.push({ k, d }); counts[k] = (counts[k] || 0) + 1; }
+function put(k, d) { queue.push({ k, d }); ksMirror(k, d); counts[k] = (counts[k] || 0) + 1; }
 function flush() {
   try { if (typeof bPhFlush === "function") bPhFlush(); } catch (e) {} /* 2.9.6 */
   if (!db || !queue.length) return Promise.resolve();
@@ -601,8 +606,8 @@ async function vsKeyAtTime(t) {
    Aufbau eines Blocks (little endian): Uint32 'VSB1', Uint32 n, Uint32 Länge des JSON-Teils, Uint32 Merker (1 = Sonderwerte im JSON); Float64[n] Schlüssel; Float64[n] Zeit je Datensatz;
    Uint8[n] Art (Index in kinds), auf 8 Byte aufgefüllt; JSON {v, kinds, secs, b} auf 8 Byte aufgefüllt; danach die Zahlenreihen. Lange Zahlenreihen (ab 8 Werten) stehen nicht im JSON,
    sondern als Int16, Int32, Int16 oder Int32 in Hundertsteln oder Float64 dahinter; im JSON steht an ihrer Stelle ein Verweis. Die Werte kommen bitgenau zurück. */
-const BLK = { on: true, dir: null, idx: null, busy: false, N: 4000, keep: 30 * 3600000, fehler: 0, bypass: false, last: null, MAGIC: 0x31425356 };
-try { if (localStorage.getItem("vs_blk_aus")) BLK.on = false; } catch (e) {}
+const BLK = { on: false, /* 4.0.0: aus, die Karte ersetzt den Zwischenspeicher */ dir: null, idx: null, busy: false, N: 4000, keep: 30 * 3600000, fehler: 0, bypass: false, last: null, MAGIC: 0x31425356 };
+
 function idbBatch(after, N, upTo) {
   return new Promise((res, rej) => { try { const st = db.transaction("rec").objectStore("rec"); let rg = null;
       const lo = Number.isFinite(after), hi = Number.isFinite(upTo);
@@ -717,7 +722,7 @@ setTimeout(() => { blkCatch(); }, 25000);
 /* Blöcke prüfen: der letzte Datensatz jedes Blocks muss noch mit derselben Zeit im Gerätespeicher stehen */
 function blkCheck(list) { return new Promise(res => { if (!list.length) return res([]); try { const st = db.transaction("rec").objectStore("rec"), out = new Array(list.length); let left = list.length;
       list.forEach((x, i) => { const r = st.get(x.k1); r.onsuccess = () => { const v = r.result; if (!v) out[i] = 0; else { const t = recTime(v.k, v.d); out[i] = v.k === x.sk && (t === x.st || (x.st === null && !Number.isFinite(t))) ? 1 : -1; } if (!--left) res(out); }; r.onerror = () => { out[i] = 0; if (!--left) res(out); }; }); } catch (e) { res(list.map(() => 0)); } }); }
-async function readKinds(kinds, a, b) {
+async function readKindsIdb(kinds, a, b) {
   const T = performance.now(), out = {}; kinds.forEach(k => out[k] = []); const set = new Set(kinds), M = 600000, S = { bloecke: 0, ausBlock: 0, ausSpeicher: 0, ms: 0 };
   let over = 0, stop = false;
   const take = (k, d, t) => { if (t > b + M) { if (++over > 3000) { stop = true; return false; } } else over = 0; if (set.has(k) && t >= a && t < b) out[k].push(d); return true; };
@@ -741,6 +746,124 @@ async function readKinds(kinds, a, b) {
   S.ms = Math.round(performance.now() - T); BLK.last = S; try { VSD.lesen.push(S); } catch (e) {}
   return out;
 }
+
+/* ===== 4.0.0: Kartenspeicher. Die Karte ist der Speicher, der Browser nur ein Puffer =====
+   Jeder Datensatz, der über put() hereinkommt, geht zusätzlich in den Puffer KS.buf. Jede Minute wird der Puffer als eine Datei in den Speicherordner geschrieben:
+     Vitalspur-Ordner/Roh/JJJJ-MM-TT/HH/R_JJJJMMTT-HHMMSS_<Lauf>_<Nummer>.vsk
+   Aufbau (little endian): Uint32 'VSK1', Uint32 Fassung 1, Uint32 Zahl der Datensätze, Uint32 CRC32 des Inhalts, Float64 erste Zeit, Float64 letzte Zeit, Float64 Länge des Inhalts,
+   Float64 Schreibzeit, danach der Inhalt als Block im Format VSB1 (blkEnc, bitgenau). Nach dem Schreiben wird die Datei gelesen und geprüft (Länge, CRC). Erst dann verlässt sie den Puffer.
+   Klappt das nicht, bleibt sie im Puffer (KS.pend), die rote Meldung erscheint mit Ton, neuer Versuch alle 10 s. Der Browserspeicher (IndexedDB) läuft wie bisher mit und ist nur noch Notpuffer.
+   Gelesen wird für den Bericht zuerst von der Karte (readKinds). Nur für Zeiten vor der ersten Kartendatei (Aufnahmen vor 4.0.0) liest Vitalspur den Browserspeicher. */
+const KS = { startT: Date.now(), buf: [], pend: [], seq: 0, run: idstamp(new Date()), nr: 0, busy: false, okT: 0, okN: 0, okB: 0, failT: 0, failN: 0, err: "", beepT: 0, first: null, MAGIC: 0x314b5356, files: null, filesT: 0, test: null };
+const KS_CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function ksCrc(u8) { let c = 0xffffffff; for (let i = 0; i < u8.length; i++) c = KS_CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+function ksMirror(k, d) { KS.buf.push([++KS.seq, k, d]); }
+async function ksRoot() { if (KS.test) return KS.test; try { return await vsRoot(false); } catch (e) { return null; } }
+/* Name: Lauf (Start der Seite) und laufende Nummer vorn, damit die Namensfolge der Ankunftsfolge entspricht; der Ordner richtet sich nach der ersten Zeit */
+function ksName(t0) { const d = new Date(t0); return { day: vsDayOf(t0), hour: pad(d.getHours()), file: `R_${KS.run}_${String(++KS.nr).padStart(5, "0")}_${idstamp(d).slice(9)}.vsk` }; }
+async function ksEncode(rows) {
+  const K = rows.map(r => r[0]), V = rows.map(r => ({ k: r[1], d: r[2] }));
+  const body = new Uint8Array(await blkEnc(K, V).arrayBuffer()); let t0 = Infinity, t1 = -Infinity;
+  for (const r of rows) { const t = recTime(r[1], r[2]); if (Number.isFinite(t)) { if (t < t0) t0 = t; if (t > t1) t1 = t; } }
+  if (!Number.isFinite(t0)) t0 = t1 = Date.now();
+  const head = new ArrayBuffer(48), u = new Uint32Array(head, 0, 4), f = new Float64Array(head, 16, 4);
+  u[0] = KS.MAGIC; u[1] = 1; u[2] = rows.length; u[3] = ksCrc(body); f[0] = t0; f[1] = t1; f[2] = body.length; f[3] = Date.now();
+  return { blob: new Blob([head, body]), rows, n: rows.length, t0, t1, crc: u[3], len: 48 + body.length };
+}
+function ksHead(buf) { if (buf.byteLength < 48) return null; const u = new Uint32Array(buf, 0, 4); if (u[0] !== KS.MAGIC) return null; const f = new Float64Array(buf, 16, 4); return { n: u[2], crc: u[3], t0: f[0], t1: f[1], len: f[2], um: f[3] }; }
+/* eine Datei schreiben und durch Lesen bestätigen */
+async function ksWriteOne(h, item) {
+  const nm = ksName(item.t0), dir = await vsSub(h, ["Roh", nm.day, nm.hour]), fh = await dir.getFileHandle(nm.file, { create: true }), w = await fh.createWritable();
+  await w.write(item.blob); await w.close();
+  const buf = await (await fh.getFile()).arrayBuffer(), hd = ksHead(buf);
+  if (!hd || buf.byteLength !== item.len || hd.n !== item.n || ksCrc(new Uint8Array(buf, 48)) !== item.crc) throw new Error("Prüflesen der Datei " + nm.file + " fehlgeschlagen");
+  if (KS.files) KS.files.push({ dir: [nm.day, nm.hour], f: nm.file, t0: item.t0, t1: item.t1, n: item.n });
+  return nm.file;
+}
+/* Minute abschließen und alles Offene auf die Karte bringen */
+async function ksTick(force) {
+  if (KS.busy) return; KS.busy = true;
+  try {
+    if (KS.buf.length) { const rows = KS.buf; KS.buf = []; KS.pend.push(await ksEncode(rows)); }
+    if (!KS.rec) { const h0 = await ksRoot(); if (h0) { KS.rec = true; await ksRecover(h0); } }
+    if (!KS.pend.length) { ksShow(); return; }
+    const h = await ksRoot();
+    if (!h) throw new Error("Speicherordner nicht freigegeben");
+    while (KS.pend.length) { const it = KS.pend[0]; await ksWriteOne(h, it); KS.pend.shift(); KS.okT = Date.now(); KS.okN += it.n; KS.okB += it.len; if (KS.first === null || it.t0 < KS.first) KS.first = it.t0; }
+    if (KS.failN) { try { addEntry({ typ: "Daten", name: `Kartenspeicher wieder in Ordnung nach ${KS.failN} Fehlversuchen`, start: Date.now() }); } catch (e) {} }
+    KS.failN = 0; KS.err = "";
+  } catch (e) {
+    KS.failN++; KS.failT = Date.now(); KS.err = (e && e.message) || String(e);
+    if (KS.failN === 1) { try { addEntry({ typ: "Fehler", name: "Kartenspeicher: " + KS.err + " (Daten bleiben im Puffer, neuer Versuch alle 10 s)", start: Date.now() }); } catch (x) {} }
+  } finally { KS.busy = false; }
+  ksShow();
+}
+/* Anzeige: grüne Zeile, bei offenem Puffer rote Meldung mit Ton (höchstens alle 60 s) */
+function ksShow() {
+  const el = $("ksLine"), wa = $("kswarn"), offen = KS.pend.reduce((s, x) => s + x.n, 0) + KS.buf.length;
+  const alt = KS.pend.length ? Date.now() - KS.pend[0].t0 : 0, rot = KS.failN > 0 && (KS.pend.length > 1 || alt > 90000);
+  if (el) { el.textContent = KS.okT ? `Karte: zuletzt ${stamp(new Date(KS.okT)).slice(0, 8)} · ${(KS.okB / 1e6).toFixed(1)} MB in dieser Sitzung` + (offen ? ` · ${offen} offen` : "") : (offen ? `Karte: ${offen} Datensätze warten` : "Karte: bereit"); el.className = rot ? "bad" : "ok"; }
+  if (wa) { wa.style.display = rot ? "block" : "none"; if (rot) { const m = $("kswarnTxt"); if (m) m.textContent = `Rohdaten werden nicht auf die Karte geschrieben (${KS.err}). ${KS.pend.length} Minuten warten im Puffer. Seite offen lassen.`; } }
+  if (rot && Date.now() - KS.beepT > 60000) { KS.beepT = Date.now(); try { const c = ensureCtx(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; g.gain.value = 0.25; o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.4); } catch (e) {} }
+}
+setInterval(() => ksTick(false), 60000);
+setInterval(() => { if (KS.pend.length && !KS.busy) ksTick(false); }, 10000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") ksTick(true); });
+window.addEventListener("pagehide", () => ksTick(true));
+/* Nach dem Neuladen: was im Browserspeicher liegt und neuer ist als die letzte Kartendatei, auf die Karte nachtragen (etwa die letzte Minute vor einem Absturz) */
+async function ksRecover(h) {
+  try { if (!db) return; const now = Date.now(), L = await ksList(h, now - 36 * 3600000, now); let last = -Infinity;
+    for (const x of L.slice(-30)) { try { const f = await x.e.getFile(), hd = ksHead(await f.slice(0, 48).arrayBuffer()); if (hd && hd.t1 > last) last = hd.t1; } catch (e) {} }
+    if (!Number.isFinite(last)) return; /* noch nie auf die Karte geschrieben: nichts nachzutragen */
+    const k0 = await vsKeyAtTime(last - 600000); if (k0 == null) return; let rows = [];
+    const put1 = async () => { if (!rows.length) return; const it = await ksEncode(rows); rows = []; await ksWriteOne(h, it); KS.okB += it.len; };
+    let n = 0; const mine = [];
+    await idbScan(k0 - 1, Infinity, (key, k, d) => { const t = recTime(k, d); if (Number.isFinite(t) && t > last && t < KS.startT) { mine.push([-key, k, d]); n++; } });
+    for (let i = 0; i < mine.length; i += 20000) { rows = mine.slice(i, i + 20000); await put1(); }
+    if (n) addEntry({ typ: "Daten", name: `Kartenspeicher: ${n} Datensätze aus dem Browserspeicher nachgetragen (nach ${stamp(new Date(last)).slice(0, 8)})`, start: Date.now() });
+  } catch (e) { try { addEntry({ typ: "Fehler", name: "Kartenspeicher, Nachtragen: " + ((e && e.message) || e), start: Date.now() }); } catch (x) {} }
+}
+/* ---- Lesen von der Karte ---- */
+async function ksList(h, a, b) {
+  const out = [], d0 = vsDayOf(Math.max(a, 0) - 86400000), d1 = vsDayOf(Math.min(b, 4e12) + 86400000);
+  let roh = null; try { roh = await h.getDirectoryHandle("Roh"); } catch (e) { return out; }
+  const days = []; for await (const [n, e] of roh.entries()) if (e.kind === "directory" && /^\d{4}-\d\d-\d\d$/.test(n) && n >= d0 && n <= d1) days.push([n, e]);
+  for (const [day, dd] of days.sort((p, q) => p[0] < q[0] ? -1 : 1)) {
+    for await (const [hr, dh] of dd.entries()) { if (dh.kind !== "directory") continue; const ht = new Date(day + "T" + hr + ":00:00").getTime();
+      if (ht > b + 3600000 || ht + 2 * 3600000 < a) continue;
+      for await (const [n, e] of dh.entries()) if (e.kind === "file" && /^R_.*\.vsk$/.test(n)) out.push({ day, hr, n, e }); } }
+  out.sort((p, q) => p.n < q.n ? -1 : p.n > q.n ? 1 : 0); return out;
+}
+/* Datensätze aus den Kartendateien, die Zeiten zwischen a und b haben; Rückgabe null, wenn es dort keine Kartendateien gibt */
+async function ksRead(kinds, a, b, S) {
+  const h = await ksRoot(); if (!h) return null; const L = await ksList(h, a, b); if (!L.length) return null;
+  const set = new Set(kinds), out = {}; kinds.forEach(k => out[k] = []); let first = Infinity, bad = 0; const want = (k, t) => set.has(k) && t >= a && t < b;
+  const seen = new Set(), mine = "_" + KS.run + "_";
+  for (const x of L) { let buf; try { buf = await (await x.e.getFile()).arrayBuffer(); } catch (e) { bad++; continue; }
+    const hd = ksHead(buf); if (!hd || buf.byteLength !== 48 + hd.len || ksCrc(new Uint8Array(buf, 48)) !== hd.crc) { bad++; continue; }
+    if (hd.t0 < first) first = hd.t0; if (hd.t1 < a - 600000 || hd.t0 > b + 600000) continue;
+    const R = blkDec(buf.slice(48), want); S.dateien++;
+    const my = x.n.includes(mine); for (const r of R) { if (my) seen.add(r[0]); if (r[2] === null || !want(r[1], r[3])) continue; out[r[1]].push(r[2]); S.ausKarte++; } }
+  if (bad) { S.defekt = bad; try { addEntry({ typ: "Fehler", name: `Kartenspeicher: ${bad} Dateien beschädigt oder unlesbar, übersprungen`, start: Date.now() }); } catch (e) {} }
+  if (!Number.isFinite(first)) return null;
+  /* was noch nicht auf der Karte ist (Puffer), dazunehmen */
+  const live = [...KS.pend.map(p => p.rows || []), KS.buf].flat(); for (const r of live) { if (seen.has(r[0])) continue; const t = recTime(r[1], r[2]); if (want(r[1], t)) { out[r[1]].push(r[2]); S.ausPuffer++; } }
+  return { out, first };
+}
+async function readKinds(kinds, a, b) {
+  const T = performance.now(), S = { quelle: "Karte", dateien: 0, ausKarte: 0, ausPuffer: 0, ausBrowser: 0, ms: 0 };
+  let K = null; try { K = await ksRead(kinds, a, b, S); } catch (e) { K = null; try { addEntry({ typ: "Fehler", name: "Lesen von der Karte: " + ((e && e.message) || e) + ", lese aus dem Browserspeicher", start: Date.now() }); } catch (x) {} }
+  if (!K) { S.quelle = "Browser"; const o = await readKindsIdb(kinds, a, b); S.ms = Math.round(performance.now() - T); KS.last = S; try { VSD.lesen.push(S); } catch (e) {} return o; }
+  const out = K.out;
+  if (a < K.first) { /* Teil vor der ersten Kartendatei: Browserspeicher */ const o = await readKindsIdb(kinds, a, Math.min(b, K.first)); for (const k of kinds) { S.ausBrowser += o[k].length; out[k] = o[k].concat(out[k]); } S.quelle = "Karte und Browser"; }
+  S.ms = Math.round(performance.now() - T); KS.last = S; try { VSD.lesen.push(S); } catch (e) {}
+  return out;
+}
+/* Todo 125: jeder Knopf zeigt sofort, dass er gedrückt wurde */
+document.addEventListener("click", e => { const b = e.target && e.target.closest && e.target.closest("button"); if (!b) return; b.classList.add("ksTap"); setTimeout(() => b.classList.remove("ksTap"), 450); }, true);
+/* readKind ohne Zeitbereich (Protokoll beim Start und im Abschluss): von der Karte die letzten 48 Stunden, sonst wie bisher aus dem Browserspeicher */
+async function ksReadAll(k) { try { if (await ksRoot()) { const now = Date.now(); return (await readKinds([k], now - 48 * 3600000, now + 3600000))[k]; } } catch (e) {} return null; }
+
 /* ===== 2.7: unerwartete Fehler ins Protokoll (höchstens einmal je 10 s je Meldung) ===== */
 (function () { const seen = new Map();
   const note = (msg) => { try { msg = String(msg || "unbekannt").slice(0, 200); const now = Date.now(); if (now - (seen.get(msg) || 0) < 10000) return; seen.set(msg, now);
@@ -770,7 +893,8 @@ function ekgAxisDraw(g, t, v, i0, i1, X, y0, y1, o) {
   clip.forEach(c => { if (run && c[2] - run[2] < 150 && Math.sign(c[1]) === Math.sign(run[1])) { if (Math.abs(c[1]) > Math.abs(run[1])) { run[0] = c[0]; run[1] = c[1]; } run[2] = c[2]; } else { flush(); run = c.slice(); } }); flush();
   g.restore();
 }
-function readKind(k, a, b) {
+async function readKind(k, a, b) {
+  if (!Number.isFinite(a) && !Number.isFinite(b)) { const c = await ksReadAll(k); if (c) return c; }
   if (Number.isFinite(a) || Number.isFinite(b)) return readKinds([k], Number.isFinite(a) ? a : -1e15, Number.isFinite(b) ? b : 1e15).then(o => o[k]);
   const lo = Number.isFinite(a) ? a : -Infinity, hi = Number.isFinite(b) ? b : Infinity, all = lo === -Infinity && hi === Infinity;
   return new Promise(res => {
@@ -4432,7 +4556,7 @@ async function buildZip(opts) {
   $("savestatus").textContent = "Stelle Daten zusammen …"; vsStep("Lesen");
   await flush();
   const KINDS = ["log", "beat", "snd", "evt", "acc", "ecg", "sync", "atem", "temp", "foot", "ppg", "vhr", "gyro", "ruuvi", "bat", "rb", "ox", "oxw"];
-  let RM = await readKinds(KINDS.filter(k => k !== "log"), A0, B0); let ALL = await Promise.all(KINDS.map(k => k === "log" ? readKind(k) : RM[k])); /* 2.7: ein Durchlauf über den Zeitbereich */
+  let RM = await readKinds(KINDS.filter(k => k !== "log"), A0, B0); let ALL = await Promise.all(KINDS.map(k => k === "log" ? (Number.isFinite(A0) ? readKinds(["log"], A0 - 36 * 3600000, (Number.isFinite(B0) ? B0 : Date.now()) + 3600000).then(o => o.log) : readKind(k)) : RM[k])); /* 4.0.0: Protokoll von der Karte ab 36 h vor Beginn */ /* 2.7: ein Durchlauf über den Zeitbereich */
   let W = ALL.map((arr, i) => arr.filter(d => { const t = recTime(KINDS[i], d); return t >= A0 && t < B0; }));
   /* Trageorte gelten weiter: letzter Eintrag vor dem Fenster wird an den Anfang gelegt */
   if (Number.isFinite(A0)) ["Trageort", "Trageort Ruuvi", "Trageort Sense", "Proband"].forEach(typ => { const r = ALL[0].filter(x => x.typ === typ && x.start < A0).pop(); if (r && !W[0].some(x => x.typ === typ && x.start < A0 + 60000)) W[0].unshift(Object.assign({}, r, { start: A0 })); });
@@ -4852,7 +4976,7 @@ async function vsDiagnose() {
 $("diagbtn").addEventListener("click", vsDiagnose);
 
 /* ===== 2.9: Leiste unten festhalten (Ecosia blendet die Adressleiste unten ein) ===== */
-const VS_VERSION = "3.1.3";
+const VS_VERSION = "4.0.0";
 function barPin() { try { const b = $("vsbar"), vv = window.visualViewport; if (!b || !vv) return;
   const off = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); const tr = off > 0 ? `translateY(${-off}px)` : "";
   if (b.style.transform !== tr) b.style.transform = tr; } catch (e) {} }
@@ -5131,6 +5255,8 @@ $("clear").addEventListener("click", async () => {
   if (navigator.serviceWorker.controller) man(); else navigator.serviceWorker.addEventListener("controllerchange", man);
 })();
 
+/* 4.0.0: Knopf in der roten Meldung des Kartenspeichers */
+$("ksbtn").addEventListener("click", async () => { let h = await vsRoot(true); if (!h) { h = await ordReady(false); if (h) { vsDir = h; vsDirName = h.name; } } try { vsShow(); } catch (e) {} await ksTick(true); });
 /* ================= Start der Seite ================= */
 (async () => {
   try { await navigator.storage?.persist?.(); } catch (e) {}
@@ -8673,7 +8799,7 @@ async function fRaw(A, B) {
   const rd = async k => { try { return await readKind(k, A - 5000, B + 5000); } catch (e) { return []; } };
   fstat("Lese Rohdaten …"); const RK = await readKinds(["ecg", "acc", "foot", "gyro", "rb", "beat", "ox"], A - 5000, B + 5000);
   const EC = RK.ecg, AC = RK.acc, FT = RK.foot.filter(c => (c.w || "Fuß") === "Fuß"), GY = RK.gyro, RB = RK.rb, BT = RK.beat;
-  let LG = []; try { LG = (await readKind("log")).filter(r => r.start < B && (r.end || r.start) >= A); } catch (e) {}
+  let LG = []; try { LG = (await readKinds(["log"], A - 36 * 3600000, B + 3600000)).log.filter(r => r.start < B && (r.end || r.start) >= A); } catch (e) {}
   if (!EC.length && !AC.length && !FT.length && !RB.length && !(RK.ox || []).length) return null;
   const offs = {}; [["a", AC], ["e", EC], ["f", FT.concat(GY)]].forEach(([k, arr]) => arr.forEach(c => { const o = c.t - c.us / 1000, kk = k + (c.s ?? ""); if (offs[kk] === undefined || o < offs[kk]) offs[kk] = o; }));
   const cut = (X, ch) => { if (!X) return null; const t = [], c = []; for (let j = 0; j < ch; j++) c.push([]); for (let i = 0; i < X.t.length; i++) if (X.t[i] >= A && X.t[i] < B) { t.push(X.t[i]); for (let j = 0; j < ch; j++) c[j].push(X.c[j][i]); } return t.length ? { t, c } : null; };
