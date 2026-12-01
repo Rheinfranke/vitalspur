@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O2Ring-Test für Vitalspur</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:16px;background:#111;color:#eee;font-size:17px;line-height:1.4}
+button{font-size:17px;padding:12px 14px;margin:6px 0;border-radius:8px;border:2px solid #666;background:#2a2a2a;color:#eee;width:100%}
+button:active{background:#555;border-color:#ddd}
+button.busy{border-color:#f2a600;background:#3a3220}button.done{border-color:#5ce07a}button.err{border-color:#ff6b6b}
+label{display:block;margin-top:8px}select{font-size:16px;padding:6px;background:#222;color:#eee;border:1px solid #555;border-radius:6px}
+.ok{color:#5ce07a}.bad{color:#ff6b6b}.info{color:#9ab}
+pre{white-space:pre-wrap;word-break:break-all;background:#1b1b1b;padding:8px;border-radius:6px;font-size:13px;max-height:55vh;overflow:auto}
+canvas{width:100%;height:120px;background:#1b1b1b;border-radius:6px}
+h1{font-size:21px}
+</style></head><body>
+<h1>O2Ring-Test für Vitalspur</h1>
+<p class="info">Schreibt 60 s lang die Rohpakete des Rings mit Ankunftszeit mit und bestimmt daraus, wie viele Werte der Pulswelle je Sekunde kommen und ob Lücken entstehen. ViHealth und andere O2Ring-Seiten vorher schließen, Ring am Finger.</p>
+<label>Abfrage alle <select id="iv"><option>100</option><option selected>250</option><option>500</option><option>1000</option></select> ms</label>
+<button id="go">Test starten (Auswahl öffnet sich, O2Ring wählen)</button>
+<canvas id="cv" width="800" height="160"></canvas>
+<h2 style="font-size:18px">Ergebnis</h2>
+<pre id="out">Noch kein Test gelaufen.</pre>
+<button id="copy">Ergebnis kopieren</button>
+<button id="save">Rohdaten als Datei speichern</button>
+<script>
+const $=id=>document.getElementById(id), out=$("out");
+const SVC="e8fb0001-a14b-98f9-831b-4e2941d01248";
+const log=(t,c)=>{if(out.textContent==="Noch kein Test gelaufen.")out.textContent="";const s=document.createElement("div");if(c)s.className=c;s.textContent=t;out.appendChild(s);out.scrollTop=out.scrollHeight;};
+const hx=a=>Array.from(a).map(b=>b.toString(16).padStart(2,"0")).join(" ");
+function crc8(a,from,to){let c=0;for(let i=from;i<to;i++){c^=a[i];for(let k=0;k<8;k++)c=(c&0x80)?((c<<1)^0x07)&0xff:(c<<1)&0xff;}return c;}
+let seq=0, wr=null, buf=new Uint8Array(0), frames=[], raw=[], T0=0, waveAll=[];
+function frame(cmd,payload=[]){const n=payload.length,f=new Uint8Array(8+n);f[0]=0xA5;f[1]=cmd;f[2]=(~cmd)&0xff;f[3]=0;f[4]=(seq++)&0xff;f[5]=n&0xff;f[6]=(n>>8)&0xff;f.set(payload,7);f[7+n]=crc8(f,0,7+n);return f;}
+async function send(f){for(let i=0;i<f.length;i+=20){const c=f.slice(i,i+20);if(wr.properties.writeWithoutResponse)await wr.writeValueWithoutResponse(c);else await wr.writeValue(c);}}
+let waiter=null;
+function onNotify(e){const t=performance.now(),v=new Uint8Array(e.target.value.buffer.slice(0));raw.push([+(t-T0).toFixed(1),hx(v)]);
+  const nb=new Uint8Array(buf.length+v.length);nb.set(buf);nb.set(v,buf.length);buf=nb;
+  while(buf.length>=8){let s=buf.indexOf(0xA5);if(s<0){buf=new Uint8Array(0);break;}if(s>0)buf=buf.slice(s);if(buf.length<8)break;
+    const len=buf[5]|(buf[6]<<8),tot=8+len;if(tot>4096){buf=buf.slice(1);continue;}if(buf.length<tot)break;
+    const f=buf.slice(0,tot);buf=buf.slice(tot);const ok=crc8(f,0,tot-1)===f[tot-1];
+    const rec={t:+(t-T0).toFixed(1),cmd:f[1],type:f[3],seq:f[4],len,crc:ok};frames.push(rec);
+    if(waiter){const w=waiter;waiter=null;w(f);} }}
+const ask=(cmd,payload,ms=1500)=>new Promise(async r=>{let done=false;waiter=f=>{done=true;r(f);};await send(frame(cmd,payload));setTimeout(()=>{if(!done){waiter=null;r(null);}},ms);});
+/* Todo 125: Knopf zeigt sofort, dass er gedrückt wurde */
+const go=$("go");
+go.onclick=async()=>{go.className="busy";go.textContent="Test läuft …";
+ try{await run();go.className="done";go.textContent="Test fertig";}catch(e){log("Fehler: "+(e.message||e),"bad");go.className="err";go.textContent="Test: Fehler";}};
+async function run(){
+  frames=[];raw=[];waveAll=[];buf=new Uint8Array(0);wr=null;seq=0;
+  const dev=await navigator.bluetooth.requestDevice({filters:[{namePrefix:"O2"}],optionalServices:[SVC]}).catch(async()=>navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[SVC]}));
+  log("Gewählt: "+(dev.name||"(ohne Namen)"),"ok");
+  const g=await dev.gatt.connect(), sv=await g.getPrimaryService(SVC), chs=await sv.getCharacteristics();
+  let nt=null;for(const c of chs){const p=c.properties;log("Merkmal "+c.uuid+" ["+["read","write","writeWithoutResponse","notify","indicate"].filter(k=>p[k]).join(", ")+"]");if(!wr&&(p.writeWithoutResponse||p.write))wr=c;if(!nt&&(p.notify||p.indicate))nt=c;}
+  if(!wr||!nt){log("Schreib- oder Meldemerkmal fehlt.","bad");return;}
+  nt.addEventListener("characteristicvaluechanged",onNotify);await nt.startNotifications();T0=performance.now();
+  log("Handshake: FF (Anmeldung, Antwort optional) …","info");let r=await ask(0xFF,[],1000);log("FF: "+(r?"Antwort "+hx(r.slice(0,24)):"keine Antwort (erwartet)"));
+  r=await ask(0x10,[0x00]);log("10 00 (automatische Sendungen aus): "+(r?"Antwort "+hx(r):"keine Antwort"));
+  const iv=+$("iv").value, dur=60000, t1=performance.now();let polls=0,fails=0,lastOff=null,gaps=0,ovl=0,samples=0,first=null,last=null,bad=0;
+  log(`Frage alle ${iv} ms RT_DATA (04) ab, 60 s …`,"info");
+  while(performance.now()-t1<dur){const tq=performance.now();polls++;const f=await ask(0x04,[],Math.max(800,iv*3));
+    if(!f){fails++;}else{const tr=performance.now(),p=f.slice(7,f.length-1);if(f[f.length-1]!==crc8(f,0,f.length-1))bad++;
+      if(p.length>=26){const dv=new DataView(p.buffer,p.byteOffset,p.byteLength);const off=dv.getUint32(20,true),n=dv.getUint16(24,true),w=Array.from(p.slice(26,26+n));
+        const sens=p[5],spo2=p[6],pi=p[7]/10,pr=dv.getUint16(8,true),durS=dv.getUint32(0,true);
+        if(lastOff!==null){if(off>lastOff.end)gaps+=off-lastOff.end;else if(off<lastOff.end)ovl+=lastOff.end-off;}
+        lastOff={off,end:off+n};samples+=n;if(!first)first={t:tr-T0,off};last={t:tr-T0,off:off+n};
+        waveAll.push({t:+(tr-T0).toFixed(1),rt:+(tr-tq).toFixed(1),off,n,sens,spo2,pi,pr,dur:durS,w});
+        if(polls%Math.max(1,Math.round(2000/iv))===1)log(`${((tr-T0)/1000).toFixed(1)} s: SpO2 ${spo2}, Puls ${pr}, PI ${pi}, Fühler ${sens}, offset ${off}, ${n} Werte, Antwort nach ${(tr-tq).toFixed(0)} ms`);
+        draw();
+      }else{log("Antwort zu kurz ("+p.length+" Byte): "+hx(f.slice(0,32)),"bad");}}
+    const rest=iv-(performance.now()-tq);if(rest>0)await new Promise(r=>setTimeout(r,rest));}
+  try{g.disconnect();}catch(e){}
+  const secs=(last&&first)?(last.t-first.t)/1000:0, byOff=(last&&first&&secs>0)?(last.off-first.off)/secs:0;
+  log("── Zusammenfassung ──","ok");
+  log(`Abfragen ${polls}, ohne Antwort ${fails}, Prüfsumme falsch ${bad}`);
+  log(`Werte der Welle empfangen: ${samples} in ${secs.toFixed(1)} s = ${(secs?samples/secs:0).toFixed(1)} je s`);
+  log(`Zähler (offset) lief ${(last&&first)?(last.off-first.off):0} in derselben Zeit = ${byOff.toFixed(1)} je s`);
+  log(`Lücken laut Zähler: ${gaps} Werte · doppelt: ${ovl} Werte`,gaps?"bad":"ok");
+  const ns=waveAll.map(x=>x.n);if(ns.length)log(`Werte je Antwort: min ${Math.min(...ns)}, max ${Math.max(...ns)}`);
+  const rts=waveAll.map(x=>x.rt).sort((a,b)=>a-b);if(rts.length)log(`Antwortzeit: Median ${rts[rts.length>>1]} ms, 95 % unter ${rts[Math.floor(rts.length*.95)]} ms`);
+}
+function draw(){const c=$("cv"),x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);const w=[];for(const a of waveAll.slice(-40))w.push(...a.w.filter(v=>v!==156&&v!==246));const s=w.slice(-600);if(!s.length)return;
+  const mn=Math.min(...s),mx=Math.max(...s)||1;x.strokeStyle="#4da3ff";x.lineWidth=2;x.beginPath();s.forEach((v,i)=>{const X=i*c.width/600,Y=c.height-8-(v-mn)/(mx-mn||1)*(c.height-16);i?x.lineTo(X,Y):x.moveTo(X,Y);});x.stroke();}
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(out.innerText);$("copy").textContent="Kopiert";$("copy").className="done";}catch(e){$("copy").textContent="Kopieren ging nicht, bitte Bildschirmfoto";$("copy").className="err";}};
+$("save").onclick=()=>{const b=new Blob([JSON.stringify({erstellt:new Date().toISOString(),intervall_ms:+$("iv").value,antworten:waveAll,rahmen:frames,roh:raw})],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ZZ_o2ring_test_"+new Date().toISOString().replace(/[:.]/g,"-")+".json";a.click();$("save").textContent="Gespeichert (Downloads)";$("save").className="done";};
+</script>
+</body></html>
