@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vitalspur 4.1.0</title>
+<title>Vitalspur 4.2.0</title>
 <style>
   body { font-family: system-ui, sans-serif; max-width: 680px; margin: 1.5rem auto; padding: 0 1rem; color: #222; background: #fafaf7; line-height: 1.5; }
   h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.2rem; }
@@ -174,7 +174,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="recbar" class="off">● Aufzeichnung gestoppt</div>
 <div id="dirwarn">Speicherordner nicht freigegeben. Die Daten bleiben im Gerätespeicher, bis der Ordner wieder freigegeben ist.<br><button id="dirbtn">Ordner freigeben</button></div>
 <div id="vmain" class="day">
-  <div id="vmHead"><b id="vmTitle">Vitalspur 4.1.0</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
+  <div id="vmHead"><b id="vmTitle">Vitalspur 4.2.0</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
   <div id="kswarn"><b>Kartenspeicher</b> <span id="kswarnTxt"></span><br><button id="ksbtn">Ordner freigeben und nachschreiben</button></div>
   <div id="ksLine" class="ok">Karte: bereit</div>
   <div id="vmDev"><button data-d="h10"><i>●</i>H10</button><button data-d="sense"><i>●</i>Sense</button><button data-d="gurt"><i>●</i>Atem</button><button data-d="oxy"><i>●</i>Oxy</button><button data-d="uhr"><i>●</i>Uhr</button><button data-d="temp"><i>●</i>Temp</button><button data-d="o2"><i>●</i>O2Ring</button><button data-d="co2"><i>●</i>CO₂</button></div>
@@ -189,7 +189,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="vmPop"><div id="vmPopIn"></div></div>
 <div id="vmenu" style="display:none">
 <button id="vmBack">◀ Zur Hauptansicht</button>
-<h1>Vitalspur 4.1.0</h1>
+<h1>Vitalspur 4.2.0</h1>
 <div id="verbanner"></div>
 <div class="hint">Herz, Atmung, Bewegung, Klang und Musik mit derselben Uhr, für Tag und Nacht. Die App schreibt alle 5 Minuten in den Speicherordner.</div>
 
@@ -4486,6 +4486,47 @@ function makeZip(files) {
 function tcols(ms) { const d = new Date(ms); return [dstamp(d), stamp(d), Math.round(ms)]; }
 /* Vitalspur 1.4: Auswertung eines Zeitfensters [a, b). opts: { a, b, nacht, kind ("Tag", "Nacht", "Session"), prefix, noRaw } */
 function recTime(k, d) { return k === "log" ? d.start : k === "beat" ? d[0] : d.t; }
+
+/* ===== 4.2.0: O2Ring und CO2 im Paket. Minuten.csv bekommt fünf Spalten am Ende (O2Ring_SpO2_Median, O2Ring_SpO2_Min, O2Ring_Puls_Median, O2Ring_PI_Median, CO2_ppm),
+   dazu O2Ring.csv (ein Wert je Sekunde), CO2.csv und je ein Abschnitt in Paket.json. Die Pulswelle des O2Ring bleibt auf der Karte (Roh). Ohne O2Ring und CO2 ändert sich nichts. */
+async function vsO2Co2(out, P, A0, B0) {
+  const R = await readKinds(["o2", "co2"], A0, B0), O = R.o2 || [], C = R.co2 || [];
+  if (!O.length && !C.length) return;
+  O.sort((a, b) => a.t - b.t); C.sort((a, b) => a.t - b.t);
+  const enc = new TextEncoder(), dec = new TextDecoder(), med = a => { if (!a.length) return NaN; const b = a.slice().sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+  const nm = (v, d) => Number.isFinite(v) ? v.toFixed(d).replace(".", ",") : "", dS = t => dstamp(new Date(t)), tS = t => stamp(new Date(t));
+  const okSp = o => o.sp >= 50 && o.sp <= 100, okPr = o => o.pr >= 25 && o.pr <= 250, okPi = o => o.pi > 0;
+  /* je Minute */
+  const M = new Map(), mk = t => Math.floor(t / 60000) * 60000, get = k => { let x = M.get(k); if (!x) { x = { sp: [], pr: [], pi: [], c: [] }; M.set(k, x); } return x; };
+  for (const o of O) { const x = get(mk(o.t)); if (okSp(o)) x.sp.push(o.sp); if (okPr(o)) x.pr.push(o.pr); if (okPi(o)) x.pi.push(o.pi); }
+  for (const c of C) get(mk(c.t)).c.push(c.co2);
+  const fi = out.findIndex(f => f.name === P + "Minuten.csv");
+  if (fi >= 0) { const L = dec.decode(out[fi].data).replace(/^﻿/, "").split("\n");
+    L[0] += ";O2Ring_SpO2_Median;O2Ring_SpO2_Min;O2Ring_Puls_Median;O2Ring_PI_Median;CO2_ppm";
+    let lastC = null; const cT = C.map(c => c.t);
+    for (let i = 1; i < L.length; i++) { if (!L[i]) continue; const t = +L[i].split(";")[2], x = M.get(t) || { sp: [], pr: [], pi: [], c: [] };
+      /* CO2 kommt auf Akku nur alle 10 min: der letzte Wert der vergangenen 15 min gilt */
+      let cv = x.c.length ? med(x.c) : NaN; if (!Number.isFinite(cv)) { let j = -1; for (let q = cT.length - 1; q >= 0; q--) if (cT[q] < t + 60000) { j = q; break; } if (j >= 0 && t + 60000 - cT[j] <= 900000) cv = C[j].co2; }
+      L[i] += ";" + [x.sp.length >= 20 ? nm(med(x.sp), 0) : "", x.sp.length >= 20 ? Math.min(...x.sp) : "", x.pr.length >= 20 ? nm(med(x.pr), 0) : "", x.pi.length >= 20 ? nm(med(x.pi), 1) : "", nm(cv, 0)].join(";"); }
+    out[fi] = { name: out[fi].name, data: enc.encode("﻿" + L.join("\n")) }; }
+  /* O2Ring.csv: ein Wert je Sekunde (Median der vier Antworten) */
+  if (O.length) { const rows = ["Datum;Zeit;Epoch_ms;SpO2_Prozent;Puls;PI_Prozent;Antworten"]; let k = null, b = [];
+    const push = () => { if (!b.length) return; const sp = b.filter(okSp).map(o => o.sp), pr = b.filter(okPr).map(o => o.pr), pi = b.filter(okPi).map(o => o.pi); rows.push([dS(k), tS(k).slice(0, 8), k, nm(med(sp), 0), nm(med(pr), 0), nm(med(pi), 1), b.length].join(";")); };
+    for (const o of O) { const s1 = Math.floor(o.t / 1000) * 1000; if (s1 !== k) { push(); k = s1; b = []; } b.push(o); } push();
+    out.push({ name: P + "O2Ring.csv", data: enc.encode("﻿" + rows.join("\n")) }); }
+  if (C.length) { const rows = ["Datum;Zeit;Epoch_ms;CO2_ppm;Temperatur_C;Luftfeuchte_Prozent;Akku_Prozent"]; C.forEach(c => rows.push([dS(c.t), tS(c.t).slice(0, 8), c.t, c.co2, nm(c.temp, 1), c.hum, c.bat].join(";")));
+    out.push({ name: P + "CO2.csv", data: enc.encode("﻿" + rows.join("\n")) }); }
+  /* Paket.json */
+  const pi2 = out.findIndex(f => f.name === P + "Paket.json");
+  if (pi2 >= 0) { const pk = JSON.parse(dec.decode(out[pi2].data)), sp = O.filter(okSp).map(o => o.sp);
+    if (O.length) { const unter = (g) => Math.round(O.filter(o => okSp(o) && o.sp < g).length / 4 / 6) / 10;
+      pk.o2ring = { antworten: O.length, von: tS(O[0].t), bis: tS(O[O.length - 1].t), spo2_gueltig_prozent: Math.round(1000 * sp.length / O.length) / 10, spo2_median: med(sp), spo2_min: sp.length ? Math.min(...sp) : null,
+        minuten_unter_90: unter(90), minuten_unter_88: unter(88), puls_median: med(O.filter(okPr).map(o => o.pr)), pi_median: med(O.filter(okPi).map(o => o.pi)), hinweis: "Antworten alle 250 ms; Minuten unter einer Grenze aus der Zahl der Antworten. Pulswelle (125 Hz) liegt auf der Karte im Ordner Roh." }; }
+    if (C.length) { const cv = C.map(c => c.co2); pk.co2 = { werte: C.length, median_ppm: med(cv), max_ppm: Math.max(...cv), min_ppm: Math.min(...cv), hinweis: "SwitchBot Meter Pro CO2, Werbepakete; auf Akku etwa alle 10 Minuten ein neuer Wert" }; }
+    pk.dateien = (pk.dateien || []).concat(O.length ? [P + "O2Ring.csv"] : [], C.length ? [P + "CO2.csv"] : []);
+    out[pi2] = { name: out[pi2].name, data: enc.encode(JSON.stringify(pk, null, 1)) }; }
+  addEntry({ typ: "Daten", name: `O2Ring und CO₂ im Paket: ${O.length} Antworten des O2Ring, ${C.length} CO₂-Werte`, start: Date.now() });
+}
 /* ================= 2.9.8: Zusatzschicht im Paket (Paket.json, Wachzeiten.csv, Minuten.csv, Ergänzung der Kerndatei) =================
    Reine Rechnung auf der fertigen Fenster-Datei J, ohne Zugriff auf die Aufnahme. Schlägt sie fehl, bleibt das Paket wie bisher.
    J     Fenster-Objekt (t0_epoch_ms, schlaege, strom, protokoll, atem, oxi, klima, taetigkeiten_auto, abgleich)
@@ -4792,6 +4833,7 @@ async function buildZip(opts) {
       if (kern && zz.kern) kern.data = enc.encode(JSON.stringify(zz.kern));
       addEntry({ typ: "Daten", name: "Zusatztabellen: " + zz.info, start: Date.now() }); } }
   catch (e) { out.push({ name: P + "Fehler_Zusatz.txt", data: enc.encode(String(e && e.stack || e)) }); addEntry({ typ: "Fehler", name: "Zusatztabellen: " + (e.message || e), start: Date.now() }); }
+  try { if (Number.isFinite(A0) && Number.isFinite(B0)) await vsO2Co2(out, P, A0, B0); } catch (e) { addEntry({ typ: "Fehler", name: "O2Ring und CO₂ im Paket: " + (e.message || e), start: Date.now() }); }
   JoZ = null; kernObj = null;
   $("savestatus").textContent = "Packe ZIP …"; vsStep("Packen");
   if (opts.zipLater) { const zipP = makeZip8(out); zipP.catch(() => {}); vsStep(null); /* 3.0.0: das ZIP entsteht im Hintergrund, während die Dateien geschrieben werden */
@@ -5095,7 +5137,7 @@ async function vsDiagnose() {
 $("diagbtn").addEventListener("click", vsDiagnose);
 
 /* ===== 2.9: Leiste unten festhalten (Ecosia blendet die Adressleiste unten ein) ===== */
-const VS_VERSION = "4.1.0";
+const VS_VERSION = "4.2.0";
 function barPin() { try { const b = $("vsbar"), vv = window.visualViewport; if (!b || !vv) return;
   const off = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); const tr = off > 0 ? `translateY(${-off}px)` : "";
   if (b.style.transform !== tr) b.style.transform = tr; } catch (e) {} }
@@ -5191,10 +5233,12 @@ function oxFrame(fr) {
   if (ty === 0x02) { oxWave(fr); return; } /* 2.9.3 */
   if (ty !== 0x01 || fr.length < 9) return;
   const sp = fr[5], pr = fr[6] | ((fr[7] & 0x01) << 8), pi = fr[8] / 10, now = Date.now();
+  /* 4.2.0 (Punkt 120): Statussignal 2 an dieser Stelle kommt 5 bis 6 s, bevor der Finger draußen ist und das Gerät abschaltet */
+  if (fr.length > 9 && fr[9] === 2) { if (now - (window.oxFingerT || 0) > 30000) { addEntry({ typ: "Oxymeter", name: "Finger heraus (Statussignal des Oxymeters)", start: now }); } window.oxFingerT = now; }
   const ok = sp >= 50 && sp <= 100 && pr >= 25 && pr <= 250;
   put("ox", { t: now, s: ok ? sp : null, p: ok ? pr : null, pi: ok ? pi : null, raw: [...fr.slice(4, Math.min(fr.length, 12))] });
   oxN++; if (ok) { oxLast = { sp, pr, pi }; oxLastT = now; markRec(); oxLivePush(now, sp, pi); }
-  const v = $("oxval"); if (v) v.textContent = ok ? `${sp} % · Puls ${pr} · PI ${String(pi).replace(".", ",")}` : "kein gültiger Wert (Finger?)";
+  const v = $("oxval"); if (v && now - (window.oxFingerT || 0) < 10000) v.textContent = "Finger heraus?"; else if (v) v.textContent = ok ? `${sp} % · Puls ${pr} · PI ${String(pi).replace(".", ",")}` : "kein gültiger Wert (Finger?)";
 }
 function oxData(ev) {
   const dv = ev.target.value; for (let i = 0; i < dv.byteLength; i++) oxBuf.push(dv.getUint8(i));
@@ -6636,7 +6680,7 @@ async function vsPhaseFix() {
   addEntry({ typ: "Daten", name: `Phase berichtigt: Beginn stand auf ${new Date(alt).toLocaleString("de-DE")} (älter als 36 h), jetzt ${new Date(neu).toLocaleString("de-DE")}; Ordner ${VS.day}`, start: now }); try { vsShow(); } catch (e) {} return true;
 }
 async function vsSwitch() {
-  vsInit(); vsSw = true; vsShow(); try { await vsPhaseFix(); } catch (e) {}
+  vsInit(); window.vsSwFrom = VS.phase; window.vsSwT = Date.now(); vsSw = true; vsShow(); try { await vsPhaseFix(); } catch (e) {}
   const wasNight = vsNight(), from = VS.phaseStart, dayParts = vsDayParts(), dayStart = VS.dayStart;
   try {
     if (wasNight) askWeight();
@@ -9344,7 +9388,7 @@ function vmTick() {
   { const on = typeof anyActive === "function" && anyActive(), lp = document.getElementById("vmLamp"); lp.textContent = on ? "●" : "✕"; lp.className = on ? "on" : "off"; } /* Punkt 79 */
   vmInfoShow(); vmFotoShow(); if (!(typeof anyActive === "function" && anyActive())) { try { lvDraw(true); } catch (e) {} }
   const M = $("master"), R = $("vmRec"), act = typeof anyActive === "function" && anyActive(); const mt = M.textContent || "Aufzeichnung"; R.textContent = /Wirklich|Klopfen|Atemz/.test(mt) ? mt : act ? "■ " + mt.split(" · ")[0] : "● " + mt.split(" · ")[0]; R.disabled = M.disabled; R.classList.toggle("on", act);
-  const P = $("vmPhase"); P.textContent = (vsSw ? "Abschluss läuft …" : $("vsphase").textContent.replace(/\s*\(.*\)\s*$/, "")) ; P.textContent = (night ? "☾ " : "☀ ") + P.textContent; P.classList.toggle("nightsw", night); P.classList.toggle("daysw", !night); /* 3.1.2: Punkt 97 */
+  const P = $("vmPhase"); if (vsSw && window.vsSwFrom) { const vonN = window.vsSwFrom === "Nacht"; P.textContent = `${vonN ? "☾ → ☀" : "☀ → ☾"} Abschluss läuft … ${Math.round((Date.now() - window.vsSwT) / 1000)} s`; } else { P.textContent = (vsSw ? "Abschluss läuft …" : $("vsphase").textContent.replace(/\s*\(.*\)\s*$/, "")); P.textContent = (night ? "☾ " : "☀ ") + P.textContent; } /* 4.2.0: Punkt 112 */ P.classList.toggle("nightsw", night); P.classList.toggle("daysw", !night); /* 3.1.2: Punkt 97 */
   { const Se = $("vmSes"); Se.disabled = false; /* 3.1.1: nie grau (Punkt 87) */
     if (VS && VS.ses) { const sec = Math.round((Date.now() - VS.ses.start) / 1000); Se.textContent = `■ ${VS.ses.name} ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`; }
     else Se.textContent = "Tätigkeit · Session" + (typeof vsActSel !== "undefined" && vsActSel ? `: ${vsActSel}` : ""); }
@@ -9403,6 +9447,18 @@ function vmAskSync(why, announce, grund) { const p = document.getElementById("vm
   document.getElementById("vmPop").style.display = "flex"; if (announce) say("Neu abgleichen?"); }
 /* Punkt 89: Auswahl beim Kalibrieren */
 function vmPopClose() { document.getElementById("vmPop").style.display = "none"; }
+/* 4.2.0: Tipp auf einen verbundenen Geräteknopf: Trennen, Einstellungen, Zurück. Nach dem Trennen ist der Knopf grau, der nächste Tipp verbindet neu (mit Auswahl). */
+const VM_STOP = { sense: "vstop", gurt: "rbstop", oxy: "oxstop", uhr: "bgstop", o2: "o2stop", co2: "co2stop" };
+function vmDevPop(d, name, st, stEl) { const p = document.getElementById("vmPopIn"); p.innerHTML = "";
+  const h = document.createElement("div"); h.className = "why"; h.textContent = `${name}: ${({ off: "aus", wait: "wartet auf Daten", ok: "läuft", nocal: "läuft, noch nicht abgeglichen" })[st] || st}`; p.appendChild(h);
+  const add = (txt, why, fn) => { const b = document.createElement("button"); b.textContent = txt; b.disabled = !!why; b.addEventListener("click", () => { vmPopClose(); fn(); }); p.appendChild(b); if (why) { const w = document.createElement("div"); w.className = "why"; w.textContent = why; p.appendChild(w); } };
+  const sid = VM_STOP[d], sb = sid && $(sid);
+  if (d === "temp") add("Thermometer im Menü trennen", null, () => vmShowMenu(true, stEl));
+  else if (d === "h10") add("Trennen", "Der H10 trägt die Aufzeichnung; Trennen beendet sie. Dafür den roten Knopf nehmen.", () => {});
+  else add("Trennen", sb && st !== "off" ? null : "nicht verbunden", () => { addEntry({ typ: "Hauptansicht", name: `${name} getrennt von Hand (Gerätemenü)`, start: Date.now() }); const war = sb.disabled; sb.disabled = false; sb.click(); if (war) sb.disabled = true; });
+  add("Einstellungen", null, () => vmShowMenu(true, stEl));
+  const z = document.createElement("button"); z.textContent = "Zurück"; z.addEventListener("click", vmPopClose); p.appendChild(z);
+  document.getElementById("vmPop").style.display = "flex"; }
 function vmCalPop() { const p = document.getElementById("vmPopIn"); p.innerHTML = "";
   const add = (txt, why, fn) => { const b = document.createElement("button"); b.textContent = txt; b.disabled = !!why; b.addEventListener("click", () => { vmPopClose(); fn(); }); p.appendChild(b); if (why) { const w = document.createElement("div"); w.className = "why"; w.textContent = why; p.appendChild(w); } };
   let whyA = null; try { if (!rbHas()) whyA = "Atem nicht verbunden"; else if (cal.on || cal.pend) whyA = "Kalibrierung läuft schon"; else if ($("lvcal").disabled) whyA = ($("lvcalst").textContent || "gerade nicht möglich"); } catch (e) { whyA = "gerade nicht möglich"; }
@@ -9425,7 +9481,7 @@ function vmInit() {
     const geht = st === "off" && cb && $(cb) && !$(cb).disabled; /* 3.1.1: jeder Tipp ins Protokoll (Punkt 77) */
     try { addEntry({ typ: "Hauptansicht", name: `Tipp ${b.textContent.replace("●", "").trim()}: Zustand ${({ off: "aus", wait: "wartet", ok: "läuft", nocal: "läuft, ohne Klopfabgleich" })[st] || st} → ${geht ? "Verbinden" : st === "off" && cb && $(cb) && $(cb).disabled ? "Knopf gesperrt, Menü" : "Menü"}`, start: Date.now() }); } catch (e) {}
     if (geht) { $(cb).click(); return; } /* requestDevice im selben Tipp */
-    vmShowMenu(true, stEl); }));
+    vmDevPop(d, b.textContent.replace("●", "").trim(), st, stEl); })); /* 4.2.0: kleines Menü statt der ganzen Seite */
   $("vmMenu").addEventListener("click", () => vmShowMenu(true)); $("vmCfg").addEventListener("click", () => vmShowMenu(true, "vsphase")); $("vmBack").addEventListener("click", () => vmShowMenu(false));
   $("vmBack2").addEventListener("click", () => vmShowMenu(false));
   $("sesSync").addEventListener("click", () => { if (!hrWanted || !vWanted) { vmFlash("Für den Klopfabgleich H10 und Sense verbinden"); return; } addEntry({ typ: "Abgleich", name: "Klopfabgleich von Hand angefordert (Untermenü Session)", start: Date.now() }); syncOpen("von Hand", true); });
