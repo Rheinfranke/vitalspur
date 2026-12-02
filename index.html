@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vitalspur 4.2.0</title>
+<title>Vitalspur 4.2.1</title>
 <style>
   body { font-family: system-ui, sans-serif; max-width: 680px; margin: 1.5rem auto; padding: 0 1rem; color: #222; background: #fafaf7; line-height: 1.5; }
   h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.2rem; }
@@ -174,7 +174,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="recbar" class="off">● Aufzeichnung gestoppt</div>
 <div id="dirwarn">Speicherordner nicht freigegeben. Die Daten bleiben im Gerätespeicher, bis der Ordner wieder freigegeben ist.<br><button id="dirbtn">Ordner freigeben</button></div>
 <div id="vmain" class="day">
-  <div id="vmHead"><b id="vmTitle">Vitalspur 4.2.0</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
+  <div id="vmHead"><b id="vmTitle">Vitalspur 4.2.1</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
   <div id="kswarn"><b>Kartenspeicher</b> <span id="kswarnTxt"></span><br><button id="ksbtn">Ordner freigeben und nachschreiben</button></div>
   <div id="ksLine" class="ok">Karte: bereit</div>
   <div id="vmDev"><button data-d="h10"><i>●</i>H10</button><button data-d="sense"><i>●</i>Sense</button><button data-d="gurt"><i>●</i>Atem</button><button data-d="oxy"><i>●</i>Oxy</button><button data-d="uhr"><i>●</i>Uhr</button><button data-d="temp"><i>●</i>Temp</button><button data-d="o2"><i>●</i>O2Ring</button><button data-d="co2"><i>●</i>CO₂</button></div>
@@ -189,7 +189,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="vmPop"><div id="vmPopIn"></div></div>
 <div id="vmenu" style="display:none">
 <button id="vmBack">◀ Zur Hauptansicht</button>
-<h1>Vitalspur 4.2.0</h1>
+<h1>Vitalspur 4.2.1</h1>
 <div id="verbanner"></div>
 <div class="hint">Herz, Atmung, Bewegung, Klang und Musik mit derselben Uhr, für Tag und Nacht. Die App schreibt alle 5 Minuten in den Speicherordner.</div>
 
@@ -960,22 +960,31 @@ setInterval(() => { if (!O2.wanted) return; const alt = Math.round((Date.now() -
 const CO2 = { CID: 0x0969, dev: null, wanted: false, last: 0, lastPut: 0, z: null, val: null, n: 0 };
 /* Herstellerdaten 0x0969 (16 Byte): 0–5 Adresse, 6 Zähler, 7 Akku, 8 untere 4 Bit Zehntelgrad, 9 Bit 7 Vorzeichen (gesetzt = plus) und Grad, 10 Feuchte, 13–14 CO2 (hohes Byte zuerst) */
 function co2Parse(b) { if (!b || b.length < 15) return null; const co2 = (b[13] << 8) | b[14], grad = (b[9] & 0x7f) + (b[8] & 0x0f) / 10; if (co2 < 100 || co2 > 20000) return null;
-  return { z: b[6], bat: b[7] & 0x7f, temp: (b[9] & 0x80) ? grad : -grad, hum: b[10] & 0x7f, co2 }; }
+  return { mac: [...b.slice(0, 6)].map(x => x.toString(16).padStart(2, "0").toUpperCase()).join(":"), z: b[6], bat: b[7] & 0x7f, temp: (b[9] & 0x80) ? grad : -grad, hum: b[10] & 0x7f, co2 }; }
 function co2Status(t) { const el = $("co2status"); if (el) el.textContent = t; }
 async function co2Connect() {
   try { addEntry({ typ: "CO2", name: "Verbinden getippt", start: Date.now() });
-    const dev = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalManufacturerData: [CO2.CID] });
+    /* 4.2.1: nur Geräte mit Herstellerdaten von SwitchBot (0x0969) in der Auswahl; ältere Browser ohne diesen Filter zeigen alle */
+    let dev; try { dev = await navigator.bluetooth.requestDevice({ filters: [{ manufacturerData: [{ companyIdentifier: CO2.CID }] }], optionalManufacturerData: [CO2.CID] }); }
+    catch (e) { if (e && e.name === "TypeError") dev = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalManufacturerData: [CO2.CID] }); else throw e; }
     if (!("watchAdvertisements" in dev)) throw new Error("Dieser Browser gibt keine Werbepakete heraus. In Chrome unter chrome://flags „Experimental Web Platform features“ einschalten");
     CO2.dev = dev; CO2.wanted = true;
     dev.addEventListener("advertisementreceived", ev => { const dv = ev.manufacturerData && ev.manufacturerData.get(CO2.CID); if (!dv) return; const r = co2Parse(new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength)); if (!r) return;
-      const now = Date.now(); CO2.last = now; CO2.val = r; if (r.z !== CO2.z || now - CO2.lastPut > 60000) { CO2.z = r.z; CO2.lastPut = now; CO2.n++; put("co2", { t: now, co2: r.co2, temp: r.temp, hum: r.hum, bat: r.bat, z: r.z }); } });
-    await dev.watchAdvertisements(); $("co2stop").disabled = false;
+      const now = Date.now(); CO2.last = now; CO2.val = r; if (!CO2.mac) { CO2.mac = r.mac; addEntry({ typ: "CO2", name: "Gerät " + r.mac, start: now }); }
+      if (r.z !== CO2.z || now - CO2.lastPut > 60000) { CO2.z = r.z; CO2.lastPut = now; CO2.n++; put("co2", { t: now, co2: r.co2, temp: r.temp, hum: r.hum, bat: r.bat, z: r.z, mac: r.mac }); } });
+    CO2.mac = null; await dev.watchAdvertisements(); $("co2stop").disabled = false;
     addEntry({ typ: "CO2", name: "Höre auf die Werbepakete von " + (dev.name || "SwitchBot"), start: Date.now() }); }
   catch (e) { addEntry({ typ: "Fehler", name: "CO2-Messgerät: " + ((e && e.message) || e), start: Date.now() }); co2Status("Fehler: " + ((e && e.message) || e)); }
 }
+/* 4.2.1: Chrome hört nach Bildschirm aus oder Hintergrund auf, Werbepakete durchzureichen. Kommt 3 min nichts, wird neu mitgehört (ohne Auswahl), höchstens alle 2 min, und sofort bei der Rückkehr der Seite */
+async function co2Rewatch(alt, sofort) { if (!CO2.wanted || !CO2.dev || CO2.rw) return; const now = Date.now(); if (!sofort && (alt < 180 || now - (CO2.rwT || 0) < 120000)) return; if (sofort && now - CO2.last < 60000) return;
+  CO2.rw = true; CO2.rwT = now; try { try { CO2.dev.unwatchAdvertisements && CO2.dev.unwatchAdvertisements(); } catch (e) {} await CO2.dev.watchAdvertisements(); CO2.rwN = (CO2.rwN || 0) + 1; addEntry({ typ: "CO2", name: `Neu mitgehört (${CO2.rwN}. Mal, ${Math.round((now - CO2.last) / 1000)} s ohne Paket)`, start: now }); }
+  catch (e) { addEntry({ typ: "Fehler", name: "CO2-Messgerät, neu mithören: " + ((e && e.message) || e), start: now }); } finally { CO2.rw = false; } }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") co2Rewatch(0, true); });
 function co2Stop() { CO2.wanted = false; try { CO2.dev && CO2.dev.unwatchAdvertisements && CO2.dev.unwatchAdvertisements(); } catch (e) {} $("co2stop").disabled = true; addEntry({ typ: "CO2", name: "Mithören beendet", start: Date.now() }); co2Status("aus"); }
 setInterval(() => { if (!CO2.wanted) return; const r = CO2.val, alt = Math.round((Date.now() - CO2.last) / 1000);
-  co2Status(r ? `CO₂ ${r.co2} ppm · ${String(r.temp.toFixed(1)).replace(".", ",")} °C · ${r.hum} % Feuchte · Akku ${r.bat} % · letztes Paket vor ${alt} s · ${CO2.n} Werte gespeichert` : "wartet auf das erste Werbepaket (Gerät in Reichweite?)"); }, 1000);
+  co2Rewatch(alt);
+  co2Status(r ? `${r.mac} · CO₂ ${r.co2} ppm · ${String(r.temp.toFixed(1)).replace(".", ",")} °C · ${r.hum} % Feuchte · Akku ${r.bat} % · letztes Paket vor ${alt} s · ${CO2.n} Werte gespeichert` : "wartet auf das erste Werbepaket (Gerät in Reichweite?)"); }, 1000);
 document.getElementById("o2connect").addEventListener("click", () => o2Connect()); document.getElementById("o2stop").addEventListener("click", o2Stop);
 document.getElementById("co2connect").addEventListener("click", () => co2Connect()); document.getElementById("co2stop").addEventListener("click", co2Stop);
 
@@ -4514,7 +4523,7 @@ async function vsO2Co2(out, P, A0, B0) {
     const push = () => { if (!b.length) return; const sp = b.filter(okSp).map(o => o.sp), pr = b.filter(okPr).map(o => o.pr), pi = b.filter(okPi).map(o => o.pi); rows.push([dS(k), tS(k).slice(0, 8), k, nm(med(sp), 0), nm(med(pr), 0), nm(med(pi), 1), b.length].join(";")); };
     for (const o of O) { const s1 = Math.floor(o.t / 1000) * 1000; if (s1 !== k) { push(); k = s1; b = []; } b.push(o); } push();
     out.push({ name: P + "O2Ring.csv", data: enc.encode("﻿" + rows.join("\n")) }); }
-  if (C.length) { const rows = ["Datum;Zeit;Epoch_ms;CO2_ppm;Temperatur_C;Luftfeuchte_Prozent;Akku_Prozent"]; C.forEach(c => rows.push([dS(c.t), tS(c.t).slice(0, 8), c.t, c.co2, nm(c.temp, 1), c.hum, c.bat].join(";")));
+  if (C.length) { const rows = ["Datum;Zeit;Epoch_ms;CO2_ppm;Temperatur_C;Luftfeuchte_Prozent;Akku_Prozent;Geraet"]; C.forEach(c => rows.push([dS(c.t), tS(c.t).slice(0, 8), c.t, c.co2, nm(c.temp, 1), c.hum, c.bat, c.mac || ""].join(";")));
     out.push({ name: P + "CO2.csv", data: enc.encode("﻿" + rows.join("\n")) }); }
   /* Paket.json */
   const pi2 = out.findIndex(f => f.name === P + "Paket.json");
@@ -5137,7 +5146,7 @@ async function vsDiagnose() {
 $("diagbtn").addEventListener("click", vsDiagnose);
 
 /* ===== 2.9: Leiste unten festhalten (Ecosia blendet die Adressleiste unten ein) ===== */
-const VS_VERSION = "4.2.0";
+const VS_VERSION = "4.2.1";
 function barPin() { try { const b = $("vsbar"), vv = window.visualViewport; if (!b || !vv) return;
   const off = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); const tr = off > 0 ? `translateY(${-off}px)` : "";
   if (b.style.transform !== tr) b.style.transform = tr; } catch (e) {} }
