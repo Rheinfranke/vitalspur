@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vitalspur 4.2.1</title>
+<title>Vitalspur 4.3.0</title>
 <style>
   body { font-family: system-ui, sans-serif; max-width: 680px; margin: 1.5rem auto; padding: 0 1rem; color: #222; background: #fafaf7; line-height: 1.5; }
   h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.2rem; }
@@ -174,7 +174,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="recbar" class="off">● Aufzeichnung gestoppt</div>
 <div id="dirwarn">Speicherordner nicht freigegeben. Die Daten bleiben im Gerätespeicher, bis der Ordner wieder freigegeben ist.<br><button id="dirbtn">Ordner freigeben</button></div>
 <div id="vmain" class="day">
-  <div id="vmHead"><b id="vmTitle">Vitalspur 4.2.1</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
+  <div id="vmHead"><b id="vmTitle">Vitalspur 4.3.0</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
   <div id="kswarn"><b>Kartenspeicher</b> <span id="kswarnTxt"></span><br><button id="ksbtn">Ordner freigeben und nachschreiben</button></div>
   <div id="ksLine" class="ok">Karte: bereit</div>
   <div id="vmDev"><button data-d="h10"><i>●</i>H10</button><button data-d="sense"><i>●</i>Sense</button><button data-d="gurt"><i>●</i>Atem</button><button data-d="oxy"><i>●</i>Oxy</button><button data-d="uhr"><i>●</i>Uhr</button><button data-d="temp"><i>●</i>Temp</button><button data-d="o2"><i>●</i>O2Ring</button><button data-d="co2"><i>●</i>CO₂</button></div>
@@ -189,7 +189,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="vmPop"><div id="vmPopIn"></div></div>
 <div id="vmenu" style="display:none">
 <button id="vmBack">◀ Zur Hauptansicht</button>
-<h1>Vitalspur 4.2.1</h1>
+<h1>Vitalspur 4.3.0</h1>
 <div id="verbanner"></div>
 <div class="hint">Herz, Atmung, Bewegung, Klang und Musik mit derselben Uhr, für Tag und Nacht. Die App schreibt alle 5 Minuten in den Speicherordner.</div>
 
@@ -773,6 +773,42 @@ const KS = { dir: new Map(), hd: new Map(), v1log: new Map(), altLog: null, star
 const KS_CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
 function ksCrc(u8) { let c = 0xffffffff; for (let i = 0; i < u8.length; i++) c = KS_CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
 function ksMirror(k, d) { KS.buf.push([++KS.seq, k, d]); if (KS.buf.length >= 5000 && !KS.busy && !KS.kick) { KS.kick = setTimeout(() => { KS.kick = 0; ksTick(false); }, 0); } }
+/* ===== 4.3.0: Spiegel der Kartendateien im privaten Speicher der Seite =====
+   Gemessen (Todo 130, Nacht 2./3.12.): Der Abschluss rechnet am Handy 14 s, liest aber 5 min je Durchgang, weil jeder Zugriff auf den Speicherordner über Android läuft.
+   Jede Kartendatei wird darum nach dem Prüflesen mit denselben Bytes auch im privaten Speicher abgelegt. Gelesen wird zuerst von dort (Prüfsumme wird geprüft), sonst von der Karte;
+   was von der Karte gelesen wurde, wird nachgespiegelt. Die Karte bleibt maßgeblich: welche Dateien es gibt, sagt allein ihr Verzeichnis. Fehlt der Spiegel (Browser hat ihn gelöscht), ändert sich nur die Dauer. */
+const SP = { dir: null, aus: false, names: null, keep: 40 * 3600000, n: 0, bytes: 0, err: "", gemeldet: false };
+try { if (localStorage.getItem("vs_sp_aus")) SP.aus = true; } catch (e) {}
+const spName = (day, hr, n) => day + "_" + hr + "_" + n;
+async function spDir() { if (SP.dir) return SP.dir; if (!navigator.storage || !navigator.storage.getDirectory) throw new Error("privater Speicher der Seite fehlt"); const r0 = await navigator.storage.getDirectory(); SP.dir = await r0.getDirectoryHandle("spiegel", { create: true }); return SP.dir; }
+async function spNames() { if (SP.names) return SP.names; const d = await spDir(), N = new Set(); for await (const [n, e] of d.entries()) if (e.kind === "file" && /\.vsk$/.test(n)) N.add(n); SP.names = N; return N; }
+function spFail(e) { SP.err = (e && e.message) || String(e); if (!SP.gemeldet) { SP.gemeldet = true; try { addEntry({ typ: "Hinweis", name: "Spiegel der Kartendateien nicht möglich: " + SP.err + " (der Abschluss liest von der Karte)", start: Date.now() }); } catch (x) {} } }
+async function spPut(day, hr, n, data) { if (SP.aus || (SP.voll && Date.now() - SP.voll < 600000)) return false;
+  try { const d = await spDir(), N = await spNames(), nm = spName(day, hr, n), fh = await d.getFileHandle(nm, { create: true }), w = await fh.createWritable(); await w.write(data); await w.close(); N.add(nm); SP.n++; SP.bytes += data.size || data.byteLength || 0; return true; }
+  catch (e) { if (e && e.name === "QuotaExceededError") { await spShrink(); return false; } spFail(e); return false; } }
+/* Speicher der Seite voll: ältestes Drittel des Spiegels entfernen und 10 min nichts Neues spiegeln; der Gerätespeicher (IndexedDB) teilt sich den Platz und geht vor */
+async function spShrink() { SP.voll = Date.now(); try { const N = await spNames(), L = [...N].sort(), k = Math.ceil(L.length / 3); for (let i = 0; i < k; i++) await spDel(L[i]);
+    if (!SP.vollGemeldet) { SP.vollGemeldet = true; addEntry({ typ: "Hinweis", name: `Spiegel: Speicher der Seite voll, ${k} älteste Dateien entfernt (der Abschluss liest sie von der Karte)`, start: Date.now() }); } } catch (e) {} }
+async function spGet(x) { if (SP.aus) return null;
+  try { const N = await spNames(), nm = spName(x.day, x.hr, x.n); if (!N.has(nm)) return null; const d = await spDir(); return await (await (await d.getFileHandle(nm)).getFile()).arrayBuffer(); } catch (e) { return null; } }
+async function spDel(nm) { try { const d = await spDir(); await d.removeEntry(nm); } catch (e) {} if (SP.names) SP.names.delete(nm); }
+/* alte Spiegeldateien wegräumen (älter als 40 h nach Tag und Stunde im Namen) */
+async function spPurge() { if (SP.aus || !Number.isFinite(SP.keep)) return 0; let weg = 0;
+  try { const N = await spNames(), lim = Date.now() - SP.keep; for (const nm of [...N]) { const m = /^(\d{4}-\d\d-\d\d)_(\d\d)_/.exec(nm); if (!m) continue; if (new Date(m[1] + "T" + m[2] + ":00:00").getTime() + 3600000 < lim) { await spDel(nm); weg++; } } } catch (e) {}
+  return weg; }
+setTimeout(() => { spPurge(); }, 45000); setInterval(() => { spPurge(); }, 3600000);
+/* Gegenprobe nach den ersten fünf Berichten: drei gespiegelte Dateien des Zeitraums Byte für Byte mit der Karte vergleichen. Bei einer Abweichung schaltet sich der Spiegel dauerhaft ab. */
+async function spPruef(a, b) { if (SP.aus) return; let nr = 0; try { nr = +(localStorage.getItem("vs_sp_pruef") || 0); } catch (e) {} if (nr >= 5) return;
+  try { const h = await ksRoot(); if (!h) return; const N = await spNames(), L = (await ksList(h, a, b)).filter(x => x.n[0] === "R" && N.has(spName(x.day, x.hr, x.n))); if (!L.length) return;
+    const pick = []; for (let i = 0; i < 3 && L.length; i++) pick.push(L.splice(Math.floor(Math.random() * L.length), 1)[0]);
+    let bad = null, t0 = performance.now(); for (const x of pick) { const m = await spGet(x), k = await (await x.e.getFile()).arrayBuffer();
+      if (!m || m.byteLength !== k.byteLength) { bad = x.n; break; } const p = new Uint8Array(m), q = new Uint8Array(k); for (let i = 0; i < p.length; i++) if (p[i] !== q[i]) { bad = x.n; break; } if (bad) break; }
+    if (bad) { SP.aus = true; try { localStorage.setItem("vs_sp_aus", new Date().toISOString() + " " + bad); } catch (e) {}
+      try { const d = await spDir(); for (const nm of [...N]) { try { await d.removeEntry(nm); } catch (e) {} } N.clear(); } catch (e) {}
+      addEntry({ typ: "Fehler", name: `Spiegel weicht von der Karte ab (${bad}). Der Spiegel ist abgeschaltet und gelöscht, die Berichte lesen wieder allein von der Karte. Der letzte Bericht kann betroffen sein.`, start: Date.now() }); }
+    else { nr++; try { localStorage.setItem("vs_sp_pruef", String(nr)); } catch (e) {}
+      addEntry({ typ: "Daten", name: `Spiegel geprüft (Bericht ${nr} von 5): ${pick.length} Dateien Byte für Byte gleich der Karte, Lesen von der Karte dafür ${(Math.round(performance.now() - t0) / 1000).toFixed(1).replace(".", ",")} s`, start: Date.now() }); }
+    flush(); } catch (e) {} }
 async function ksRoot() { if (KS.test) return KS.test; try { return await vsRoot(false); } catch (e) { return null; } }
 /* Name: Art (R Rohdaten, P Protokoll), Lauf (Start der Seite), laufende Nummer, Uhrzeit des ersten Werts, Dauer in s. Der Ordner richtet sich nach der ersten Zeit */
 function ksName(it) { const d = new Date(it.t0); return { day: vsDayOf(it.t0), hour: pad(d.getHours()), file: `${it.art}_${KS.run}_${String(++KS.nr).padStart(5, "0")}_${idstamp(d).slice(9)}_D${Math.max(0, Math.ceil((it.t1 - it.t0) / 1000))}.vsk` }; }
@@ -799,6 +835,7 @@ async function ksWriteOne(h, item) {
   /* neue Tages- und Stundenordner in die gemerkten Listen aufnehmen, sonst fehlen frische Dateien bis zum nächsten Auffrischen */
   if (KS.days && KS.dirH === h) { if (!KS.days.D.some(x => x[0] === nm.day)) KS.days = null; else { const dh = KS.days.hrs.get(nm.day); if (dh && !dh.L.some(x => x[0] === nm.hour)) dh.L.push([nm.hour, dir]); } }
   KS.hd.set(key + "/" + nm.file, { ver: 2, t0: item.t0, t1: item.t1 });
+  await spPut(nm.day, nm.hour, nm.file, item.blob); /* 4.3.0: dieselben Bytes in den Spiegel */
   return nm.file;
 }
 /* Minute abschließen und alles Offene auf die Karte bringen */
@@ -824,7 +861,7 @@ async function ksTick(force) {
 function ksShow() {
   const el = $("ksLine"), wa = $("kswarn"), offen = KS.pend.reduce((s, x) => s + x.n, 0) + KS.buf.length;
   const alt = KS.pend.length ? Date.now() - KS.pend[0].t0 : 0, rot = KS.failN > 0 && (KS.pend.length > 2 || alt > 90000);
-  if (el) { el.textContent = KS.okT ? `Karte: zuletzt ${stamp(new Date(KS.okT)).slice(0, 8)} · ${(KS.okB / 1e6).toFixed(1)} MB in dieser Sitzung` + (offen ? ` · ${offen} offen` : "") : (offen ? `Karte: ${offen} Datensätze warten` : "Karte: bereit"); el.className = rot ? "bad" : "ok"; }
+  if (el) { el.textContent = KS.okT ? `Karte: zuletzt ${stamp(new Date(KS.okT)).slice(0, 8)} · ${(KS.okB / 1e6).toFixed(1)} MB in dieser Sitzung` + (SP.aus ? " · Spiegel aus" : SP.names ? ` · Spiegel ${SP.names.size}` : "") + (offen ? ` · ${offen} offen` : "") : (offen ? `Karte: ${offen} Datensätze warten` : "Karte: bereit"); el.className = rot ? "bad" : "ok"; }
   if (wa) { wa.style.display = rot ? "block" : "none"; if (rot) { const m = $("kswarnTxt"); if (m) m.textContent = `Rohdaten werden nicht auf die Karte geschrieben (${KS.err}). ${KS.pend.length} Dateien warten im Puffer. Seite offen lassen.`; } }
   if (rot && Date.now() - KS.beepT > 60000) { KS.beepT = Date.now(); try { const c = ensureCtx(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; g.gain.value = 0.25; o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.4); } catch (e) {} }
 }
@@ -878,8 +915,12 @@ async function ksRead(kinds, a, b, S) {
       if (!wRoh) { /* Datei aus 4.0.0, nur das Protokoll gefragt: einmal lesen und merken */ let c = KS.v1log.get(x.key);
         if (!c) { try { const bf = await (await x.e.getFile()).arrayBuffer(), k = ksHead(bf); c = k && bf.byteLength === 48 + k.len ? blkDec(bf.slice(48), kk => kk === "log").filter(r => r[2] !== null).map(r => [r[2], r[3]]) : []; } catch (e) { c = []; } KS.v1log.set(x.key, c); S.dateien++; }
         for (const [d, t] of c) if (t >= a && t < b) { out.log.push(d); S.ausKarte++; } continue; } }
-    let buf; try { buf = await (await x.e.getFile()).arrayBuffer(); } catch (e) { bad++; continue; }
-    const hd = ksHead(buf); if (!hd || buf.byteLength !== 48 + hd.len || ksCrc(new Uint8Array(buf, 48)) !== hd.crc) { bad++; continue; }
+    let buf = null, hd = null; const tS = performance.now(), mb = await spGet(x);
+    if (mb) { const k = ksHead(mb); if (k && mb.byteLength === 48 + k.len && ksCrc(new Uint8Array(mb, 48)) === k.crc) { buf = mb; hd = k; if (S) { S.spiegel = (S.spiegel || 0) + 1; S.spMs = (S.spMs || 0) + performance.now() - tS; } } else await spDel(spName(x.day, x.hr, x.n)); }
+    if (!buf) { const tK = performance.now(); try { buf = await (await x.e.getFile()).arrayBuffer(); } catch (e) { bad++; continue; }
+      if (S) { S.karteN = (S.karteN || 0) + 1; S.karteMs = (S.karteMs || 0) + performance.now() - tK; }
+      hd = ksHead(buf); if (!hd || buf.byteLength !== 48 + hd.len || ksCrc(new Uint8Array(buf, 48)) !== hd.crc) { bad++; continue; }
+      if (x.nt && x.nt.t0 > Date.now() - SP.keep + 3600000) await spPut(x.day, x.hr, x.n, buf); }
     const R = blkDec(buf.slice(48), want); S.dateien++;
     const my = x.n.includes(mine); for (const r of R) { if (my) seen.add(r[0]); if (r[2] === null || !want(r[1], r[3])) continue; out[r[1]].push(r[2]); S.ausKarte++; } }
   if (bad) { S.defekt = bad; try { addEntry({ typ: "Fehler", name: `Kartenspeicher: ${bad} Dateien beschädigt oder unlesbar, übersprungen`, start: Date.now() }); } catch (e) {} }
@@ -4692,8 +4733,8 @@ const VSD = { lesen: [], schritte: [], cur: null };
 function vsStepReset() { VSD.lesen = []; VSD.schritte = []; VSD.cur = null; }
 function vsStep(name) { const now = performance.now(); if (VSD.cur) { const e = VSD.schritte.find(x => x.n === VSD.cur.n); if (e) e.ms += now - VSD.cur.t; else VSD.schritte.push({ n: VSD.cur.n, ms: now - VSD.cur.t }); } VSD.cur = name ? { n: name, t: now } : null; }
 function vsStepLine(was) { const sek = ms => (ms < 9500 ? (Math.round(ms / 100) / 10).toFixed(1).replace(".", ",") : String(Math.round(ms / 1000))) + " s", ges = VSD.schritte.reduce((s, x) => s + x.ms, 0);
-  let bl = 0, ab = 0, as = 0; VSD.lesen.forEach(x => { bl += x.bloecke; ab += x.ausBlock; as += x.ausSpeicher; });
-  return `Dauer des Abschlusses (${was}): zusammen ${sek(ges)}; ` + VSD.schritte.map(x => `${x.n} ${sek(x.ms)}`).join(", ") + `; gelesen aus dem Zwischenspeicher ${ab} Datensätze in ${bl} Blöcken, aus dem Gerätespeicher ${as}` + (BLK.on ? "" : " (Zwischenspeicher aus)"); }
+  let sp = 0, spMs = 0, kn = 0, kMs = 0; VSD.lesen.forEach(x => { sp += x.spiegel || 0; spMs += x.spMs || 0; kn += x.karteN || 0; kMs += x.karteMs || 0; });
+  return `Dauer des Abschlusses (${was}): zusammen ${sek(ges)}; ` + VSD.schritte.map(x => `${x.n} ${sek(x.ms)}`).join(", ") + `; gelesen ${sp} Dateien aus dem Spiegel in ${sek(spMs)}, ${kn} von der Karte in ${sek(kMs)}` + (SP.aus ? " (Spiegel aus)" : ""); }
 /* 3.0.0: Die ersten fünf Berichte werden nach dem Abschluss im Hintergrund nachgeprüft: dieselben Stunden einmal aus dem Zwischenspeicher und einmal aus dem Gerätespeicher gelesen und verglichen.
    Bei einer Abweichung schaltet sich der Zwischenspeicher dauerhaft ab; die Berichte lesen dann wieder allein aus dem Gerätespeicher. */
 function blkHash(x) { let h = 0; const f = v => { if (v === undefined) return;
@@ -5146,7 +5187,7 @@ async function vsDiagnose() {
 $("diagbtn").addEventListener("click", vsDiagnose);
 
 /* ===== 2.9: Leiste unten festhalten (Ecosia blendet die Adressleiste unten ein) ===== */
-const VS_VERSION = "4.2.1";
+const VS_VERSION = "4.3.0";
 function barPin() { try { const b = $("vsbar"), vv = window.visualViewport; if (!b || !vv) return;
   const off = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); const tr = off > 0 ? `translateY(${-off}px)` : "";
   if (b.style.transform !== tr) b.style.transform = tr; } catch (e) {} }
@@ -6423,6 +6464,7 @@ async function vsReport0(a, b, night, dayParts, dayStart) {
     try { await vsPut(ber, z.name, await z.zipP); $("savestatus").textContent = txt0 + " ZIP, EKG und Pulswelle sind fertig."; } catch (e) { addEntry({ typ: "Fehler", name: "ZIP des Berichts nicht geschrieben: " + ((e && e.message) || e), start: Date.now() }); $("savestatus").textContent = txt0; } }
   vsStep(null); try { addEntry({ typ: "Daten", name: vsStepLine(night ? "Nacht" : "Tag"), start: Date.now() }); flush(); } catch (e) {}
   try { blkVerifyPlan(a, b); } catch (e) {}
+  try { spPruef(a, b); } catch (e) {}
   return true;
 }
 /* 1.9.4: Rückfrage des Browsers vor dem Schließen oder Neuladen, solange aufgezeichnet oder ein Bericht geschrieben wird */
