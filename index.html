@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vitalspur 4.3.0</title>
+<title>Vitalspur 4.3.1</title>
 <style>
   body { font-family: system-ui, sans-serif; max-width: 680px; margin: 1.5rem auto; padding: 0 1rem; color: #222; background: #fafaf7; line-height: 1.5; }
   h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.2rem; }
@@ -174,7 +174,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="recbar" class="off">● Aufzeichnung gestoppt</div>
 <div id="dirwarn">Speicherordner nicht freigegeben. Die Daten bleiben im Gerätespeicher, bis der Ordner wieder freigegeben ist.<br><button id="dirbtn">Ordner freigeben</button></div>
 <div id="vmain" class="day">
-  <div id="vmHead"><b id="vmTitle">Vitalspur 4.3.0</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
+  <div id="vmHead"><b id="vmTitle">Vitalspur 4.3.1</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
   <div id="kswarn"><b>Kartenspeicher</b> <span id="kswarnTxt"></span><br><button id="ksbtn">Ordner freigeben und nachschreiben</button></div>
   <div id="ksLine" class="ok">Karte: bereit</div>
   <div id="vmDev"><button data-d="h10"><i>●</i>H10</button><button data-d="sense"><i>●</i>Sense</button><button data-d="gurt"><i>●</i>Atem</button><button data-d="oxy"><i>●</i>Oxy</button><button data-d="uhr"><i>●</i>Uhr</button><button data-d="temp"><i>●</i>Temp</button><button data-d="o2"><i>●</i>O2Ring</button><button data-d="co2"><i>●</i>CO₂</button></div>
@@ -189,7 +189,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="vmPop"><div id="vmPopIn"></div></div>
 <div id="vmenu" style="display:none">
 <button id="vmBack">◀ Zur Hauptansicht</button>
-<h1>Vitalspur 4.3.0</h1>
+<h1>Vitalspur 4.3.1</h1>
 <div id="verbanner"></div>
 <div class="hint">Herz, Atmung, Bewegung, Klang und Musik mit derselben Uhr, für Tag und Nacht. Die App schreibt alle 5 Minuten in den Speicherordner.</div>
 
@@ -801,7 +801,7 @@ setTimeout(() => { spPurge(); }, 45000); setInterval(() => { spPurge(); }, 36000
 async function spPruef(a, b) { if (SP.aus) return; let nr = 0; try { nr = +(localStorage.getItem("vs_sp_pruef") || 0); } catch (e) {} if (nr >= 5) return;
   try { const h = await ksRoot(); if (!h) return; const N = await spNames(), L = (await ksList(h, a, b)).filter(x => x.n[0] === "R" && N.has(spName(x.day, x.hr, x.n))); if (!L.length) return;
     const pick = []; for (let i = 0; i < 3 && L.length; i++) pick.push(L.splice(Math.floor(Math.random() * L.length), 1)[0]);
-    let bad = null, t0 = performance.now(); for (const x of pick) { const m = await spGet(x), k = await (await x.e.getFile()).arrayBuffer();
+    let bad = null, t0 = performance.now(); for (const x of pick) { const m = await spGet(x), k = await (await (await ksFH(h, x)).getFile()).arrayBuffer();
       if (!m || m.byteLength !== k.byteLength) { bad = x.n; break; } const p = new Uint8Array(m), q = new Uint8Array(k); for (let i = 0; i < p.length; i++) if (p[i] !== q[i]) { bad = x.n; break; } if (bad) break; }
     if (bad) { SP.aus = true; try { localStorage.setItem("vs_sp_aus", new Date().toISOString() + " " + bad); } catch (e) {}
       try { const d = await spDir(); for (const nm of [...N]) { try { await d.removeEntry(nm); } catch (e) {} } N.clear(); } catch (e) {}
@@ -832,8 +832,10 @@ async function ksWriteOne(h, item) {
   const buf = await (await fh.getFile()).arrayBuffer(), hd = ksHead(buf);
   if (!hd || buf.byteLength !== item.len || hd.n !== item.n || ksCrc(new Uint8Array(buf, 48)) !== item.crc) throw new Error("Prüflesen der Datei " + nm.file + " fehlgeschlagen");
   const key = nm.day + "/" + nm.hour, L = KS.dir.get(key); if (L) L.f.push({ n: nm.file, e: fh });
-  /* neue Tages- und Stundenordner in die gemerkten Listen aufnehmen, sonst fehlen frische Dateien bis zum nächsten Auffrischen */
-  if (KS.days && KS.dirH === h) { if (!KS.days.D.some(x => x[0] === nm.day)) KS.days = null; else { const dh = KS.days.hrs.get(nm.day); if (dh && !dh.L.some(x => x[0] === nm.hour)) dh.L.push([nm.hour, dir]); } }
+  /* neue Tages- und Stundenordner in die gemerkten Listen und ins eigene Verzeichnis aufnehmen, sonst fehlen frische Dateien bis zum nächsten Auffrischen */
+  if (KS.dhH === h && KS.dh) KS.dh.set(key, dir);
+  if (KS.days && KS.dirH === h) { const dh = KS.days.hrs.get(nm.day); if (dh && !dh.L.includes(nm.hour)) { dh.L.push(nm.hour); dh.L.sort(); } }
+  await vzNimm(h); await vzAdd(h, nm.day, nm.hour, nm.file);
   KS.hd.set(key + "/" + nm.file, { ver: 2, t0: item.t0, t1: item.t1 });
   await spPut(nm.day, nm.hour, nm.file, item.blob); /* 4.3.0: dieselben Bytes in den Spiegel */
   return nm.file;
@@ -887,22 +889,70 @@ async function ksRecover(h) {
 /* ---- Lesen von der Karte ---- */
 /* Zeiten aus dem Namen: Beginn aus Tagesordner und Uhrzeit, Ende aus der Dauer (ab 4.1.0); ohne Dauer im Namen (4.0.0) ist das Ende unbekannt */
 function ksNameT(day, n) { const m = /_(\d\d)(\d\d)(\d\d)(?:_D(\d+))?\.vsk$/.exec(n); if (!m) return null; const t0 = new Date(`${day}T${m[1]}:${m[2]}:${m[3]}`).getTime(); return { t0, t1: m[4] != null ? t0 + (+m[4] + 1) * 1000 : null }; }
-/* Liste aller Kartendateien der Tage um a bis b; Ordnerlisten bleiben im Speicher (abgeschlossene Stunden dauerhaft, laufende 5 min) */
+/* ===== 4.3.1: eigenes Verzeichnis der Kartendateien =====
+   Gemessen am 03.12. (Todo 138): Der Abschluss mit 4.3.0 brauchte 339 s zum Lesen, davon rund 218 s allein für das Auflisten der Stundenordner über Android.
+   Vitalspur führt darum ein eigenes Verzeichnis im privaten Speicher (Datei verzeichnis.json im Ordner spiegel): Jede Datei wird beim Schreiben eingetragen.
+   Stunden und Tage, die ganz nach dem Anlegen des Verzeichnisses liegen (seit), kommen allein aus diesem Verzeichnis. Ältere Ordner werden einmal von der Karte aufgelistet und,
+   sobald sie abgeschlossen sind (Stunde 2 h alt, Tag vorbei), dauerhaft gemerkt. Im Dauerbetrieb wird die Karte beim Abschluss gar nicht mehr aufgelistet.
+   Sicherung gegen einen zweiten Browser: Auf der Karte liegt Roh/schreiber.json mit der Kennung des Browsers, der zuletzt geschrieben hat. Steht dort eine fremde Kennung,
+   verwirft Vitalspur sein Verzeichnis und listet einmal alles neu auf. Die Dateien selbst werden erst über Android geöffnet, wenn sie im Spiegel fehlen (ksFH). */
+const VZ = { d: null, ordner: null };
+function vzIch() { let id = null; try { id = localStorage.getItem("vs_sid"); if (!id) { id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem("vs_sid", id); } } catch (e) {} return id || "ohne"; }
+async function vzLoad(h) { if (VZ.d && VZ.ordner === h.name) return VZ.d; VZ.ordner = h.name; const me = vzIch(); VZ.d = { ordner: h.name, me, seit: Date.now(), rohBis: null, tage: {} };
+  if (!SP.aus) try { const d = await spDir(), j = JSON.parse(await (await (await d.getFileHandle("verzeichnis.json")).getFile()).text()); if (j && j.ordner === h.name && j.me === me && j.tage && Number.isFinite(j.seit)) VZ.d = j; } catch (e) {}
+  return VZ.d; }
+/* Wer hat zuletzt auf die Karte geschrieben? Einmal je Sitzung lesen; bei fremder Kennung das eigene Verzeichnis verwerfen */
+async function vzWer(h, V) { if (KS.werH === h) return; KS.werH = h; KS.werIch = false; let m = null; const t0 = performance.now();
+  try { const roh = await ksDirH(h, "Roh"); m = JSON.parse(await (await (await roh.getFileHandle("schreiber.json")).getFile()).text()); } catch (e) {} ksLst(t0);
+  if (m && m.id === V.me) { KS.werIch = true; return; }
+  if (Object.keys(V.tage).length) { V.tage = {}; V.seit = Date.now(); V.rohBis = null; await vzSave();
+    try { addEntry({ typ: "Daten", name: "Verzeichnis der Karte neu angelegt: zuletzt hat " + (m ? "ein anderer Browser" : "kein bekannter Browser") + " in den Speicherordner geschrieben; die Ordner werden einmal neu aufgelistet", start: Date.now() }); } catch (e) {} } }
+async function vzNimm(h) { try { const V = await vzLoad(h); await vzWer(h, V); if (KS.werIch) return; const roh = await ksDirH(h, "Roh"), fh = await roh.getFileHandle("schreiber.json", { create: true }), w = await fh.createWritable();
+    await w.write(JSON.stringify({ id: V.me, seit: new Date().toISOString() })); await w.close(); KS.werIch = true; } catch (e) {} }
+async function vzSave() { if (!VZ.d || SP.aus) return; try { const lim = vsDayOf(Date.now() - 10 * 86400000); if (Number.isFinite(SP.keep)) for (const t of Object.keys(VZ.d.tage)) if (t < lim) delete VZ.d.tage[t];
+    const d = await spDir(), fh = await d.getFileHandle("verzeichnis.json", { create: true }), w = await fh.createWritable(); await w.write(JSON.stringify(VZ.d)); await w.close(); } catch (e) {} }
+/* eine eben geschriebene Datei im Verzeichnis nachtragen */
+async function vzAdd(h, day, hr, n) { try { const V = await vzLoad(h); let T = V.tage[day], ch = false;
+    if (!T) { T = V.tage[day] = { zu: new Date(day + "T00:00:00").getTime() >= V.seit, alle: [], std: {} }; ch = true; }
+    if (T.zu && !T.alle.includes(hr)) { T.alle.push(hr); T.alle.sort(); ch = true; }
+    if (!T.std[hr] && new Date(day + "T" + hr + ":00:00").getTime() >= V.seit) { T.std[hr] = []; ch = true; }
+    if (T.std[hr] && !T.std[hr].includes(n)) { T.std[hr].push(n); ch = true; } if (ch) await vzSave(); } catch (e) {} }
+/* Ordner und Dateien der Karte erst bei Bedarf öffnen */
+async function ksDirH(h, day, hr) { if (KS.dhH !== h || !KS.dh) { KS.dh = new Map(); KS.dhH = h; } const key = hr == null ? day : day + "/" + hr; let d = KS.dh.get(key); if (d) return d;
+  let roh = KS.dh.get("Roh"); if (!roh) { roh = await h.getDirectoryHandle("Roh"); KS.dh.set("Roh", roh); } if (day === "Roh") return roh;
+  let dd = KS.dh.get(day); if (!dd) { dd = await roh.getDirectoryHandle(day); KS.dh.set(day, dd); } if (hr == null) return dd;
+  d = await dd.getDirectoryHandle(hr); KS.dh.set(key, d); return d; }
+async function ksFH(h, x) { if (x.e) return x.e; const dh = await ksDirH(h, x.day, x.hr); x.e = await dh.getFileHandle(x.n); return x.e; }
+const ksLst = (t0) => { KS.lstN = (KS.lstN || 0) + 1; KS.lstMs = (KS.lstMs || 0) + performance.now() - t0; };
+/* Liste aller Kartendateien der Tage um a bis b */
 async function ksList(h, a, b) {
   const out = [], d0 = vsDayOf(Math.max(a, 0) - 86400000), d1 = vsDayOf(Math.min(b, 4e12) + 86400000), now = Date.now();
   if (KS.dirH !== h) { KS.dir.clear(); KS.hd.clear(); KS.dirH = h; KS.days = null; }
-  if (!KS.days || now - KS.days.t > 300000) { let roh = null; try { roh = await h.getDirectoryHandle("Roh"); } catch (e) { return out; }
-    const D = []; for await (const [n, e] of roh.entries()) if (e.kind === "directory" && /^\d{4}-\d\d-\d\d$/.test(n)) D.push([n, e]); KS.days = { t: now, D, hrs: (KS.days && KS.days.hrs) || new Map() }; }
-  for (const [day, dd] of KS.days.D) { if (day < d0 || day > d1) continue;
-    let H = KS.days.hrs.get(day); const heute = day >= vsDayOf(now - 3600000);
-    if (!H || (heute && now - H.t > 300000)) { H = { t: now, L: [] }; for await (const [hr, dh] of dd.entries()) if (dh.kind === "directory") H.L.push([hr, dh]); KS.days.hrs.set(day, H); }
-    for (const [hr, dh] of H.L) { const key = day + "/" + hr, ht = new Date(day + "T" + hr + ":00:00").getTime(); let L = KS.dir.get(key);
-      if (!L || (ht + 2 * 3600000 > L.t && now - L.t > 300000)) { L = { t: now, f: [] }; for await (const [n, e] of dh.entries()) if (e.kind === "file" && /^[RP]_.*\.vsk$/.test(n)) L.f.push({ n, e }); KS.dir.set(key, L); }
+  const V = await vzLoad(h), heute0 = vsDayOf(now - 3600000); let ch = false; await vzWer(h, V);
+  /* Ordner Roh nur einmal auflisten: Tage, die danach entstehen, legt Vitalspur selbst an und trägt sie ein */
+  if (V.rohBis == null) { let roh = null; const t0 = performance.now(); try { roh = await ksDirH(h, "Roh"); } catch (e) { return out; }
+    const D = []; for await (const [n, e] of roh.entries()) if (e.kind === "directory" && /^\d{4}-\d\d-\d\d$/.test(n)) { D.push([n, e]); KS.dh.set(n, e); if (!V.tage[n]) { V.tage[n] = { zu: false, alle: [], std: {} }; ch = true; } }
+    ksLst(t0); KS.days = { t: now, D, hrs: (KS.days && KS.days.hrs) || new Map() }; V.rohBis = vsDayOf(now); ch = true; }
+  if (!KS.days) KS.days = { t: 0, D: [], hrs: new Map() };
+  for (const day of Object.keys(V.tage).sort()) { if (day < d0 || day > d1) continue; const T = V.tage[day]; let hrs;
+    if (T.zu) hrs = T.alle;
+    else { let H = KS.days.hrs.get(day); const heute = day >= heute0;
+      if (!H || (heute && now - H.t > 300000)) { const t0 = performance.now(); let dd; try { dd = await ksDirH(h, day); } catch (e) { continue; }
+        H = { t: now, L: [] }; for await (const [hr, dh] of dd.entries()) if (dh.kind === "directory") { H.L.push(hr); KS.dh.set(day + "/" + hr, dh); } H.L.sort(); ksLst(t0); KS.days.hrs.set(day, H); }
+      hrs = H.L; if (!heute) { T.zu = true; T.alle = hrs.slice(); ch = true; } }
+    for (const hr of hrs) { const key = day + "/" + hr, ht = new Date(day + "T" + hr + ":00:00").getTime();
+      if (T.std[hr]) { for (const n of T.std[hr]) out.push({ day, hr, n, e: null, key: key + "/" + n, nt: ksNameT(day, n) }); continue; }
+      let L = KS.dir.get(key);
+      if (!L || (ht + 2 * 3600000 > L.t && now - L.t > 300000)) { const t0 = performance.now(); let dh; try { dh = await ksDirH(h, day, hr); } catch (e) { continue; }
+        L = { t: now, f: [] }; for await (const [n, e] of dh.entries()) if (e.kind === "file" && /^[RP]_.*\.vsk$/.test(n)) L.f.push({ n, e }); ksLst(t0); KS.dir.set(key, L); }
+      if (ht + 2 * 3600000 <= L.t) { T.std[hr] = L.f.map(x => x.n); ch = true; }
       for (const x of L.f) out.push({ day, hr, n: x.n, e: x.e, key: key + "/" + x.n, nt: ksNameT(day, x.n) }); } }
+  if (ch) await vzSave();
   out.sort((p, q) => { const x = p.n.slice(2), y = q.n.slice(2); return x < y ? -1 : x > y ? 1 : 0; }); return out;
 }
-/* Kopf einer Datei (Fassung, erste und letzte Zeit), einmal gelesen und gemerkt */
-async function ksHd(x) { let hd = KS.hd.get(x.key); if (hd) return hd; try { const f = await x.e.getFile(), k = ksHead(await f.slice(0, 48).arrayBuffer()); if (!k) return null; hd = { ver: k.ver, t0: k.t0, t1: k.t1 }; KS.hd.set(x.key, hd); return hd; } catch (e) { return null; } }
+/* Kopf einer Datei (Fassung, erste und letzte Zeit), einmal gelesen und gemerkt; zuerst aus dem Spiegel */
+async function ksHd(x) { let hd = KS.hd.get(x.key); if (hd) return hd; try { let k = null; const mb = await spGet(x); if (mb) k = ksHead(mb.slice(0, 48));
+    if (!k) { const f = await (await ksFH(KS.dirH, x)).getFile(); k = ksHead(await f.slice(0, 48).arrayBuffer()); } if (!k) return null; hd = { ver: k.ver, t0: k.t0, t1: k.t1 }; KS.hd.set(x.key, hd); return hd; } catch (e) { return null; } }
 /* Datensätze aus den Kartendateien, die Zeiten zwischen a und b haben; Rückgabe null, wenn es dort keine Kartendateien gibt */
 async function ksRead(kinds, a, b, S) {
   const h = await ksRoot(); if (!h) return null; const L = await ksList(h, a, b); if (!L.length) return null;
@@ -913,11 +963,11 @@ async function ksRead(kinds, a, b, S) {
     if (x.nt) { if (x.nt.t0 > b + M) continue; if (x.nt.t1 != null) { if (x.nt.t1 < a - M) continue; if (!P && !wRoh) continue; } }
     if (!P && !(x.nt && x.nt.t1 != null)) { const hd = await ksHd(x); if (!hd) { bad++; continue; } if (hd.t1 < a - M || hd.t0 > b + M) continue; if (hd.ver >= 2 && !wRoh) continue;
       if (!wRoh) { /* Datei aus 4.0.0, nur das Protokoll gefragt: einmal lesen und merken */ let c = KS.v1log.get(x.key);
-        if (!c) { try { const bf = await (await x.e.getFile()).arrayBuffer(), k = ksHead(bf); c = k && bf.byteLength === 48 + k.len ? blkDec(bf.slice(48), kk => kk === "log").filter(r => r[2] !== null).map(r => [r[2], r[3]]) : []; } catch (e) { c = []; } KS.v1log.set(x.key, c); S.dateien++; }
+        if (!c) { try { const bf = (await spGet(x)) || await (await (await ksFH(h, x)).getFile()).arrayBuffer(), k = ksHead(bf); c = k && bf.byteLength === 48 + k.len ? blkDec(bf.slice(48), kk => kk === "log").filter(r => r[2] !== null).map(r => [r[2], r[3]]) : []; } catch (e) { c = []; } KS.v1log.set(x.key, c); S.dateien++; }
         for (const [d, t] of c) if (t >= a && t < b) { out.log.push(d); S.ausKarte++; } continue; } }
     let buf = null, hd = null; const tS = performance.now(), mb = await spGet(x);
     if (mb) { const k = ksHead(mb); if (k && mb.byteLength === 48 + k.len && ksCrc(new Uint8Array(mb, 48)) === k.crc) { buf = mb; hd = k; if (S) { S.spiegel = (S.spiegel || 0) + 1; S.spMs = (S.spMs || 0) + performance.now() - tS; } } else await spDel(spName(x.day, x.hr, x.n)); }
-    if (!buf) { const tK = performance.now(); try { buf = await (await x.e.getFile()).arrayBuffer(); } catch (e) { bad++; continue; }
+    if (!buf) { const tK = performance.now(); try { buf = await (await (await ksFH(h, x)).getFile()).arrayBuffer(); } catch (e) { bad++; continue; }
       if (S) { S.karteN = (S.karteN || 0) + 1; S.karteMs = (S.karteMs || 0) + performance.now() - tK; }
       hd = ksHead(buf); if (!hd || buf.byteLength !== 48 + hd.len || ksCrc(new Uint8Array(buf, 48)) !== hd.crc) { bad++; continue; }
       if (x.nt && x.nt.t0 > Date.now() - SP.keep + 3600000) await spPut(x.day, x.hr, x.n, buf); }
@@ -4734,7 +4784,7 @@ function vsStepReset() { VSD.lesen = []; VSD.schritte = []; VSD.cur = null; }
 function vsStep(name) { const now = performance.now(); if (VSD.cur) { const e = VSD.schritte.find(x => x.n === VSD.cur.n); if (e) e.ms += now - VSD.cur.t; else VSD.schritte.push({ n: VSD.cur.n, ms: now - VSD.cur.t }); } VSD.cur = name ? { n: name, t: now } : null; }
 function vsStepLine(was) { const sek = ms => (ms < 9500 ? (Math.round(ms / 100) / 10).toFixed(1).replace(".", ",") : String(Math.round(ms / 1000))) + " s", ges = VSD.schritte.reduce((s, x) => s + x.ms, 0);
   let sp = 0, spMs = 0, kn = 0, kMs = 0; VSD.lesen.forEach(x => { sp += x.spiegel || 0; spMs += x.spMs || 0; kn += x.karteN || 0; kMs += x.karteMs || 0; });
-  return `Dauer des Abschlusses (${was}): zusammen ${sek(ges)}; ` + VSD.schritte.map(x => `${x.n} ${sek(x.ms)}`).join(", ") + `; gelesen ${sp} Dateien aus dem Spiegel in ${sek(spMs)}, ${kn} von der Karte in ${sek(kMs)}` + (SP.aus ? " (Spiegel aus)" : ""); }
+  return `Dauer des Abschlusses (${was}): zusammen ${sek(ges)}; ` + VSD.schritte.map(x => `${x.n} ${sek(x.ms)}`).join(", ") + `; gelesen ${sp} Dateien aus dem Spiegel in ${sek(spMs)}, ${kn} von der Karte in ${sek(kMs)}; ${KS.lstN || 0} Ordner der Karte aufgelistet in ${sek(KS.lstMs || 0)}` + (SP.aus ? " (Spiegel aus)" : "") + ((KS.lstN = 0, KS.lstMs = 0), ""); }
 /* 3.0.0: Die ersten fünf Berichte werden nach dem Abschluss im Hintergrund nachgeprüft: dieselben Stunden einmal aus dem Zwischenspeicher und einmal aus dem Gerätespeicher gelesen und verglichen.
    Bei einer Abweichung schaltet sich der Zwischenspeicher dauerhaft ab; die Berichte lesen dann wieder allein aus dem Gerätespeicher. */
 function blkHash(x) { let h = 0; const f = v => { if (v === undefined) return;
@@ -5187,7 +5237,7 @@ async function vsDiagnose() {
 $("diagbtn").addEventListener("click", vsDiagnose);
 
 /* ===== 2.9: Leiste unten festhalten (Ecosia blendet die Adressleiste unten ein) ===== */
-const VS_VERSION = "4.3.0";
+const VS_VERSION = "4.3.1";
 function barPin() { try { const b = $("vsbar"), vv = window.visualViewport; if (!b || !vv) return;
   const off = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); const tr = off > 0 ? `translateY(${-off}px)` : "";
   if (b.style.transform !== tr) b.style.transform = tr; } catch (e) {} }
