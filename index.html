@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vitalspur 4.3.1</title>
+<title>Vitalspur 4.3.2</title>
 <style>
   body { font-family: system-ui, sans-serif; max-width: 680px; margin: 1.5rem auto; padding: 0 1rem; color: #222; background: #fafaf7; line-height: 1.5; }
   h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.2rem; }
@@ -174,7 +174,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="recbar" class="off">● Aufzeichnung gestoppt</div>
 <div id="dirwarn">Speicherordner nicht freigegeben. Die Daten bleiben im Gerätespeicher, bis der Ordner wieder freigegeben ist.<br><button id="dirbtn">Ordner freigeben</button></div>
 <div id="vmain" class="day">
-  <div id="vmHead"><b id="vmTitle">Vitalspur 4.3.1</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
+  <div id="vmHead"><b id="vmTitle">Vitalspur 4.3.2</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
   <div id="kswarn"><b>Kartenspeicher</b> <span id="kswarnTxt"></span><br><button id="ksbtn">Ordner freigeben und nachschreiben</button></div>
   <div id="ksLine" class="ok">Karte: bereit</div>
   <div id="vmDev"><button data-d="h10"><i>●</i>H10</button><button data-d="sense"><i>●</i>Sense</button><button data-d="gurt"><i>●</i>Atem</button><button data-d="oxy"><i>●</i>Oxy</button><button data-d="uhr"><i>●</i>Uhr</button><button data-d="temp"><i>●</i>Temp</button><button data-d="o2"><i>●</i>O2Ring</button><button data-d="co2"><i>●</i>CO₂</button></div>
@@ -189,7 +189,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="vmPop"><div id="vmPopIn"></div></div>
 <div id="vmenu" style="display:none">
 <button id="vmBack">◀ Zur Hauptansicht</button>
-<h1>Vitalspur 4.3.1</h1>
+<h1>Vitalspur 4.3.2</h1>
 <div id="verbanner"></div>
 <div class="hint">Herz, Atmung, Bewegung, Klang und Musik mit derselben Uhr, für Tag und Nacht. Die App schreibt alle 5 Minuten in den Speicherordner.</div>
 
@@ -5237,7 +5237,7 @@ async function vsDiagnose() {
 $("diagbtn").addEventListener("click", vsDiagnose);
 
 /* ===== 2.9: Leiste unten festhalten (Ecosia blendet die Adressleiste unten ein) ===== */
-const VS_VERSION = "4.3.1";
+const VS_VERSION = "4.3.2";
 function barPin() { try { const b = $("vsbar"), vv = window.visualViewport; if (!b || !vv) return;
   const off = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); const tr = off > 0 ? `translateY(${-off}px)` : "";
   if (b.style.transform !== tr) b.style.transform = tr; } catch (e) {} }
@@ -6696,6 +6696,21 @@ setInterval(() => { try { lvEkgDraw(); } catch (e) {} }, 500);
 async function rbBatt() { try { if (!rbDev || !rbDev.getBatteryLevel) return; const v = await rbDev.getBatteryLevel(); if (!Number.isFinite(v)) return; batSet("Atemgurt", v, v + " %", false);
   if (v <= 20) rbStatus(`Akku des Atemgurts nur noch ${v} %, bitte vor der nächsten Nacht laden.`); } catch (e) {} }
 setInterval(rbBatt, 600000); setTimeout(rbBatt, 30000);
+/* ===== 4.3.2 (Todo 136): Zurück-Taste und Zurück-Geste abfangen =====
+   In der Nacht 2./3.12. und am 03.12. hat ein Tipp auf Zurück die Seite geschlossen und die Aufzeichnung beendet, auch bei angehefteter App.
+   Vitalspur legt darum einen eigenen Eintrag in den Verlauf. Zurück nimmt dann nur diesen Eintrag weg: Die Seite bleibt offen, ein offenes Menü geht zu, ein Hinweis erscheint,
+   und der Eintrag wird neu gelegt. Der Browser lässt solche Einträge nur nach einer Berührung der Seite gelten; nach jedem Abfangen ist der Schutz darum erst nach dem nächsten Tipp
+   auf die Seite wieder voll da. Zweimal Zurück ohne Tipp dazwischen verlässt Vitalspur. */
+const BK = { armed: false, n: 0, el: null, tm: 0 };
+function bkArm() { if (BK.armed) return; try { history.pushState({ vsZurueck: Date.now() }, ""); BK.armed = true; } catch (e) {} }
+function bkHint(txt) { try { if (!BK.el) { BK.el = document.createElement("div"); BK.el.style.cssText = "position:fixed;left:4%;right:4%;bottom:18%;z-index:10050;background:#c0392b;color:#fff;font-size:1.05rem;font-weight:600;padding:.8rem 1rem;border-radius:10px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.6)"; document.body.appendChild(BK.el); }
+    BK.el.textContent = txt; BK.el.style.display = "block"; clearTimeout(BK.tm); BK.tm = setTimeout(() => { BK.el.style.display = "none"; }, 6000); } catch (e) {} }
+window.addEventListener("popstate", () => { BK.armed = false; BK.n++;
+  let zu = ""; try { const m = document.getElementById("vmenu"); if (m && m.style.display !== "none") { document.getElementById("vmBack").click(); zu = ", Menü geschlossen"; } } catch (e) {}
+  bkArm(); bkHint("Zurück abgefangen. Vitalspur bleibt offen. Einmal auf den Bildschirm tippen, dann ist der Schutz wieder voll da.");
+  try { addEntry({ typ: "Bildschirm", name: "Zurück abgefangen (" + BK.n + ")" + zu + (anyActive() ? ", Aufzeichnung läuft weiter" : ""), start: Date.now() }); } catch (e) {} });
+["pointerdown", "touchstart", "keydown", "click"].forEach(ev => window.addEventListener(ev, () => { if (!BK.armed) bkArm(); else if (!(history.state && history.state.vsZurueck)) { BK.armed = false; bkArm(); } }, { capture: true, passive: true }));
+window.addEventListener("pageshow", () => { BK.armed = !!(history.state && history.state.vsZurueck); });
 window.addEventListener("beforeunload", e => { try { if (anyActive() || vsRepBusy) { e.preventDefault(); e.returnValue = ""; return ""; } } catch (x) {} });
 /* 1.9.4: gleitendes Mittel der letzten 20 s (Grundspannung des Atemgurts) */
 function trail20(t, f, w = 20000) { const n = t.length, o = new Float32Array(n); let j = 0, s = 0, c = 0;
