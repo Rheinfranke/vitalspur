@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vitalspur 4.3.2</title>
+<title>Vitalspur 3.1.2.1</title>
 <style>
   body { font-family: system-ui, sans-serif; max-width: 680px; margin: 1.5rem auto; padding: 0 1rem; color: #222; background: #fafaf7; line-height: 1.5; }
   h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.2rem; }
@@ -120,10 +120,7 @@ details.legbox > summary { font-size: 12px; color: #666; cursor: pointer; }
 #vmain.night { background: #0d1117; color: #e6edf3; } #vmain.day { background: #ffffff; color: #222; }
 #vmHead { display: flex; align-items: center; gap: .4rem; } #vmHead b { font-size: 1.05rem; } #vmClock { font-variant-numeric: tabular-nums; opacity: .85; }
 #vmHead button { margin: 0; padding: .25rem .7rem; }
-#ksLine { font-size: .78rem; opacity: .8; margin: .1rem 0 .2rem; } #ksLine.bad { color: #fff; background: #c0392b; opacity: 1; padding: .15rem .4rem; border-radius: 4px; }
-#kswarn { display: none; background: #c0392b; color: #fff; padding: .6rem .8rem; font-weight: 600; border-radius: 6px; margin: .3rem 0; } #kswarn button { margin-top: .4rem; background: #fff; color: #b00020; font-weight: 700; }
-button.ksTap { outline: 3px solid #888; outline-offset: 1px; filter: brightness(.85); }
-#vmDev { display: grid; grid-template-columns: repeat(4, 1fr); gap: .3rem; margin: .35rem 0; }
+#vmDev { display: grid; grid-template-columns: repeat(6, 1fr); gap: .3rem; margin: .35rem 0; }
 #vmDev button { margin: 0; padding: .3rem .2rem; font-size: .85rem; border-width: 2px; white-space: nowrap; overflow: hidden; }
 #vmDev button i { font-style: normal; margin-right: .2rem; }
 #vmain.night button { background: #21262d; color: #e6edf3; border-color: #30363d; } #vmain.night button:disabled { opacity: .45; }
@@ -153,7 +150,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
   #vmain { display: grid; grid-template-columns: minmax(220px, 26%) 1fr; grid-template-rows: auto auto auto 1fr auto auto; column-gap: .8rem; }
   #vmHead, #vmDev, #vmNum, #vmBig, #vmSmall, #vmGap { grid-column: 1; } #vmLive { grid-column: 2; grid-row: 1 / span 6; }
   #vmain { grid-template-columns: minmax(230px, 28%) 1fr; } #vmHead b { font-size: .95rem; } #vmHead button { padding: .15rem .5rem; } #vmClock { font-size: .85rem; }
-  #vmDev { grid-template-columns: repeat(4, 1fr); gap: .2rem; margin: .2rem 0; } #vmDev button { padding: .12rem .1rem; font-size: .78rem; }
+  #vmDev { grid-template-columns: repeat(3, 1fr); gap: .2rem; margin: .2rem 0; } #vmDev button { padding: .12rem .1rem; font-size: .78rem; }
   #vmNum #lvnum { grid-template-columns: repeat(2, 1fr); gap: 0 .5rem; font-size: .66rem; } #vmNum #lvnum span { line-height: 1.02; } #vmNum #lvnum b { font-size: 1.05rem; }
   #vmBig { grid-template-columns: repeat(2, 1fr); gap: .2rem; } #vmBig button { padding: .25rem .1rem; font-size: .8rem; }
   #vmSmall { grid-template-columns: repeat(3, 1fr); gap: .2rem; margin-top: .2rem; } #vmSmall button { padding: .2rem .05rem; font-size: .72rem; } #vmLive #lvekg { height: 84px !important; }
@@ -174,10 +171,8 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="recbar" class="off">● Aufzeichnung gestoppt</div>
 <div id="dirwarn">Speicherordner nicht freigegeben. Die Daten bleiben im Gerätespeicher, bis der Ordner wieder freigegeben ist.<br><button id="dirbtn">Ordner freigeben</button></div>
 <div id="vmain" class="day">
-  <div id="vmHead"><b id="vmTitle">Vitalspur 4.3.2</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
-  <div id="kswarn"><b>Kartenspeicher</b> <span id="kswarnTxt"></span><br><button id="ksbtn">Ordner freigeben und nachschreiben</button></div>
-  <div id="ksLine" class="ok">Karte: bereit</div>
-  <div id="vmDev"><button data-d="h10"><i>●</i>H10</button><button data-d="sense"><i>●</i>Sense</button><button data-d="gurt"><i>●</i>Atem</button><button data-d="oxy"><i>●</i>Oxy</button><button data-d="uhr"><i>●</i>Uhr</button><button data-d="temp"><i>●</i>Temp</button><button data-d="o2"><i>●</i>O2Ring</button><button data-d="co2"><i>●</i>CO₂</button></div>
+  <div id="vmHead"><b id="vmTitle">Vitalspur 3.1.2.1</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
+  <div id="vmDev"><button data-d="h10"><i>●</i>H10</button><button data-d="sense"><i>●</i>Sense</button><button data-d="gurt"><i>●</i>Atem</button><button data-d="oxy"><i>●</i>Oxy</button><button data-d="uhr"><i>●</i>Uhr</button><button data-d="temp"><i>●</i>Temp</button></div>
   <div id="vmInfo"></div>
   <div id="vmNoteBox"></div>
   <div id="vmNum"></div>
@@ -189,7 +184,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="vmPop"><div id="vmPopIn"></div></div>
 <div id="vmenu" style="display:none">
 <button id="vmBack">◀ Zur Hauptansicht</button>
-<h1>Vitalspur 4.3.2</h1>
+<h1>Vitalspur 3.1.2.1</h1>
 <div id="verbanner"></div>
 <div class="hint">Herz, Atmung, Bewegung, Klang und Musik mit derselben Uhr, für Tag und Nacht. Die App schreibt alle 5 Minuten in den Speicherordner.</div>
 
@@ -210,11 +205,6 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
   <button class="main" id="oxconnect">Pulsoxymeter verbinden</button> <button id="oxstop" disabled>Pulsoxymeter trennen</button>
   <div id="oxstatus" class="stat"></div>
   <div class="live"><span>SpO₂ (Pulsoxymeter)</span><span id="oxval">–</span></div>
-  <button class="main" id="o2connect">O2Ring verbinden</button> <button id="o2stop" disabled>O2Ring trennen</button>
-  <div id="o2status" class="stat"></div>
-  <button class="main" id="co2connect">CO₂-Messgerät (SwitchBot) verbinden</button> <button id="co2stop" disabled>CO₂ beenden</button>
-  <div id="co2status" class="stat"></div>
-  <div class="hint">O2Ring und CO₂-Messgerät zeichnen ab 4.1.0 nur auf (Ordner Roh auf der Karte), die Berichte nutzen sie noch nicht. Das CO₂-Messgerät braucht in Chrome die Einstellung „Experimental Web Platform features“ (chrome://flags) und liefert auf Akku etwa alle 10 Minuten einen neuen Wert.</div>
   <div><span id="rbcalst" class="stat"></span> <button class="main" id="rbcal" disabled>Kalibrieren: 5 tiefe Atemzüge</button></div>
   <div class="live"><span>Atmung (Gurt)</span><span id="breath">–</span></div>
 </fieldset>
@@ -232,7 +222,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <fieldset>
   <legend>Polar Verity Sense</legend>
   <div class="hint">Einmal kurz drücken und loslassen, nicht halten (Halten schaltet aus). Er startet von selbst mit blauem Licht an der Seite. Warten, bis alle sechs Lämpchen geleuchtet haben, dann verbinden. Polar-App vorher schließen. Am Fuß misst er Bewegung und Drehrate, rechts außen über dem Knöchel. Am Oberarm zusätzlich die Pulswelle, Licht zur Haut, fest anliegend, immer dieselbe Stelle.<br><b>Abgleich:</b> Am Anfang und am Ende den Sense neben den H10 auf den Gurt halten und dreimal mit dem Knöchel auf beide klopfen, etwa im Abstand einer halben Sekunde. Davor und danach zwei Sekunden still halten.</div>
-  <label>Trageort: <select id="vplace"><option value="Fuß rechts">Fuß rechts (außen über dem Knöchel)</option><option value="Fuß links">Fuß links</option><option value="Kiefer">Kiefer (über dem Kaumuskel)</option><option value="Oberarm links">Oberarm links</option><option value="Oberarm rechts">Oberarm rechts</option><option value="Handgelenk links">Handgelenk links (Oberseite)</option><option value="Handgelenk links Unterseite">Handgelenk links, Unterseite</option><option value="Handgelenk rechts">Handgelenk rechts (Oberseite)</option><option value="Handgelenk rechts Unterseite">Handgelenk rechts, Unterseite</option></select></label>
+  <label>Trageort: <select id="vplace"><option value="Fuß rechts">Fuß rechts (außen über dem Knöchel)</option><option value="Fuß links">Fuß links</option><option value="Kiefer">Kiefer (über dem Kaumuskel)</option><option value="Oberarm links">Oberarm links</option><option value="Oberarm rechts">Oberarm rechts</option><option value="Handgelenk links">Handgelenk links</option><option value="Handgelenk rechts">Handgelenk rechts</option></select></label>
   <label>Rate Bewegung: <select id="vrate"><option value="52">52 Hz (Standard)</option><option value="104">104 Hz</option><option value="208">208 Hz (für die Nacht, genauer Beginn der Zuckung)</option></select></label>
   <label><input type="checkbox" id="usegyro" checked> Am Fuß zusätzlich die Drehrate (Gyroskop) aufzeichnen</label>
   <button class="main" id="vconnect">Sense verbinden</button>
@@ -263,7 +253,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
   <label>Wecker um <input type="text" inputmode="numeric" maxlength="4" size="4" placeholder="0630" autocomplete="off" id="wkzeit" style="width:5em"> Uhr <input type="checkbox" id="wkon"> an</label> <span id="wkstat" class="stat"></span>
   <div class="hint">Weckzeit vierstellig eintippen, zum Beispiel 0630. Schriller Ton, bis ein Druck auf die Uhr kommt; dann 5 Minuten Ruhe und wieder Ton. Ganz aus geht der Wecker nur, wenn der Haken entfernt wird. Beim Stellen kommt 1 Sekunde Probeton: so laut ist er auch am Morgen, denn die Lautstärke bestimmt die Medienlautstärke des Handys, die Seite kann sie nicht verstellen. Liegt die Weckzeit heute schon zurück, gilt sie für morgen. Die Seite muss offen bleiben; bis er sich bewährt hat, den Handywecker einige Minuten später stellen.</div>
   <label><input type="checkbox" id="keepon" checked> Unhörbaren Wachhalte-Ton abspielen (hält die Seite bei gesperrtem Bildschirm wach)</label>
-  <label><input type="checkbox" id="bigdata" checked> Rohdaten als CSV in die Session-Pakete legen (die stündlichen CSV im Tagesordner entfallen ab 4.1.0, alle Rohdaten liegen im Ordner Roh des Speicherordners)</label>
+  <label><input type="checkbox" id="bigdata" checked> BigData: zusätzlich alle Rohdaten speichern (stündlich im Ordner Roh des Tages und in den Sessions)</label>
   <label><input type="checkbox" id="nacht"> Nachtmodus (über den Schalter): Ereignisse (Zuckungen, Umdrehen) und Fenster in voller Auflösung, dazu Vergleichsfenster alle 10 Minuten</label>
   <div class="hint">Für die Nacht: Nachtmodus an, BigData aus, Sense am Fuß mit 208 Hz, Thermometer alle 10 Minuten. Abends vor dem Hinlegen und morgens nach dem Aufwachen den Sense neben den Gurt halten und klopfen.</div>
   <div class="hint">Tasten am Sperrbildschirm und Kopfhörer: Halt setzt einen Marker. Vor schaltet die Musik aus und an. Zurück schaltet die Atemhilfe (Töne) aus und an. Jedes Umschalten wird angesagt.</div>
@@ -271,8 +261,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 
 <fieldset>
   <legend>Nacht</legend>
-  <label><input type="checkbox" id="nppg" checked> Am Arm oder Handgelenk auch in der Nacht die Pulswelle (PPG) aufzeichnen; die Bewegung läuft dann mit 52 Hz und ohne Drehrate</label>
-  <label>Sense getragen am: <select id="nort"><option value="Fuß rechts">Fuß rechts (außen über dem Knöchel)</option><option value="Fuß links">Fuß links</option><option value="Kiefer">Kiefer (über dem Kaumuskel)</option><option value="Oberarm links">Oberarm links</option><option value="Oberarm rechts">Oberarm rechts</option><option value="Handgelenk links">Handgelenk links (Oberseite)</option><option value="Handgelenk links Unterseite">Handgelenk links, Unterseite</option><option value="Handgelenk rechts">Handgelenk rechts (Oberseite)</option><option value="Handgelenk rechts Unterseite">Handgelenk rechts, Unterseite</option></select></label>
+  <label>Sense getragen am: <select id="nort"><option value="Fuß rechts">Fuß rechts (außen über dem Knöchel)</option><option value="Fuß links">Fuß links</option><option value="Kiefer">Kiefer (über dem Kaumuskel)</option><option value="Oberarm links">Oberarm links</option><option value="Oberarm rechts">Oberarm rechts</option><option value="Handgelenk links">Handgelenk links</option><option value="Handgelenk rechts">Handgelenk rechts</option></select></label>
   <div>Wie fühlst du dich? <button class="nnote" data-n="frieren">frieren</button> <button class="nnote" data-n="angenehm">angenehm</button> <button class="nnote" data-n="warm">warm</button></div>
   <div id="nnotestatus" class="stat"></div>
 </fieldset>
@@ -514,8 +503,6 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
   <button id="fsend2" title="Alle neuen Ausschnitte der letzten 10 Tage in eine ZIP">Ausschnitte senden</button> <button class="main" id="saveall">Aktuellen Abschnitt als ZIP (ohne Rohdaten)</button> <button id="ordnew">Speicherordner wählen</button>
   <div id="diagmsg"></div>
   <button id="diagbtn" title="Version, letzte Fehler, Rechenzeiten und Speicherstand in eine kleine Datei (Ordner Diagnose)">Diagnose</button>
-  <button id="rohall" title="Alle Rohdaten aus dem Gerätespeicher (rund 36 h) Stunde für Stunde als einzelne Dateien in den Ordner des heutigen Tages, Unterordner RohAlles; ohne Speicherordner je Stunde eine ZIP in die Downloads. Für die Rechnung am Rechner, wenn der Bericht auf dem Handy nicht fertig wird.">Alle Rohdaten exportieren</button>
-  <button id="catchgo" title="Fehlenden Bericht jetzt nachholen (läuft sonst von selbst, außer ein früherer Versuch hat die Seite beendet)">Bericht nachholen</button>
   <button id="rohbew" title="Rohwerte von Fuß (Sense), Drehrate und Brust (H10) aus dem Gerätespeicher (rund 36 h) als gepackte Datei in den Tagesordner, Unterordner RohBewegung">Rohdaten Bewegung exportieren</button>
   <button id="rohekg" title="Ganzes EKG aus dem Gerätespeicher (rund 36 h) als gepackte Datei in den Tagesordner, Unterordner RohEKG">Roh-EKG exportieren</button>
   <button class="main" id="shareall">Teilen</button>
@@ -565,27 +552,20 @@ const hms = s => `${Math.floor(s / 3600)}:${pad(Math.floor(s / 60) % 60)}:${pad(
 
 /* ================= Speicher (IndexedDB, nur anhängen) ================= */
 let db = null, queue = [], counts = { log: 0, beat: 0, acc: 0, ecg: 0, snd: 0, evt: 0, sync: 0, atem: 0, temp: 0, foot: 0, ppg: 0, vhr: 0, gyro: 0 };
-let VS_READY = false; const VS_T0 = performance.now();
 function openDb() {
   return new Promise((res, rej) => {
     const r = indexedDB.open("vitalspur", 1);
     r.onupgradeneeded = () => { const s = r.result.createObjectStore("rec", { autoIncrement: true }); s.createIndex("k", "k"); };
-    r.onsuccess = () => { const d = r.result; d.onclose = () => dbLost("vom Browser geschlossen"); res(d); }; r.onerror = () => rej(r.error);
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
   });
 }
-/* 4.1.0 (Todo 123): schließt der Browser den Gerätespeicher, wird er neu geöffnet; die Karte bleibt maßgeblich, es geht nichts verloren */
-let dbLostT = 0;
-function dbLost(why) { if (Date.now() - dbLostT < 5000) return; dbLostT = Date.now();
-  try { addEntry({ typ: "Fehler", name: "Gerätespeicher " + why + ", öffne ihn neu (Rohdaten liegen auf der Karte)", start: Date.now() }); } catch (e) {}
-  openDb().then(d => { db = d; try { addEntry({ typ: "Daten", name: "Gerätespeicher wieder geöffnet", start: Date.now() }); } catch (e) {} }).catch(e => { try { addEntry({ typ: "Fehler", name: "Gerätespeicher lässt sich nicht öffnen: " + ((e && e.message) || e), start: Date.now() }); } catch (x) {} }); }
-function put(k, d) { queue.push({ k, d }); ksMirror(k, d); counts[k] = (counts[k] || 0) + 1; }
+function put(k, d) { queue.push({ k, d }); counts[k] = (counts[k] || 0) + 1; }
 function flush() {
   try { if (typeof bPhFlush === "function") bPhFlush(); } catch (e) {} /* 2.9.6 */
   if (!db || !queue.length) return Promise.resolve();
   const batch = queue; queue = [];
   return new Promise(res => {
-    let tx; try { tx = db.transaction("rec", "readwrite"); } catch (e) { queue = batch.concat(queue); if (queue.length > 200000) queue = queue.slice(-200000); dbLost("nicht beschreibbar (" + ((e && e.message) || e) + ")"); res(); return; }
-    const s = tx.objectStore("rec");
+    const tx = db.transaction("rec", "readwrite"), s = tx.objectStore("rec");
     batch.forEach(x => s.add(x));
     tx.oncomplete = () => res();
     tx.onerror = () => { queue = batch.concat(queue); res(); };
@@ -619,8 +599,8 @@ async function vsKeyAtTime(t) {
    Aufbau eines Blocks (little endian): Uint32 'VSB1', Uint32 n, Uint32 Länge des JSON-Teils, Uint32 Merker (1 = Sonderwerte im JSON); Float64[n] Schlüssel; Float64[n] Zeit je Datensatz;
    Uint8[n] Art (Index in kinds), auf 8 Byte aufgefüllt; JSON {v, kinds, secs, b} auf 8 Byte aufgefüllt; danach die Zahlenreihen. Lange Zahlenreihen (ab 8 Werten) stehen nicht im JSON,
    sondern als Int16, Int32, Int16 oder Int32 in Hundertsteln oder Float64 dahinter; im JSON steht an ihrer Stelle ein Verweis. Die Werte kommen bitgenau zurück. */
-const BLK = { on: false, /* 4.0.0: aus, die Karte ersetzt den Zwischenspeicher */ dir: null, idx: null, busy: false, N: 4000, keep: 30 * 3600000, fehler: 0, bypass: false, last: null, MAGIC: 0x31425356 };
-
+const BLK = { on: true, dir: null, idx: null, busy: false, N: 4000, keep: 30 * 3600000, fehler: 0, bypass: false, last: null, MAGIC: 0x31425356 };
+try { if (localStorage.getItem("vs_blk_aus")) BLK.on = false; } catch (e) {}
 function idbBatch(after, N, upTo) {
   return new Promise((res, rej) => { try { const st = db.transaction("rec").objectStore("rec"); let rg = null;
       const lo = Number.isFinite(after), hi = Number.isFinite(upTo);
@@ -735,7 +715,7 @@ setTimeout(() => { blkCatch(); }, 25000);
 /* Blöcke prüfen: der letzte Datensatz jedes Blocks muss noch mit derselben Zeit im Gerätespeicher stehen */
 function blkCheck(list) { return new Promise(res => { if (!list.length) return res([]); try { const st = db.transaction("rec").objectStore("rec"), out = new Array(list.length); let left = list.length;
       list.forEach((x, i) => { const r = st.get(x.k1); r.onsuccess = () => { const v = r.result; if (!v) out[i] = 0; else { const t = recTime(v.k, v.d); out[i] = v.k === x.sk && (t === x.st || (x.st === null && !Number.isFinite(t))) ? 1 : -1; } if (!--left) res(out); }; r.onerror = () => { out[i] = 0; if (!--left) res(out); }; }); } catch (e) { res(list.map(() => 0)); } }); }
-async function readKindsIdb(kinds, a, b) {
+async function readKinds(kinds, a, b) {
   const T = performance.now(), out = {}; kinds.forEach(k => out[k] = []); const set = new Set(kinds), M = 600000, S = { bloecke: 0, ausBlock: 0, ausSpeicher: 0, ms: 0 };
   let over = 0, stop = false;
   const take = (k, d, t) => { if (t > b + M) { if (++over > 3000) { stop = true; return false; } } else over = 0; if (set.has(k) && t >= a && t < b) out[k].push(d); return true; };
@@ -759,326 +739,6 @@ async function readKindsIdb(kinds, a, b) {
   S.ms = Math.round(performance.now() - T); BLK.last = S; try { VSD.lesen.push(S); } catch (e) {}
   return out;
 }
-
-/* ===== 4.0.0: Kartenspeicher. Die Karte ist der Speicher, der Browser nur ein Puffer =====
-   Jeder Datensatz, der über put() hereinkommt, geht zusätzlich in den Puffer KS.buf. Jede Minute wird der Puffer als eine Datei in den Speicherordner geschrieben:
-     Vitalspur-Ordner/Roh/JJJJ-MM-TT/HH/R_JJJJMMTT-HHMMSS_<Lauf>_<Nummer>.vsk
-   Aufbau (little endian): Uint32 'VSK1', Uint32 Fassung 1, Uint32 Zahl der Datensätze, Uint32 CRC32 des Inhalts, Float64 erste Zeit, Float64 letzte Zeit, Float64 Länge des Inhalts,
-   Float64 Schreibzeit, danach der Inhalt als Block im Format VSB1 (blkEnc, bitgenau). Nach dem Schreiben wird die Datei gelesen und geprüft (Länge, CRC). Erst dann verlässt sie den Puffer.
-   Klappt das nicht, bleibt sie im Puffer (KS.pend), die rote Meldung erscheint mit Ton, neuer Versuch alle 10 s. Der Browserspeicher (IndexedDB) läuft wie bisher mit und ist nur noch Notpuffer.
-   Gelesen wird für den Bericht zuerst von der Karte (readKinds). Nur für Zeiten vor der ersten Kartendatei (Aufnahmen vor 4.0.0) liest Vitalspur den Browserspeicher. */
-/* 4.1.0: Protokoll in eigenen Dateien P_… (klein, schnell zu lesen); R_… ab Fassung 2 ohne Protokoll. Dateiname trägt die Dauer in Sekunden (…_D<s>.vsk), damit
-   Dateien außerhalb des Zeitraums ohne Öffnen übersprungen werden. Ordnerlisten und Köpfe bleiben im Speicher (KS.dir, KS.hd). Schreiben auch sofort nach einer Pause und ab 5000 Datensätzen. */
-const KS = { dir: new Map(), hd: new Map(), v1log: new Map(), altLog: null, startT: Date.now(), buf: [], pend: [], seq: 0, run: idstamp(new Date()), nr: 0, busy: false, okT: 0, okN: 0, okB: 0, failT: 0, failN: 0, err: "", beepT: 0, first: null, MAGIC: 0x314b5356, files: null, filesT: 0, test: null };
-const KS_CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
-function ksCrc(u8) { let c = 0xffffffff; for (let i = 0; i < u8.length; i++) c = KS_CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
-function ksMirror(k, d) { KS.buf.push([++KS.seq, k, d]); if (KS.buf.length >= 5000 && !KS.busy && !KS.kick) { KS.kick = setTimeout(() => { KS.kick = 0; ksTick(false); }, 0); } }
-/* ===== 4.3.0: Spiegel der Kartendateien im privaten Speicher der Seite =====
-   Gemessen (Todo 130, Nacht 2./3.12.): Der Abschluss rechnet am Handy 14 s, liest aber 5 min je Durchgang, weil jeder Zugriff auf den Speicherordner über Android läuft.
-   Jede Kartendatei wird darum nach dem Prüflesen mit denselben Bytes auch im privaten Speicher abgelegt. Gelesen wird zuerst von dort (Prüfsumme wird geprüft), sonst von der Karte;
-   was von der Karte gelesen wurde, wird nachgespiegelt. Die Karte bleibt maßgeblich: welche Dateien es gibt, sagt allein ihr Verzeichnis. Fehlt der Spiegel (Browser hat ihn gelöscht), ändert sich nur die Dauer. */
-const SP = { dir: null, aus: false, names: null, keep: 40 * 3600000, n: 0, bytes: 0, err: "", gemeldet: false };
-try { if (localStorage.getItem("vs_sp_aus")) SP.aus = true; } catch (e) {}
-const spName = (day, hr, n) => day + "_" + hr + "_" + n;
-async function spDir() { if (SP.dir) return SP.dir; if (!navigator.storage || !navigator.storage.getDirectory) throw new Error("privater Speicher der Seite fehlt"); const r0 = await navigator.storage.getDirectory(); SP.dir = await r0.getDirectoryHandle("spiegel", { create: true }); return SP.dir; }
-async function spNames() { if (SP.names) return SP.names; const d = await spDir(), N = new Set(); for await (const [n, e] of d.entries()) if (e.kind === "file" && /\.vsk$/.test(n)) N.add(n); SP.names = N; return N; }
-function spFail(e) { SP.err = (e && e.message) || String(e); if (!SP.gemeldet) { SP.gemeldet = true; try { addEntry({ typ: "Hinweis", name: "Spiegel der Kartendateien nicht möglich: " + SP.err + " (der Abschluss liest von der Karte)", start: Date.now() }); } catch (x) {} } }
-async function spPut(day, hr, n, data) { if (SP.aus || (SP.voll && Date.now() - SP.voll < 600000)) return false;
-  try { const d = await spDir(), N = await spNames(), nm = spName(day, hr, n), fh = await d.getFileHandle(nm, { create: true }), w = await fh.createWritable(); await w.write(data); await w.close(); N.add(nm); SP.n++; SP.bytes += data.size || data.byteLength || 0; return true; }
-  catch (e) { if (e && e.name === "QuotaExceededError") { await spShrink(); return false; } spFail(e); return false; } }
-/* Speicher der Seite voll: ältestes Drittel des Spiegels entfernen und 10 min nichts Neues spiegeln; der Gerätespeicher (IndexedDB) teilt sich den Platz und geht vor */
-async function spShrink() { SP.voll = Date.now(); try { const N = await spNames(), L = [...N].sort(), k = Math.ceil(L.length / 3); for (let i = 0; i < k; i++) await spDel(L[i]);
-    if (!SP.vollGemeldet) { SP.vollGemeldet = true; addEntry({ typ: "Hinweis", name: `Spiegel: Speicher der Seite voll, ${k} älteste Dateien entfernt (der Abschluss liest sie von der Karte)`, start: Date.now() }); } } catch (e) {} }
-async function spGet(x) { if (SP.aus) return null;
-  try { const N = await spNames(), nm = spName(x.day, x.hr, x.n); if (!N.has(nm)) return null; const d = await spDir(); return await (await (await d.getFileHandle(nm)).getFile()).arrayBuffer(); } catch (e) { return null; } }
-async function spDel(nm) { try { const d = await spDir(); await d.removeEntry(nm); } catch (e) {} if (SP.names) SP.names.delete(nm); }
-/* alte Spiegeldateien wegräumen (älter als 40 h nach Tag und Stunde im Namen) */
-async function spPurge() { if (SP.aus || !Number.isFinite(SP.keep)) return 0; let weg = 0;
-  try { const N = await spNames(), lim = Date.now() - SP.keep; for (const nm of [...N]) { const m = /^(\d{4}-\d\d-\d\d)_(\d\d)_/.exec(nm); if (!m) continue; if (new Date(m[1] + "T" + m[2] + ":00:00").getTime() + 3600000 < lim) { await spDel(nm); weg++; } } } catch (e) {}
-  return weg; }
-setTimeout(() => { spPurge(); }, 45000); setInterval(() => { spPurge(); }, 3600000);
-/* Gegenprobe nach den ersten fünf Berichten: drei gespiegelte Dateien des Zeitraums Byte für Byte mit der Karte vergleichen. Bei einer Abweichung schaltet sich der Spiegel dauerhaft ab. */
-async function spPruef(a, b) { if (SP.aus) return; let nr = 0; try { nr = +(localStorage.getItem("vs_sp_pruef") || 0); } catch (e) {} if (nr >= 5) return;
-  try { const h = await ksRoot(); if (!h) return; const N = await spNames(), L = (await ksList(h, a, b)).filter(x => x.n[0] === "R" && N.has(spName(x.day, x.hr, x.n))); if (!L.length) return;
-    const pick = []; for (let i = 0; i < 3 && L.length; i++) pick.push(L.splice(Math.floor(Math.random() * L.length), 1)[0]);
-    let bad = null, t0 = performance.now(); for (const x of pick) { const m = await spGet(x), k = await (await (await ksFH(h, x)).getFile()).arrayBuffer();
-      if (!m || m.byteLength !== k.byteLength) { bad = x.n; break; } const p = new Uint8Array(m), q = new Uint8Array(k); for (let i = 0; i < p.length; i++) if (p[i] !== q[i]) { bad = x.n; break; } if (bad) break; }
-    if (bad) { SP.aus = true; try { localStorage.setItem("vs_sp_aus", new Date().toISOString() + " " + bad); } catch (e) {}
-      try { const d = await spDir(); for (const nm of [...N]) { try { await d.removeEntry(nm); } catch (e) {} } N.clear(); } catch (e) {}
-      addEntry({ typ: "Fehler", name: `Spiegel weicht von der Karte ab (${bad}). Der Spiegel ist abgeschaltet und gelöscht, die Berichte lesen wieder allein von der Karte. Der letzte Bericht kann betroffen sein.`, start: Date.now() }); }
-    else { nr++; try { localStorage.setItem("vs_sp_pruef", String(nr)); } catch (e) {}
-      addEntry({ typ: "Daten", name: `Spiegel geprüft (Bericht ${nr} von 5): ${pick.length} Dateien Byte für Byte gleich der Karte, Lesen von der Karte dafür ${(Math.round(performance.now() - t0) / 1000).toFixed(1).replace(".", ",")} s`, start: Date.now() }); }
-    flush(); } catch (e) {} }
-async function ksRoot() { if (KS.test) return KS.test; try { return await vsRoot(false); } catch (e) { return null; } }
-/* Name: Art (R Rohdaten, P Protokoll), Lauf (Start der Seite), laufende Nummer, Uhrzeit des ersten Werts, Dauer in s. Der Ordner richtet sich nach der ersten Zeit */
-function ksName(it) { const d = new Date(it.t0); return { day: vsDayOf(it.t0), hour: pad(d.getHours()), file: `${it.art}_${KS.run}_${String(++KS.nr).padStart(5, "0")}_${idstamp(d).slice(9)}_D${Math.max(0, Math.ceil((it.t1 - it.t0) / 1000))}.vsk` }; }
-async function ksEncode(rows, art) {
-  const K = rows.map(r => r[0]), V = rows.map(r => ({ k: r[1], d: r[2] }));
-  const body = new Uint8Array(await blkEnc(K, V).arrayBuffer()); let t0 = Infinity, t1 = -Infinity;
-  for (const r of rows) { const t = recTime(r[1], r[2]); if (Number.isFinite(t)) { if (t < t0) t0 = t; if (t > t1) t1 = t; } }
-  if (!Number.isFinite(t0)) t0 = t1 = Date.now();
-  const head = new ArrayBuffer(48), u = new Uint32Array(head, 0, 4), f = new Float64Array(head, 16, 4);
-  u[0] = KS.MAGIC; u[1] = 2; u[2] = rows.length; u[3] = ksCrc(body); f[0] = t0; f[1] = t1; f[2] = body.length; f[3] = Date.now();
-  return { blob: new Blob([head, body]), rows, art: art || "R", n: rows.length, t0, t1, crc: u[3], len: 48 + body.length };
-}
-function ksHead(buf) { if (buf.byteLength < 48) return null; const u = new Uint32Array(buf, 0, 4); if (u[0] !== KS.MAGIC) return null; const f = new Float64Array(buf, 16, 4); return { ver: u[1], n: u[2], crc: u[3], t0: f[0], t1: f[1], len: f[2], um: f[3] }; }
-/* eine Datei schreiben und durch Lesen bestätigen; ein vorhandener Name wird nie überschrieben */
-async function ksWriteOne(h, item) {
-  const nm = ksName(item), dir = await vsSub(h, ["Roh", nm.day, nm.hour]);
-  let vorhanden = false; try { await dir.getFileHandle(nm.file); vorhanden = true; } catch (e) {}
-  if (vorhanden) throw new Error("Datei " + nm.file + " gibt es schon, schreibe unter neuem Namen");
-  const fh = await dir.getFileHandle(nm.file, { create: true }), w = await fh.createWritable();
-  await w.write(item.blob); await w.close();
-  const buf = await (await fh.getFile()).arrayBuffer(), hd = ksHead(buf);
-  if (!hd || buf.byteLength !== item.len || hd.n !== item.n || ksCrc(new Uint8Array(buf, 48)) !== item.crc) throw new Error("Prüflesen der Datei " + nm.file + " fehlgeschlagen");
-  const key = nm.day + "/" + nm.hour, L = KS.dir.get(key); if (L) L.f.push({ n: nm.file, e: fh });
-  /* neue Tages- und Stundenordner in die gemerkten Listen und ins eigene Verzeichnis aufnehmen, sonst fehlen frische Dateien bis zum nächsten Auffrischen */
-  if (KS.dhH === h && KS.dh) KS.dh.set(key, dir);
-  if (KS.days && KS.dirH === h) { const dh = KS.days.hrs.get(nm.day); if (dh && !dh.L.includes(nm.hour)) { dh.L.push(nm.hour); dh.L.sort(); } }
-  await vzNimm(h); await vzAdd(h, nm.day, nm.hour, nm.file);
-  KS.hd.set(key + "/" + nm.file, { ver: 2, t0: item.t0, t1: item.t1 });
-  await spPut(nm.day, nm.hour, nm.file, item.blob); /* 4.3.0: dieselben Bytes in den Spiegel */
-  return nm.file;
-}
-/* Minute abschließen und alles Offene auf die Karte bringen */
-async function ksTick(force) {
-  if (KS.busy) return; KS.busy = true;
-  try {
-    if (KS.buf.length) { const rows = KS.buf; KS.buf = []; const P = rows.filter(r => r[1] === "log"), R = P.length ? rows.filter(r => r[1] !== "log") : rows;
-      if (R.length) KS.pend.push(await ksEncode(R, "R")); if (P.length) KS.pend.push(await ksEncode(P, "P")); }
-    if (!KS.rec) { const h0 = await ksRoot(); if (h0) { KS.rec = true; await ksRecover(h0); try { await vsPhaseFix(); } catch (e) {} } }
-    if (!KS.pend.length) { ksShow(); return; }
-    const h = await ksRoot();
-    if (!h) throw new Error("Speicherordner nicht freigegeben");
-    while (KS.pend.length) { const it = KS.pend[0]; await ksWriteOne(h, it); KS.pend.shift(); KS.okT = Date.now(); KS.okN += it.n; KS.okB += it.len; if (KS.first === null || it.t0 < KS.first) KS.first = it.t0; }
-    if (KS.failN) { try { addEntry({ typ: "Daten", name: `Kartenspeicher wieder in Ordnung nach ${KS.failN} Fehlversuchen`, start: Date.now() }); } catch (e) {} }
-    KS.failN = 0; KS.err = "";
-  } catch (e) {
-    KS.failN++; KS.failT = Date.now(); KS.err = (e && e.message) || String(e);
-    if (KS.failN === 1) { try { addEntry({ typ: "Fehler", name: "Kartenspeicher: " + KS.err + " (Daten bleiben im Puffer, neuer Versuch alle 10 s)", start: Date.now() }); } catch (x) {} }
-  } finally { KS.busy = false; }
-  ksShow();
-}
-/* Anzeige: grüne Zeile, bei offenem Puffer rote Meldung mit Ton (höchstens alle 60 s) */
-function ksShow() {
-  const el = $("ksLine"), wa = $("kswarn"), offen = KS.pend.reduce((s, x) => s + x.n, 0) + KS.buf.length;
-  const alt = KS.pend.length ? Date.now() - KS.pend[0].t0 : 0, rot = KS.failN > 0 && (KS.pend.length > 2 || alt > 90000);
-  if (el) { el.textContent = KS.okT ? `Karte: zuletzt ${stamp(new Date(KS.okT)).slice(0, 8)} · ${(KS.okB / 1e6).toFixed(1)} MB in dieser Sitzung` + (SP.aus ? " · Spiegel aus" : SP.names ? ` · Spiegel ${SP.names.size}` : "") + (offen ? ` · ${offen} offen` : "") : (offen ? `Karte: ${offen} Datensätze warten` : "Karte: bereit"); el.className = rot ? "bad" : "ok"; }
-  if (wa) { wa.style.display = rot ? "block" : "none"; if (rot) { const m = $("kswarnTxt"); if (m) m.textContent = `Rohdaten werden nicht auf die Karte geschrieben (${KS.err}). ${KS.pend.length} Dateien warten im Puffer. Seite offen lassen.`; } }
-  if (rot && Date.now() - KS.beepT > 60000) { KS.beepT = Date.now(); try { const c = ensureCtx(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; g.gain.value = 0.25; o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.4); } catch (e) {} }
-}
-setInterval(() => ksTick(false), 60000);
-setInterval(() => { if (KS.pend.length && !KS.busy) ksTick(false); }, 10000);
-/* 4.1.0: auch beim Verlassen und sofort bei der Rückkehr schreiben (eine angehaltene Seite holt so als Erstes das Schreiben nach) */
-document.addEventListener("visibilitychange", () => { ksTick(true); });
-window.addEventListener("pagehide", () => ksTick(true));
-window.addEventListener("focus", () => { if (KS.buf.length > 200) ksTick(true); });
-/* Nach dem Neuladen: was im Browserspeicher liegt und neuer ist als die letzte Kartendatei, auf die Karte nachtragen (etwa die letzte Minute vor einem Absturz) */
-async function ksRecover(h) {
-  try { if (!db) return; const now = Date.now(), L = await ksList(h, now - 36 * 3600000, now); let last = -Infinity;
-    for (const x of L.slice(-40)) { const hd = await ksHd(x); if (hd && hd.t1 > last) last = hd.t1; }
-    if (!Number.isFinite(last)) return; /* noch nie auf die Karte geschrieben: nichts nachzutragen */
-    const k0 = await vsKeyAtTime(last - 600000); if (k0 == null) return;
-    let n = 0; const mine = [];
-    await idbScan(k0 - 1, Infinity, (key, k, d) => { const t = recTime(k, d); if (Number.isFinite(t) && t > last && t < KS.startT) { mine.push([-key, k, d]); n++; } });
-    for (let i = 0; i < mine.length; i += 20000) { const rows = mine.slice(i, i + 20000), P = rows.filter(r => r[1] === "log"), R = rows.filter(r => r[1] !== "log");
-      for (const [rr, art] of [[R, "R"], [P, "P"]]) if (rr.length) { const it = await ksEncode(rr, art); await ksWriteOne(h, it); KS.okB += it.len; } }
-    if (n) addEntry({ typ: "Daten", name: `Kartenspeicher: ${n} Datensätze aus dem Browserspeicher nachgetragen (nach ${stamp(new Date(last)).slice(0, 8)})`, start: Date.now() });
-  } catch (e) { try { addEntry({ typ: "Fehler", name: "Kartenspeicher, Nachtragen: " + ((e && e.message) || e), start: Date.now() }); } catch (x) {} }
-}
-/* ---- Lesen von der Karte ---- */
-/* Zeiten aus dem Namen: Beginn aus Tagesordner und Uhrzeit, Ende aus der Dauer (ab 4.1.0); ohne Dauer im Namen (4.0.0) ist das Ende unbekannt */
-function ksNameT(day, n) { const m = /_(\d\d)(\d\d)(\d\d)(?:_D(\d+))?\.vsk$/.exec(n); if (!m) return null; const t0 = new Date(`${day}T${m[1]}:${m[2]}:${m[3]}`).getTime(); return { t0, t1: m[4] != null ? t0 + (+m[4] + 1) * 1000 : null }; }
-/* ===== 4.3.1: eigenes Verzeichnis der Kartendateien =====
-   Gemessen am 03.12. (Todo 138): Der Abschluss mit 4.3.0 brauchte 339 s zum Lesen, davon rund 218 s allein für das Auflisten der Stundenordner über Android.
-   Vitalspur führt darum ein eigenes Verzeichnis im privaten Speicher (Datei verzeichnis.json im Ordner spiegel): Jede Datei wird beim Schreiben eingetragen.
-   Stunden und Tage, die ganz nach dem Anlegen des Verzeichnisses liegen (seit), kommen allein aus diesem Verzeichnis. Ältere Ordner werden einmal von der Karte aufgelistet und,
-   sobald sie abgeschlossen sind (Stunde 2 h alt, Tag vorbei), dauerhaft gemerkt. Im Dauerbetrieb wird die Karte beim Abschluss gar nicht mehr aufgelistet.
-   Sicherung gegen einen zweiten Browser: Auf der Karte liegt Roh/schreiber.json mit der Kennung des Browsers, der zuletzt geschrieben hat. Steht dort eine fremde Kennung,
-   verwirft Vitalspur sein Verzeichnis und listet einmal alles neu auf. Die Dateien selbst werden erst über Android geöffnet, wenn sie im Spiegel fehlen (ksFH). */
-const VZ = { d: null, ordner: null };
-function vzIch() { let id = null; try { id = localStorage.getItem("vs_sid"); if (!id) { id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem("vs_sid", id); } } catch (e) {} return id || "ohne"; }
-async function vzLoad(h) { if (VZ.d && VZ.ordner === h.name) return VZ.d; VZ.ordner = h.name; const me = vzIch(); VZ.d = { ordner: h.name, me, seit: Date.now(), rohBis: null, tage: {} };
-  if (!SP.aus) try { const d = await spDir(), j = JSON.parse(await (await (await d.getFileHandle("verzeichnis.json")).getFile()).text()); if (j && j.ordner === h.name && j.me === me && j.tage && Number.isFinite(j.seit)) VZ.d = j; } catch (e) {}
-  return VZ.d; }
-/* Wer hat zuletzt auf die Karte geschrieben? Einmal je Sitzung lesen; bei fremder Kennung das eigene Verzeichnis verwerfen */
-async function vzWer(h, V) { if (KS.werH === h) return; KS.werH = h; KS.werIch = false; let m = null; const t0 = performance.now();
-  try { const roh = await ksDirH(h, "Roh"); m = JSON.parse(await (await (await roh.getFileHandle("schreiber.json")).getFile()).text()); } catch (e) {} ksLst(t0);
-  if (m && m.id === V.me) { KS.werIch = true; return; }
-  if (Object.keys(V.tage).length) { V.tage = {}; V.seit = Date.now(); V.rohBis = null; await vzSave();
-    try { addEntry({ typ: "Daten", name: "Verzeichnis der Karte neu angelegt: zuletzt hat " + (m ? "ein anderer Browser" : "kein bekannter Browser") + " in den Speicherordner geschrieben; die Ordner werden einmal neu aufgelistet", start: Date.now() }); } catch (e) {} } }
-async function vzNimm(h) { try { const V = await vzLoad(h); await vzWer(h, V); if (KS.werIch) return; const roh = await ksDirH(h, "Roh"), fh = await roh.getFileHandle("schreiber.json", { create: true }), w = await fh.createWritable();
-    await w.write(JSON.stringify({ id: V.me, seit: new Date().toISOString() })); await w.close(); KS.werIch = true; } catch (e) {} }
-async function vzSave() { if (!VZ.d || SP.aus) return; try { const lim = vsDayOf(Date.now() - 10 * 86400000); if (Number.isFinite(SP.keep)) for (const t of Object.keys(VZ.d.tage)) if (t < lim) delete VZ.d.tage[t];
-    const d = await spDir(), fh = await d.getFileHandle("verzeichnis.json", { create: true }), w = await fh.createWritable(); await w.write(JSON.stringify(VZ.d)); await w.close(); } catch (e) {} }
-/* eine eben geschriebene Datei im Verzeichnis nachtragen */
-async function vzAdd(h, day, hr, n) { try { const V = await vzLoad(h); let T = V.tage[day], ch = false;
-    if (!T) { T = V.tage[day] = { zu: new Date(day + "T00:00:00").getTime() >= V.seit, alle: [], std: {} }; ch = true; }
-    if (T.zu && !T.alle.includes(hr)) { T.alle.push(hr); T.alle.sort(); ch = true; }
-    if (!T.std[hr] && new Date(day + "T" + hr + ":00:00").getTime() >= V.seit) { T.std[hr] = []; ch = true; }
-    if (T.std[hr] && !T.std[hr].includes(n)) { T.std[hr].push(n); ch = true; } if (ch) await vzSave(); } catch (e) {} }
-/* Ordner und Dateien der Karte erst bei Bedarf öffnen */
-async function ksDirH(h, day, hr) { if (KS.dhH !== h || !KS.dh) { KS.dh = new Map(); KS.dhH = h; } const key = hr == null ? day : day + "/" + hr; let d = KS.dh.get(key); if (d) return d;
-  let roh = KS.dh.get("Roh"); if (!roh) { roh = await h.getDirectoryHandle("Roh"); KS.dh.set("Roh", roh); } if (day === "Roh") return roh;
-  let dd = KS.dh.get(day); if (!dd) { dd = await roh.getDirectoryHandle(day); KS.dh.set(day, dd); } if (hr == null) return dd;
-  d = await dd.getDirectoryHandle(hr); KS.dh.set(key, d); return d; }
-async function ksFH(h, x) { if (x.e) return x.e; const dh = await ksDirH(h, x.day, x.hr); x.e = await dh.getFileHandle(x.n); return x.e; }
-const ksLst = (t0) => { KS.lstN = (KS.lstN || 0) + 1; KS.lstMs = (KS.lstMs || 0) + performance.now() - t0; };
-/* Liste aller Kartendateien der Tage um a bis b */
-async function ksList(h, a, b) {
-  const out = [], d0 = vsDayOf(Math.max(a, 0) - 86400000), d1 = vsDayOf(Math.min(b, 4e12) + 86400000), now = Date.now();
-  if (KS.dirH !== h) { KS.dir.clear(); KS.hd.clear(); KS.dirH = h; KS.days = null; }
-  const V = await vzLoad(h), heute0 = vsDayOf(now - 3600000); let ch = false; await vzWer(h, V);
-  /* Ordner Roh nur einmal auflisten: Tage, die danach entstehen, legt Vitalspur selbst an und trägt sie ein */
-  if (V.rohBis == null) { let roh = null; const t0 = performance.now(); try { roh = await ksDirH(h, "Roh"); } catch (e) { return out; }
-    const D = []; for await (const [n, e] of roh.entries()) if (e.kind === "directory" && /^\d{4}-\d\d-\d\d$/.test(n)) { D.push([n, e]); KS.dh.set(n, e); if (!V.tage[n]) { V.tage[n] = { zu: false, alle: [], std: {} }; ch = true; } }
-    ksLst(t0); KS.days = { t: now, D, hrs: (KS.days && KS.days.hrs) || new Map() }; V.rohBis = vsDayOf(now); ch = true; }
-  if (!KS.days) KS.days = { t: 0, D: [], hrs: new Map() };
-  for (const day of Object.keys(V.tage).sort()) { if (day < d0 || day > d1) continue; const T = V.tage[day]; let hrs;
-    if (T.zu) hrs = T.alle;
-    else { let H = KS.days.hrs.get(day); const heute = day >= heute0;
-      if (!H || (heute && now - H.t > 300000)) { const t0 = performance.now(); let dd; try { dd = await ksDirH(h, day); } catch (e) { continue; }
-        H = { t: now, L: [] }; for await (const [hr, dh] of dd.entries()) if (dh.kind === "directory") { H.L.push(hr); KS.dh.set(day + "/" + hr, dh); } H.L.sort(); ksLst(t0); KS.days.hrs.set(day, H); }
-      hrs = H.L; if (!heute) { T.zu = true; T.alle = hrs.slice(); ch = true; } }
-    for (const hr of hrs) { const key = day + "/" + hr, ht = new Date(day + "T" + hr + ":00:00").getTime();
-      if (T.std[hr]) { for (const n of T.std[hr]) out.push({ day, hr, n, e: null, key: key + "/" + n, nt: ksNameT(day, n) }); continue; }
-      let L = KS.dir.get(key);
-      if (!L || (ht + 2 * 3600000 > L.t && now - L.t > 300000)) { const t0 = performance.now(); let dh; try { dh = await ksDirH(h, day, hr); } catch (e) { continue; }
-        L = { t: now, f: [] }; for await (const [n, e] of dh.entries()) if (e.kind === "file" && /^[RP]_.*\.vsk$/.test(n)) L.f.push({ n, e }); ksLst(t0); KS.dir.set(key, L); }
-      if (ht + 2 * 3600000 <= L.t) { T.std[hr] = L.f.map(x => x.n); ch = true; }
-      for (const x of L.f) out.push({ day, hr, n: x.n, e: x.e, key: key + "/" + x.n, nt: ksNameT(day, x.n) }); } }
-  if (ch) await vzSave();
-  out.sort((p, q) => { const x = p.n.slice(2), y = q.n.slice(2); return x < y ? -1 : x > y ? 1 : 0; }); return out;
-}
-/* Kopf einer Datei (Fassung, erste und letzte Zeit), einmal gelesen und gemerkt; zuerst aus dem Spiegel */
-async function ksHd(x) { let hd = KS.hd.get(x.key); if (hd) return hd; try { let k = null; const mb = await spGet(x); if (mb) k = ksHead(mb.slice(0, 48));
-    if (!k) { const f = await (await ksFH(KS.dirH, x)).getFile(); k = ksHead(await f.slice(0, 48).arrayBuffer()); } if (!k) return null; hd = { ver: k.ver, t0: k.t0, t1: k.t1 }; KS.hd.set(x.key, hd); return hd; } catch (e) { return null; } }
-/* Datensätze aus den Kartendateien, die Zeiten zwischen a und b haben; Rückgabe null, wenn es dort keine Kartendateien gibt */
-async function ksRead(kinds, a, b, S) {
-  const h = await ksRoot(); if (!h) return null; const L = await ksList(h, a, b); if (!L.length) return null;
-  const set = new Set(kinds), out = {}; kinds.forEach(k => out[k] = []); let first = Infinity, bad = 0; const want = (k, t) => set.has(k) && t >= a && t < b;
-  const wLog = set.has("log"), wRoh = kinds.some(k => k !== "log"), seen = new Set(), mine = "_" + KS.run + "_", M = 600000;
-  for (const x of L) if (x.nt && x.nt.t0 < first) first = x.nt.t0;
-  for (const x of L) { const P = x.n[0] === "P"; if (P && !wLog) continue;
-    if (x.nt) { if (x.nt.t0 > b + M) continue; if (x.nt.t1 != null) { if (x.nt.t1 < a - M) continue; if (!P && !wRoh) continue; } }
-    if (!P && !(x.nt && x.nt.t1 != null)) { const hd = await ksHd(x); if (!hd) { bad++; continue; } if (hd.t1 < a - M || hd.t0 > b + M) continue; if (hd.ver >= 2 && !wRoh) continue;
-      if (!wRoh) { /* Datei aus 4.0.0, nur das Protokoll gefragt: einmal lesen und merken */ let c = KS.v1log.get(x.key);
-        if (!c) { try { const bf = (await spGet(x)) || await (await (await ksFH(h, x)).getFile()).arrayBuffer(), k = ksHead(bf); c = k && bf.byteLength === 48 + k.len ? blkDec(bf.slice(48), kk => kk === "log").filter(r => r[2] !== null).map(r => [r[2], r[3]]) : []; } catch (e) { c = []; } KS.v1log.set(x.key, c); S.dateien++; }
-        for (const [d, t] of c) if (t >= a && t < b) { out.log.push(d); S.ausKarte++; } continue; } }
-    let buf = null, hd = null; const tS = performance.now(), mb = await spGet(x);
-    if (mb) { const k = ksHead(mb); if (k && mb.byteLength === 48 + k.len && ksCrc(new Uint8Array(mb, 48)) === k.crc) { buf = mb; hd = k; if (S) { S.spiegel = (S.spiegel || 0) + 1; S.spMs = (S.spMs || 0) + performance.now() - tS; } } else await spDel(spName(x.day, x.hr, x.n)); }
-    if (!buf) { const tK = performance.now(); try { buf = await (await (await ksFH(h, x)).getFile()).arrayBuffer(); } catch (e) { bad++; continue; }
-      if (S) { S.karteN = (S.karteN || 0) + 1; S.karteMs = (S.karteMs || 0) + performance.now() - tK; }
-      hd = ksHead(buf); if (!hd || buf.byteLength !== 48 + hd.len || ksCrc(new Uint8Array(buf, 48)) !== hd.crc) { bad++; continue; }
-      if (x.nt && x.nt.t0 > Date.now() - SP.keep + 3600000) await spPut(x.day, x.hr, x.n, buf); }
-    const R = blkDec(buf.slice(48), want); S.dateien++;
-    const my = x.n.includes(mine); for (const r of R) { if (my) seen.add(r[0]); if (r[2] === null || !want(r[1], r[3])) continue; out[r[1]].push(r[2]); S.ausKarte++; } }
-  if (bad) { S.defekt = bad; try { addEntry({ typ: "Fehler", name: `Kartenspeicher: ${bad} Dateien beschädigt oder unlesbar, übersprungen`, start: Date.now() }); } catch (e) {} }
-  if (!Number.isFinite(first)) return null;
-  /* was noch nicht auf der Karte ist (Puffer), dazunehmen */
-  const live = [...KS.pend.map(p => p.rows || []), KS.buf].flat(); for (const r of live) { if (seen.has(r[0])) continue; const t = recTime(r[1], r[2]); if (want(r[1], t)) { out[r[1]].push(r[2]); S.ausPuffer++; } }
-  return { out, first };
-}
-/* Protokoll aus dem Browserspeicher über den Index der Datenart (liest nur die Protokollzeilen, nicht alle Rohdaten) */
-function ksIdbLog(a, b) { return new Promise(res => { const out = []; if (!db) { res(out); return; }
-  try { const rq = db.transaction("rec").objectStore("rec").index("k").openCursor(IDBKeyRange.only("log")); rq.onsuccess = () => { const c = rq.result; if (!c) { res(out); return; } const d = c.value && c.value.d; if (d && d.start >= a && d.start < b) out.push(d); c.continue(); }; rq.onerror = () => res(out); } catch (e) { res(out); } }); }
-async function readKinds(kinds, a, b) {
-  const T = performance.now(), S = { quelle: "Karte", dateien: 0, ausKarte: 0, ausPuffer: 0, ausBrowser: 0, ms: 0 };
-  let K = null; try { K = await ksRead(kinds, a, b, S); } catch (e) { K = null; try { addEntry({ typ: "Fehler", name: "Lesen von der Karte: " + ((e && e.message) || e) + ", lese aus dem Browserspeicher", start: Date.now() }); } catch (x) {} }
-  if (!K) { S.quelle = "Browser"; const o = kinds.length === 1 && kinds[0] === "log" ? { log: await ksIdbLog(a, b) } : await readKindsIdb(kinds, a, b); /* ohne Karte: was nur im Puffer liegt, steht auch im Browserspeicher */ S.ms = Math.round(performance.now() - T); KS.last = S; try { VSD.lesen.push(S); } catch (e) {} return o; }
-  const out = K.out;
-  if (a < K.first - 1000) { /* Teil vor der ersten Kartendatei: Browserspeicher; das Protokoll von dort wird je Sitzung nur einmal gelesen */
-    let o; const nurLog = kinds.length === 1 && kinds[0] === "log";
-    if (nurLog) { if (!KS.altLog || KS.altLog.first !== K.first) KS.altLog = { first: K.first, L: await ksIdbLog(K.first - 48 * 3600000, K.first) }; o = { log: KS.altLog.L.filter(r => { const t = recTime("log", r); return t >= a && t < Math.min(b, K.first); }) }; }
-    else o = await readKindsIdb(kinds, a, Math.min(b, K.first));
-    for (const k of kinds) { S.ausBrowser += o[k].length; out[k] = o[k].concat(out[k]); } S.quelle = "Karte und Browser"; }
-  S.ms = Math.round(performance.now() - T); KS.last = S; try { VSD.lesen.push(S); } catch (e) {}
-  return out;
-}
-/* 4.1.0 (Todo 121): solange Vitalspur noch lädt, steht das in der Zeile „Karte“; ein Tipp in dieser Zeit wird gemeldet */
-const ksLade = setInterval(() => { const el = $("ksLine"); if (VS_READY) { clearInterval(ksLade); return; } if (el) el.textContent = `Vitalspur lädt noch … ${Math.round((performance.now() - VS_T0) / 1000)} s`; }, 500);
-document.addEventListener("click", e => { if (VS_READY) return; const b = e.target && e.target.closest && e.target.closest("button"); if (!b) return; const el = $("ksLine"); if (el) { el.textContent = "Vitalspur lädt noch. Bitte gleich noch einmal tippen."; el.className = "bad"; setTimeout(() => { el.className = "ok"; }, 1500); } }, true);
-/* Todo 125: jeder Knopf zeigt sofort, dass er gedrückt wurde */
-document.addEventListener("click", e => { const b = e.target && e.target.closest && e.target.closest("button"); if (!b) return; b.classList.add("ksTap"); setTimeout(() => b.classList.remove("ksTap"), 450); }, true);
-/* readKind ohne Zeitbereich (Protokoll beim Start und im Abschluss): von der Karte die letzten 48 Stunden, sonst wie bisher aus dem Browserspeicher */
-async function ksReadAll(k) { try { if (await ksRoot()) { const now = Date.now(); return (await readKinds([k], now - 48 * 3600000, now + 3600000))[k]; } } catch (e) {} return null; }
-
-
-/* ===== 4.1.0: Steckplätze O2Ring S (Wellue, Protokoll OxyII) und SwitchBot Meter Pro CO2. Beide zeichnen nur auf (Datenarten o2 und co2 auf der Karte),
-   die Berichte nutzen sie noch nicht. Befunde: claude/Befund_O2Ring_im_Browser_2026-12-01.md, claude/Befund_SwitchBot_CO2_im_Browser_2026-12-01.md.
-   o2:  { t Ankunft ms, s Lauf, sp SpO2 %, pr Puls, pi PI %, se Sensorzustand, v [Pulswelle, 125 Hz, 8 Bit; 156 = Schlagmarke] }, eine Antwort alle 250 ms
-   co2: { t Ankunft ms, co2 ppm, temp °C, hum %, bat %, z Zähler des Geräts } */
-const O2 = { S: "e8fb0001-a14b-98f9-831b-4e2941d01248", dev: null, wr: null, wanted: false, last: 0, n: 0, seq: 0, run: null, busy: false, tries: 0, val: null, skip: 0 };
-function o2Crc(a, n) { let c = 0; for (let i = 0; i < n; i++) { c ^= a[i]; for (let k = 0; k < 8; k++) c = (c & 0x80) ? ((c << 1) ^ 7) & 255 : (c << 1) & 255; } return c; }
-function o2Frame(cmd, pl) { pl = pl || []; const n = pl.length, f = new Uint8Array(8 + n); f[0] = 0xA5; f[1] = cmd; f[2] = (~cmd) & 255; f[3] = 0; f[4] = (O2.seq++) & 255; f[5] = n & 255; f[6] = n >> 8; f.set(pl, 7); f[7 + n] = o2Crc(f, 7 + n); return f; }
-/* Antwort auf die Abfrage 0x04 zerlegen; null, wenn Länge oder Prüfsumme nicht stimmen */
-function o2Parse(f) { const L = f[5] | (f[6] << 8); if (f.length !== 8 + L || o2Crc(f, 7 + L) !== f[7 + L] || L < 26) return null; const p = f.subarray(7, 7 + L), n = p[24] | (p[25] << 8); if (26 + n > L) return null;
-  return { se: p[5], sp: p[6], pi: p[7] / 10, pr: p[8] | (p[9] << 8), v: Array.from(p.subarray(26, 26 + n)) }; }
-function o2Status(t) { const el = $("o2status"); if (el) el.textContent = t; }
-async function o2Attach() {
-  const g = await O2.dev.gatt.connect(), s = await g.getPrimaryService(O2.S), cs = await s.getCharacteristics(); let wr = null, nt = null;
-  for (const c of cs) { if (!wr && (c.properties.writeWithoutResponse || c.properties.write)) wr = c; if (!nt && c.properties.notify) nt = c; }
-  if (!wr || !nt) throw new Error("Merkmale des O2Ring nicht gefunden");
-  let buf = new Uint8Array(0), wait1 = null; O2.skip = 2;
-  nt.addEventListener("characteristicvaluechanged", e => { const v = new Uint8Array(e.target.value.buffer.slice(0)), nb = new Uint8Array(buf.length + v.length); nb.set(buf); nb.set(v, buf.length); buf = nb;
-    while (buf.length >= 8) { const i = buf.indexOf(0xA5); if (i < 0) { buf = new Uint8Array(0); break; } if (i) buf = buf.slice(i); if (buf.length < 8) break; const L = buf[5] | (buf[6] << 8), tot = 8 + L; if (L > 4000) { buf = buf.slice(1); continue; } if (buf.length < tot) break;
-      const f = buf.slice(0, tot); buf = buf.slice(tot); if (wait1) { const w = wait1; wait1 = null; w(f); } } });
-  await nt.startNotifications();
-  const ask = (cmd, pl, ms) => new Promise(async r => { let d = false; wait1 = f => { d = true; r(f); }; try { const f = o2Frame(cmd, pl); for (let i = 0; i < f.length; i += 20) { const c = f.slice(i, i + 20); if (wr.properties.writeWithoutResponse) await wr.writeValueWithoutResponse(c); else await wr.writeValue(c); } } catch (e) { wait1 = null; r(null); return; } setTimeout(() => { if (!d) { wait1 = null; r(null); } }, ms || 1200); });
-  await ask(0xFF, [], 1000); await ask(0x10, [0x00]);
-  O2.run = idstamp(new Date()); O2.tries = 0; addEntry({ typ: "O2Ring", name: "Verbunden: " + (O2.dev.name || "O2Ring") + ", Abfrage alle 250 ms", start: Date.now() });
-  (async () => { const dev = O2.dev; let leer = 0;
-    while (O2.wanted && dev.gatt.connected) { const t = performance.now(), f = await ask(0x04, [], 800);
-      if (f && f[1] === 0x04) { const r = o2Parse(f); if (r) { leer = 0; if (O2.skip > 0) O2.skip--; else { const now = Date.now(); put("o2", { t: now, s: O2.run, sp: r.sp, pr: r.pr, pi: r.pi, se: r.se, v: r.v }); O2.last = now; O2.n++; O2.val = r; } } else leer++; } else leer++;
-      if (leer > 40) { addEntry({ typ: "Fehler", name: "O2Ring: 10 s keine gültige Antwort, verbinde neu", start: Date.now() }); try { dev.gatt.disconnect(); } catch (e) {} break; }
-      const rest = 250 - (performance.now() - t); if (rest > 0) await wait(rest); } })();
-}
-async function o2Connect() {
-  if (O2.busy) return; O2.busy = true;
-  try { addEntry({ typ: "O2Ring", name: "Verbinden getippt", start: Date.now() });
-    O2.dev = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "O2" }], optionalServices: [O2.S] }); O2.wanted = true;
-    O2.dev.addEventListener("gattserverdisconnected", () => { if (!O2.wanted) return; addEntry({ typ: "O2Ring", name: "Verbindung verloren", start: Date.now() }); o2Retry(); });
-    await o2Attach(); $("o2stop").disabled = false; }
-  catch (e) { addEntry({ typ: "Fehler", name: "O2Ring: " + ((e && e.message) || e), start: Date.now() }); o2Status("Fehler: " + ((e && e.message) || e)); if (O2.wanted) o2Retry(); }
-  finally { O2.busy = false; }
-}
-function o2Retry() { if (!O2.wanted || O2.rt) return; const pause = Math.min(60000, 5000 * Math.pow(1.5, O2.tries++));
-  O2.rt = setTimeout(async () => { O2.rt = 0; if (!O2.wanted || (O2.dev.gatt && O2.dev.gatt.connected)) return; try { await o2Attach(); addEntry({ typ: "O2Ring", name: `Wieder verbunden (Versuch ${O2.tries}, von selbst)`, start: Date.now() }); } catch (e) { o2Retry(); } }, pause); }
-function o2Stop() { O2.wanted = false; try { O2.dev && O2.dev.gatt.disconnect(); } catch (e) {} $("o2stop").disabled = true; addEntry({ typ: "O2Ring", name: `Getrennt von Hand nach ${O2.n} Antworten`, start: Date.now() }); o2Status("getrennt"); }
-setInterval(() => { if (!O2.wanted) return; const alt = Math.round((Date.now() - O2.last) / 1000), r = O2.val;
-  o2Status(O2.last && alt < 10 && r ? `O2Ring läuft · SpO₂ ${r.se === 0 || r.sp ? r.sp : "–"} % · Puls ${r.pr || "–"} · PI ${r.pi.toFixed(1).replace(".", ",")} % · ${O2.n} Antworten` : `O2Ring: keine Daten seit ${O2.last ? alt + " s" : "dem Verbinden"}`); }, 1000);
-
-const CO2 = { CID: 0x0969, dev: null, wanted: false, last: 0, lastPut: 0, z: null, val: null, n: 0 };
-/* Herstellerdaten 0x0969 (16 Byte): 0–5 Adresse, 6 Zähler, 7 Akku, 8 untere 4 Bit Zehntelgrad, 9 Bit 7 Vorzeichen (gesetzt = plus) und Grad, 10 Feuchte, 13–14 CO2 (hohes Byte zuerst) */
-function co2Parse(b) { if (!b || b.length < 15) return null; const co2 = (b[13] << 8) | b[14], grad = (b[9] & 0x7f) + (b[8] & 0x0f) / 10; if (co2 < 100 || co2 > 20000) return null;
-  return { mac: [...b.slice(0, 6)].map(x => x.toString(16).padStart(2, "0").toUpperCase()).join(":"), z: b[6], bat: b[7] & 0x7f, temp: (b[9] & 0x80) ? grad : -grad, hum: b[10] & 0x7f, co2 }; }
-function co2Status(t) { const el = $("co2status"); if (el) el.textContent = t; }
-async function co2Connect() {
-  try { addEntry({ typ: "CO2", name: "Verbinden getippt", start: Date.now() });
-    /* 4.2.1: nur Geräte mit Herstellerdaten von SwitchBot (0x0969) in der Auswahl; ältere Browser ohne diesen Filter zeigen alle */
-    let dev; try { dev = await navigator.bluetooth.requestDevice({ filters: [{ manufacturerData: [{ companyIdentifier: CO2.CID }] }], optionalManufacturerData: [CO2.CID] }); }
-    catch (e) { if (e && e.name === "TypeError") dev = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalManufacturerData: [CO2.CID] }); else throw e; }
-    if (!("watchAdvertisements" in dev)) throw new Error("Dieser Browser gibt keine Werbepakete heraus. In Chrome unter chrome://flags „Experimental Web Platform features“ einschalten");
-    CO2.dev = dev; CO2.wanted = true;
-    dev.addEventListener("advertisementreceived", ev => { const dv = ev.manufacturerData && ev.manufacturerData.get(CO2.CID); if (!dv) return; const r = co2Parse(new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength)); if (!r) return;
-      const now = Date.now(); CO2.last = now; CO2.val = r; if (!CO2.mac) { CO2.mac = r.mac; addEntry({ typ: "CO2", name: "Gerät " + r.mac, start: now }); }
-      if (r.z !== CO2.z || now - CO2.lastPut > 60000) { CO2.z = r.z; CO2.lastPut = now; CO2.n++; put("co2", { t: now, co2: r.co2, temp: r.temp, hum: r.hum, bat: r.bat, z: r.z, mac: r.mac }); } });
-    CO2.mac = null; await dev.watchAdvertisements(); $("co2stop").disabled = false;
-    addEntry({ typ: "CO2", name: "Höre auf die Werbepakete von " + (dev.name || "SwitchBot"), start: Date.now() }); }
-  catch (e) { addEntry({ typ: "Fehler", name: "CO2-Messgerät: " + ((e && e.message) || e), start: Date.now() }); co2Status("Fehler: " + ((e && e.message) || e)); }
-}
-/* 4.2.1: Chrome hört nach Bildschirm aus oder Hintergrund auf, Werbepakete durchzureichen. Kommt 3 min nichts, wird neu mitgehört (ohne Auswahl), höchstens alle 2 min, und sofort bei der Rückkehr der Seite */
-async function co2Rewatch(alt, sofort) { if (!CO2.wanted || !CO2.dev || CO2.rw) return; const now = Date.now(); if (!sofort && (alt < 180 || now - (CO2.rwT || 0) < 120000)) return; if (sofort && now - CO2.last < 60000) return;
-  CO2.rw = true; CO2.rwT = now; try { try { CO2.dev.unwatchAdvertisements && CO2.dev.unwatchAdvertisements(); } catch (e) {} await CO2.dev.watchAdvertisements(); CO2.rwN = (CO2.rwN || 0) + 1; addEntry({ typ: "CO2", name: `Neu mitgehört (${CO2.rwN}. Mal, ${Math.round((now - CO2.last) / 1000)} s ohne Paket)`, start: now }); }
-  catch (e) { addEntry({ typ: "Fehler", name: "CO2-Messgerät, neu mithören: " + ((e && e.message) || e), start: now }); } finally { CO2.rw = false; } }
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") co2Rewatch(0, true); });
-function co2Stop() { CO2.wanted = false; try { CO2.dev && CO2.dev.unwatchAdvertisements && CO2.dev.unwatchAdvertisements(); } catch (e) {} $("co2stop").disabled = true; addEntry({ typ: "CO2", name: "Mithören beendet", start: Date.now() }); co2Status("aus"); }
-setInterval(() => { if (!CO2.wanted) return; const r = CO2.val, alt = Math.round((Date.now() - CO2.last) / 1000);
-  co2Rewatch(alt);
-  co2Status(r ? `${r.mac} · CO₂ ${r.co2} ppm · ${String(r.temp.toFixed(1)).replace(".", ",")} °C · ${r.hum} % Feuchte · Akku ${r.bat} % · letztes Paket vor ${alt} s · ${CO2.n} Werte gespeichert` : "wartet auf das erste Werbepaket (Gerät in Reichweite?)"); }, 1000);
-document.getElementById("o2connect").addEventListener("click", () => o2Connect()); document.getElementById("o2stop").addEventListener("click", o2Stop);
-document.getElementById("co2connect").addEventListener("click", () => co2Connect()); document.getElementById("co2stop").addEventListener("click", co2Stop);
-
 /* ===== 2.7: unerwartete Fehler ins Protokoll (höchstens einmal je 10 s je Meldung) ===== */
 (function () { const seen = new Map();
   const note = (msg) => { try { msg = String(msg || "unbekannt").slice(0, 200); const now = Date.now(); if (now - (seen.get(msg) || 0) < 10000) return; seen.set(msg, now);
@@ -1108,8 +768,7 @@ function ekgAxisDraw(g, t, v, i0, i1, X, y0, y1, o) {
   clip.forEach(c => { if (run && c[2] - run[2] < 150 && Math.sign(c[1]) === Math.sign(run[1])) { if (Math.abs(c[1]) > Math.abs(run[1])) { run[0] = c[0]; run[1] = c[1]; } run[2] = c[2]; } else { flush(); run = c.slice(); } }); flush();
   g.restore();
 }
-async function readKind(k, a, b) {
-  if (!Number.isFinite(a) && !Number.isFinite(b)) { const c = await ksReadAll(k); if (c) return c; }
+function readKind(k, a, b) {
   if (Number.isFinite(a) || Number.isFinite(b)) return readKinds([k], Number.isFinite(a) ? a : -1e15, Number.isFinite(b) ? b : 1e15).then(o => o[k]);
   const lo = Number.isFinite(a) ? a : -Infinity, hi = Number.isFinite(b) ? b : Infinity, all = lo === -Infinity && hi === Infinity;
   return new Promise(res => {
@@ -1953,7 +1612,6 @@ $("unlockno").addEventListener("click", e => { e.preventDefault(); e.stopPropaga
 /* ================= Fußsensor Polar Verity Sense ================= */
 /* 1.4: vOrt ist der genaue Trageort (Oberarm/Handgelenk, links/rechts), vPlace nur die Art (Fuß oder Arm) */
 let vOrt = "Fuß", vOrtLogged = null, vPpgRate = 55, vPpgCh = 4, vPpgStat = null;
-const vNachtPlace = o => { const c = document.getElementById("nppg"); return c && c.checked && vPlaceOf(o) === "Arm" ? "Arm" : "Fuß"; };
 const vPlaceOf = o => /^(Fuß|Kiefer)/.test(String(o || "")) ? "Fuß" : "Arm";
 let vPlace = "Fuß", vP = 0, vPpgSeen = false, vHr = null, lastBpm = null, vDev = null, vCp = null, vData = null, vWanted = false, vRec = null, vLast = 0, vN = 0, vFactor = 0.000244141, vFrameSeen = false, vResp = null, vReconn = false, vListened = null, vG = 0, vGSeen = false, vGFactor = null, vRateNom = 52;
 function vStatus(t) { $("vstatus").textContent = t; }
@@ -2079,7 +1737,7 @@ async function vAttach0() {
   vData.removeEventListener("characteristicvaluechanged", onVData); vData.addEventListener("characteristicvaluechanged", onVData);
   await vCp.startNotifications(); await vData.startNotifications();
   vRateNom = 52;
-  if (vsNight()) { vOrt = $("nort")?.value || "Fuß rechts"; vPlace = vNachtPlace(vOrt); }
+  if (vsNight()) { vPlace = "Fuß"; vOrt = $("nort")?.value || "Fuß rechts"; }
   if (vPlace !== "Fuß") { /* 1.4: am Arm SDK-Modus für die höchste PPG-Rate */
     const sd = await vSend([0x02, 0x09]); vSdk = sd === 0;
     addEntry({ typ: "Sense", name: vSdk ? "SDK-Modus an (für PPG in hoher Rate)" : "SDK-Modus nicht möglich, Code " + sd + ", PPG mit 55 Hz", start: Date.now(), session: vRec }); }
@@ -3189,7 +2847,7 @@ function gangFit(arrs, offs) {
   for (const [key, g] of byK) { const x0 = g.x[0]; let c = Infinity; for (let i = 0; i < g.x.length; i++) { const v = g.o[i] - k * (g.x[i] - x0); if (v < c) c = v; } offs[key] = c; offs.gang.x0[key] = x0; }
   return offs.gang;
 }
-function gangAt(offs, key, x) { const g = offs && (key[0] === "f" && offs.gangF ? offs.gangF : offs.gang); return g && g.k && g.x0[key] !== undefined ? g.k * (x - g.x0[key]) : 0; }
+function gangAt(offs, key, x) { const g = offs && offs.gang; return g && g.k && g.x0[key] !== undefined ? g.k * (x - g.x0[key]) : 0; }
 function expand(arr, offs, key, ch, scale) {
   let n = 0; arr.forEach(c => n += Math.floor(c.v.length / ch));
   const t = new Float64Array(n), c = []; for (let k = 0; k < ch; k++) c.push(new Float32Array(n));
@@ -3776,7 +3434,7 @@ function nightJson(NE, A, F, G, E, R, T0) {
 /* ================= Sparmodus: alles auf Herzschläge umbrechen ================= */
 async function buildSpar(D, stamp8) {
   const say2 = t => { $("savestatus").textContent = t; };
-  let { L, BT, AC, EC, SY, AT, TP, FT, FA, GY, offs, nacht } = D;
+  const { L, BT, AC, EC, SY, AT, TP, FT, FA, GY, offs, nacht } = D;
   say2("Rechne: Zeitreihen …"); await wait(20);
   const A = AC.length ? expand(AC, offs, "a", 3) : null;
   const E = EC.length ? expand(EC, offs, "e", 1) : null;
@@ -3784,19 +3442,12 @@ async function buildSpar(D, stamp8) {
   const G = GY.length ? expand(GY, offs, "f", 3, p => p.f || 1) : null;
   say2("Rechne: Klopfabgleich …"); await wait(20);
   /* Abgleich mit allen Sense-Daten, egal ob am Fuß oder am Arm getragen: es ist dieselbe Uhr */
-  let SA = FA && FA.length ? expand(FA, offs, "f", 3, p => p.r === 52 ? 4.096 : 1) : F;
-  /* 3.1.3: Pakete werden nicht mehr gebraucht (nur noch die Angaben zur Drehrate); freigeben, damit lange Aufnahmen in den Speicher passen */
-  const gyInfo = GY && GY.length ? `${GY.length} Pakete, Format ${GY[0].ft}, Faktor ${GY[0].fo ?? "keiner"}` : "keine";
-  D.AC = D.FT = D.FA = D.GY = D.EC = null; AC = FT = FA = GY = EC = null; /* EC: das EKG-Paket liest die Stunden danach selbst */
+  const SA = FA && FA.length ? expand(FA, offs, "f", 3, p => p.r === 52 ? 4.096 : 1) : F;
   const hints = L.filter(r => r.typ === "Abgleich" && /erkannt/.test(r.name)).map(r => r.start);
   const reqs = L.filter(r => r.typ === "Abgleich" && /offen/.test(r.name)).map(r => r.start);
   const preW = F ? stepsDetect(F, G, A).filter(s => s.sicher).map(s => s.t) : [], walkAt = t => { let c = 0; for (const x of preW) if (Math.abs(x - t) <= 5000 && ++c >= 3) return true; return false; };
   const sync = A && SA ? tapSync(A, SA, hints.filter(h => !walkAt(h)), reqs, walkAt) : { gc: [], gf: [], pairs: [], fn: () => 0, drift: null };
   if (A && SA && hints.length && !sync.pairs.length) addEntry({ typ: "Abgleich", name: "Abgleich ohne genaues Paar: Sense nur grob abgestimmt, beim nächsten Mal neu klopfen", start: Date.now() });
-  /* 3.1.3: Von SA (alle Trageorte, nicht verschoben) braucht es danach nur die Fenster nach den Aufforderungen zum Klopfen (9.3); den Rest freigeben */
-  if (SA && SA !== F) { const win = L.filter(r => r.typ === "Abgleich" && /offen/.test(r.name)).map(r => [r.start, r.start + 60000]), idx = [];
-    for (let i = 0; i < SA.t.length; i++) { const t = SA.t[i]; if (win.some(w => t >= w[0] && t < w[1])) idx.push(i); }
-    SA = { t: Float64Array.from(idx, i => SA.t[i]), c: SA.c.map(a => Float32Array.from(idx, i => a[i])) }; }
   if (sync.pairs.length) { if (F) for (let i = 0; i < F.t.length; i++) F.t[i] += sync.fn(F.t[i]); if (G) for (let i = 0; i < G.t.length; i++) G.t[i] += sync.fn(G.t[i]); }
   say2("Rechne: Herzschläge und EKG …"); await wait(20);
   const B = BT.map(b => ({ t: b[0], rr: b[1] })).sort((a, b) => a.t - b.t).filter((b, i, a) => !i || b.t - a[i - 1].t > 200);
@@ -3910,6 +3561,7 @@ async function buildSpar(D, stamp8) {
   ev.forEach(r => PR.push([r.session || null, r.typ, r.block ?? null, r.pos ?? null, r.name, tx(r.start), (r.start - T0) / 1000, r.end ? tx(r.end) : null, r.end ? (r.end - r.start) / 1000 : null, Math.round(r.start)]));
   let nZ = 0, lastZ = -1e15; rows.slice(1).forEach(r => { if (r[19] === "ja") { if (r[34] - lastZ >= 8000) nZ++; lastZ = r[34]; } });
   const nR = steps.filter(s => s.side === "R" && s.sicher).length, nL = steps.filter(s => s.side === "L" && s.sicher).length;
+  const gyInfo = GY.length ? `${GY.length} Pakete, Format ${GY[0].ft}, Faktor ${GY[0].fo ?? "keiner"}` : "keine";
   const KG = L.filter(r => r.typ === "Gewicht").map(r => parseFloat(r.name.replace(",", "."))).filter(Number.isFinite), KGv = KG.length ? KG[KG.length - 1] : null;
   const KR = [["Feld", "Wert"], ["Version", "Vitalspur " + VS_VERSION], ["Gewicht_kg", KGv], ["Datei", stamp8], ["Beginn", dstamp(new Date(T0)) + " " + tx(T0)], ["T0_Epoch_ms", Math.round(T0)],
     ["BigData", $("bigdata").checked ? "an" : "aus"], ["Herzschläge", B.length], ["davon im EKG bestätigt", R.length ? al.ok : "kein EKG"],
@@ -4586,47 +4238,6 @@ function makeZip(files) {
 function tcols(ms) { const d = new Date(ms); return [dstamp(d), stamp(d), Math.round(ms)]; }
 /* Vitalspur 1.4: Auswertung eines Zeitfensters [a, b). opts: { a, b, nacht, kind ("Tag", "Nacht", "Session"), prefix, noRaw } */
 function recTime(k, d) { return k === "log" ? d.start : k === "beat" ? d[0] : d.t; }
-
-/* ===== 4.2.0: O2Ring und CO2 im Paket. Minuten.csv bekommt fünf Spalten am Ende (O2Ring_SpO2_Median, O2Ring_SpO2_Min, O2Ring_Puls_Median, O2Ring_PI_Median, CO2_ppm),
-   dazu O2Ring.csv (ein Wert je Sekunde), CO2.csv und je ein Abschnitt in Paket.json. Die Pulswelle des O2Ring bleibt auf der Karte (Roh). Ohne O2Ring und CO2 ändert sich nichts. */
-async function vsO2Co2(out, P, A0, B0) {
-  const R = await readKinds(["o2", "co2"], A0, B0), O = R.o2 || [], C = R.co2 || [];
-  if (!O.length && !C.length) return;
-  O.sort((a, b) => a.t - b.t); C.sort((a, b) => a.t - b.t);
-  const enc = new TextEncoder(), dec = new TextDecoder(), med = a => { if (!a.length) return NaN; const b = a.slice().sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
-  const nm = (v, d) => Number.isFinite(v) ? v.toFixed(d).replace(".", ",") : "", dS = t => dstamp(new Date(t)), tS = t => stamp(new Date(t));
-  const okSp = o => o.sp >= 50 && o.sp <= 100, okPr = o => o.pr >= 25 && o.pr <= 250, okPi = o => o.pi > 0;
-  /* je Minute */
-  const M = new Map(), mk = t => Math.floor(t / 60000) * 60000, get = k => { let x = M.get(k); if (!x) { x = { sp: [], pr: [], pi: [], c: [] }; M.set(k, x); } return x; };
-  for (const o of O) { const x = get(mk(o.t)); if (okSp(o)) x.sp.push(o.sp); if (okPr(o)) x.pr.push(o.pr); if (okPi(o)) x.pi.push(o.pi); }
-  for (const c of C) get(mk(c.t)).c.push(c.co2);
-  const fi = out.findIndex(f => f.name === P + "Minuten.csv");
-  if (fi >= 0) { const L = dec.decode(out[fi].data).replace(/^﻿/, "").split("\n");
-    L[0] += ";O2Ring_SpO2_Median;O2Ring_SpO2_Min;O2Ring_Puls_Median;O2Ring_PI_Median;CO2_ppm";
-    let lastC = null; const cT = C.map(c => c.t);
-    for (let i = 1; i < L.length; i++) { if (!L[i]) continue; const t = +L[i].split(";")[2], x = M.get(t) || { sp: [], pr: [], pi: [], c: [] };
-      /* CO2 kommt auf Akku nur alle 10 min: der letzte Wert der vergangenen 15 min gilt */
-      let cv = x.c.length ? med(x.c) : NaN; if (!Number.isFinite(cv)) { let j = -1; for (let q = cT.length - 1; q >= 0; q--) if (cT[q] < t + 60000) { j = q; break; } if (j >= 0 && t + 60000 - cT[j] <= 900000) cv = C[j].co2; }
-      L[i] += ";" + [x.sp.length >= 20 ? nm(med(x.sp), 0) : "", x.sp.length >= 20 ? Math.min(...x.sp) : "", x.pr.length >= 20 ? nm(med(x.pr), 0) : "", x.pi.length >= 20 ? nm(med(x.pi), 1) : "", nm(cv, 0)].join(";"); }
-    out[fi] = { name: out[fi].name, data: enc.encode("﻿" + L.join("\n")) }; }
-  /* O2Ring.csv: ein Wert je Sekunde (Median der vier Antworten) */
-  if (O.length) { const rows = ["Datum;Zeit;Epoch_ms;SpO2_Prozent;Puls;PI_Prozent;Antworten"]; let k = null, b = [];
-    const push = () => { if (!b.length) return; const sp = b.filter(okSp).map(o => o.sp), pr = b.filter(okPr).map(o => o.pr), pi = b.filter(okPi).map(o => o.pi); rows.push([dS(k), tS(k).slice(0, 8), k, nm(med(sp), 0), nm(med(pr), 0), nm(med(pi), 1), b.length].join(";")); };
-    for (const o of O) { const s1 = Math.floor(o.t / 1000) * 1000; if (s1 !== k) { push(); k = s1; b = []; } b.push(o); } push();
-    out.push({ name: P + "O2Ring.csv", data: enc.encode("﻿" + rows.join("\n")) }); }
-  if (C.length) { const rows = ["Datum;Zeit;Epoch_ms;CO2_ppm;Temperatur_C;Luftfeuchte_Prozent;Akku_Prozent;Geraet"]; C.forEach(c => rows.push([dS(c.t), tS(c.t).slice(0, 8), c.t, c.co2, nm(c.temp, 1), c.hum, c.bat, c.mac || ""].join(";")));
-    out.push({ name: P + "CO2.csv", data: enc.encode("﻿" + rows.join("\n")) }); }
-  /* Paket.json */
-  const pi2 = out.findIndex(f => f.name === P + "Paket.json");
-  if (pi2 >= 0) { const pk = JSON.parse(dec.decode(out[pi2].data)), sp = O.filter(okSp).map(o => o.sp);
-    if (O.length) { const unter = (g) => Math.round(O.filter(o => okSp(o) && o.sp < g).length / 4 / 6) / 10;
-      pk.o2ring = { antworten: O.length, von: tS(O[0].t), bis: tS(O[O.length - 1].t), spo2_gueltig_prozent: Math.round(1000 * sp.length / O.length) / 10, spo2_median: med(sp), spo2_min: sp.length ? Math.min(...sp) : null,
-        minuten_unter_90: unter(90), minuten_unter_88: unter(88), puls_median: med(O.filter(okPr).map(o => o.pr)), pi_median: med(O.filter(okPi).map(o => o.pi)), hinweis: "Antworten alle 250 ms; Minuten unter einer Grenze aus der Zahl der Antworten. Pulswelle (125 Hz) liegt auf der Karte im Ordner Roh." }; }
-    if (C.length) { const cv = C.map(c => c.co2); pk.co2 = { werte: C.length, median_ppm: med(cv), max_ppm: Math.max(...cv), min_ppm: Math.min(...cv), hinweis: "SwitchBot Meter Pro CO2, Werbepakete; auf Akku etwa alle 10 Minuten ein neuer Wert" }; }
-    pk.dateien = (pk.dateien || []).concat(O.length ? [P + "O2Ring.csv"] : [], C.length ? [P + "CO2.csv"] : []);
-    out[pi2] = { name: out[pi2].name, data: enc.encode(JSON.stringify(pk, null, 1)) }; }
-  addEntry({ typ: "Daten", name: `O2Ring und CO₂ im Paket: ${O.length} Antworten des O2Ring, ${C.length} CO₂-Werte`, start: Date.now() });
-}
 /* ================= 2.9.8: Zusatzschicht im Paket (Paket.json, Wachzeiten.csv, Minuten.csv, Ergänzung der Kerndatei) =================
    Reine Rechnung auf der fertigen Fenster-Datei J, ohne Zugriff auf die Aufnahme. Schlägt sie fehl, bleibt das Paket wie bisher.
    J     Fenster-Objekt (t0_epoch_ms, schlaege, strom, protokoll, atem, oxi, klima, taetigkeiten_auto, abgleich)
@@ -4783,8 +4394,8 @@ const VSD = { lesen: [], schritte: [], cur: null };
 function vsStepReset() { VSD.lesen = []; VSD.schritte = []; VSD.cur = null; }
 function vsStep(name) { const now = performance.now(); if (VSD.cur) { const e = VSD.schritte.find(x => x.n === VSD.cur.n); if (e) e.ms += now - VSD.cur.t; else VSD.schritte.push({ n: VSD.cur.n, ms: now - VSD.cur.t }); } VSD.cur = name ? { n: name, t: now } : null; }
 function vsStepLine(was) { const sek = ms => (ms < 9500 ? (Math.round(ms / 100) / 10).toFixed(1).replace(".", ",") : String(Math.round(ms / 1000))) + " s", ges = VSD.schritte.reduce((s, x) => s + x.ms, 0);
-  let sp = 0, spMs = 0, kn = 0, kMs = 0; VSD.lesen.forEach(x => { sp += x.spiegel || 0; spMs += x.spMs || 0; kn += x.karteN || 0; kMs += x.karteMs || 0; });
-  return `Dauer des Abschlusses (${was}): zusammen ${sek(ges)}; ` + VSD.schritte.map(x => `${x.n} ${sek(x.ms)}`).join(", ") + `; gelesen ${sp} Dateien aus dem Spiegel in ${sek(spMs)}, ${kn} von der Karte in ${sek(kMs)}; ${KS.lstN || 0} Ordner der Karte aufgelistet in ${sek(KS.lstMs || 0)}` + (SP.aus ? " (Spiegel aus)" : "") + ((KS.lstN = 0, KS.lstMs = 0), ""); }
+  let bl = 0, ab = 0, as = 0; VSD.lesen.forEach(x => { bl += x.bloecke; ab += x.ausBlock; as += x.ausSpeicher; });
+  return `Dauer des Abschlusses (${was}): zusammen ${sek(ges)}; ` + VSD.schritte.map(x => `${x.n} ${sek(x.ms)}`).join(", ") + `; gelesen aus dem Zwischenspeicher ${ab} Datensätze in ${bl} Blöcken, aus dem Gerätespeicher ${as}` + (BLK.on ? "" : " (Zwischenspeicher aus)"); }
 /* 3.0.0: Die ersten fünf Berichte werden nach dem Abschluss im Hintergrund nachgeprüft: dieselben Stunden einmal aus dem Zwischenspeicher und einmal aus dem Gerätespeicher gelesen und verglichen.
    Bei einer Abweichung schaltet sich der Zwischenspeicher dauerhaft ab; die Berichte lesen dann wieder allein aus dem Gerätespeicher. */
 function blkHash(x) { let h = 0; const f = v => { if (v === undefined) return;
@@ -4813,8 +4424,8 @@ async function buildZip(opts) {
   $("savestatus").textContent = "Stelle Daten zusammen …"; vsStep("Lesen");
   await flush();
   const KINDS = ["log", "beat", "snd", "evt", "acc", "ecg", "sync", "atem", "temp", "foot", "ppg", "vhr", "gyro", "ruuvi", "bat", "rb", "ox", "oxw"];
-  let RM = await readKinds(KINDS.filter(k => k !== "log"), A0, B0); let ALL = await Promise.all(KINDS.map(k => k === "log" ? (Number.isFinite(A0) ? readKinds(["log"], A0 - 36 * 3600000, (Number.isFinite(B0) ? B0 : Date.now()) + 3600000).then(o => o.log) : readKind(k)) : RM[k])); /* 4.0.0: Protokoll von der Karte ab 36 h vor Beginn */ /* 2.7: ein Durchlauf über den Zeitbereich */
-  let W = ALL.map((arr, i) => arr.filter(d => { const t = recTime(KINDS[i], d); return t >= A0 && t < B0; }));
+  const RM = await readKinds(KINDS.filter(k => k !== "log"), A0, B0); const ALL = await Promise.all(KINDS.map(k => k === "log" ? readKind(k) : RM[k])); /* 2.7: ein Durchlauf über den Zeitbereich */
+  const W = ALL.map((arr, i) => arr.filter(d => { const t = recTime(KINDS[i], d); return t >= A0 && t < B0; }));
   /* Trageorte gelten weiter: letzter Eintrag vor dem Fenster wird an den Anfang gelegt */
   if (Number.isFinite(A0)) ["Trageort", "Trageort Ruuvi", "Trageort Sense", "Proband"].forEach(typ => { const r = ALL[0].filter(x => x.typ === typ && x.start < A0).pop(); if (r && !W[0].some(x => x.typ === typ && x.start < A0 + 60000)) W[0].unshift(Object.assign({}, r, { start: A0 })); });
   /* 2.9.9: Das Gewicht gilt weiter: die letzte Wägung vor dem Fenster (höchstens 7 Tage alt) steht am Anfang, wenn im Fenster selbst nicht gewogen wurde */
@@ -4829,7 +4440,7 @@ async function buildZip(opts) {
     if (ub && Number.isFinite(A0) && !W[0].some(r => r.typ === "Abgleich" && /erkannt/.test(r.name || ""))) { const ra = ub.ref - 8000, rz = Math.min(A0, ub.ref + 8000);
       if (rz > ra) { for (const [i, k] of [[4, "acc"], [9, "foot"], [12, "gyro"]]) { const x = (await readKind(k, ra, rz)).filter(d => { const t = recTime(k, d); return t >= ra && t < rz; }); W[i] = x.concat(W[i]); }
         const hh = ALL[0].find(r => r.typ === "Abgleich" && /erkannt/.test(r.name || "") && Math.abs(r.start - ub.ref) < 3000); if (hh) W[0].unshift(Object.assign({}, hh, { name: hh.name + " (Referenz, übernommen)" })); } } }
-  let [L, BT, SN, EV, AC, EC, SY, AT, TP, FT0, PP, VH, GY, RU, BA, RB, OX, OXW] = W; window.lastOxi = (OX || []).slice().sort((p, q) => p.t - q.t);
+  const [L, BT, SN, EV, AC, EC, SY, AT, TP, FT0, PP, VH, GY, RU, BA, RB, OX, OXW] = W; window.lastOxi = (OX || []).slice().sort((p, q) => p.t - q.t);
   const belt = RB.length ? rbBreaths(RB, calRefs(ALL[0])) : null;
   const files = [], big = $("bigdata").checked && !opts.noRaw && !opts.noBig;
   const pid = (typeof pidVal === "function" && pidVal()) || "ohneID", id = idstamp(new Date());
@@ -4852,17 +4463,14 @@ async function buildZip(opts) {
   const offs = {};
   [["a", AC], ["e", EC], ["f", FT0.concat(PP, GY)]].forEach(([kind, arr]) => arr.forEach(c => { const o = c.t - c.us / 1000; const k = kind + (c.s ?? ""); if (offs[k] === undefined || o < offs[k]) offs[k] = o; }));
   try { const g = gangFit([["e", EC], ["a", AC]], offs); if (g.k) addEntry({ typ: "Abgleich", name: `Gang der Uhr des Brustgurts (H10) gegen das Handy: ${String(g.ms_pro_h).replace(".", ",")} ms je Stunde (positiv = Uhr des Brustgurts schneller), aus ${g.dauer_min} min, in den Zeiten berücksichtigt`, start: Date.now() }); } catch (e) { addEntry({ typ: "Fehler", name: "Gang der Uhr des Brustgurts (H10): " + (e.message || e), start: Date.now() }); }
-  /* 4.1.0: Gang der Uhr des Sense gegen das Handy (wie beim H10), angewendet nur in den Rohdaten-CSV; die Rechnung nutzt weiter den Klopfabgleich */
-  const offsX = Object.assign({}, offs); try { const tmp = {}; const gf = gangFit([["f", FT0.concat(PP, GY)]], tmp); if (gf.k) { offsX.gangF = gf; for (const k in tmp) if (k !== "gang") offsX[k] = tmp[k];
-    addEntry({ typ: "Abgleich", name: `Gang der Uhr des Sense gegen das Handy: ${String(gf.ms_pro_h).replace(".", ",")} ms je Stunde, aus ${gf.dauer_min} min, in den Zeiten der Rohdaten-CSV berücksichtigt`, start: Date.now() }); } } catch (e) {}
   if (big) {
     const add = (name, rows) => { if (rows.length > 1) files.push({ name, text: rows.join("\n") }); };
     add("Beschleunigung.csv", vsRawRows("acc", AC, offs).rows);
     add("EKG.csv", vsRawRows("ecg", EC, offs).rows);
-    add("Fuss_Beschleunigung.csv", vsRawRows("foot", FT0.filter(c => (c.w || "Fuß") === "Fuß"), offsX).rows);
-    add("Arm_Beschleunigung.csv", vsRawRows("foot", FT0.filter(c => c.w === "Arm"), offsX).rows);
-    add("Arm_PPG.csv", vsRawRows("ppg", PP, offsX).rows);
-    add("Fuss_Drehrate.csv", vsRawRows("gyro", GY, offsX).rows);
+    add("Fuss_Beschleunigung.csv", vsRawRows("foot", FT0.filter(c => (c.w || "Fuß") === "Fuß"), offs).rows);
+    add("Arm_Beschleunigung.csv", vsRawRows("foot", FT0.filter(c => c.w === "Arm"), offs).rows);
+    add("Arm_PPG.csv", vsRawRows("ppg", PP, offs).rows);
+    add("Fuss_Drehrate.csv", vsRawRows("gyro", GY, offs).rows);
     if (VH.length) { const s = ["Sitzung;Datum;Zeit;Epoch_ms;Puls"]; VH.forEach(r => s.push([r.s ?? "", ...tcols(r.t), r.b].join(";"))); files.push({ name: "Sense_Puls.csv", text: s.join("\n") }); }
     if (SY.length) { const s = ["Sitzung;Block;Position;Durchgang;Stueck;Datum;Zeit;Epoch_ms;Abspielposition_s;Verzoegerung_ms"]; SY.forEach(r => s.push([r.s ?? "", r.b ?? "", r.p ?? "", r.r ?? "", r.n, ...tcols(r.t), num(r.c, 3), r.d].join(";"))); files.push({ name: "Musikposition.csv", text: s.join("\n") }); }
     if (AT.length) { const s = ["Sitzung;Phase;Datum;Zeit;Epoch_ms;Dauer_s;Optik;Toene"]; AT.forEach(r => s.push([r.s ?? "", r.p, ...tcols(r.t), num(r.d / 1000), r.o ? "an" : "aus", r.n ? "an" : "aus"].join(";"))); files.push({ name: "Atemhilfe.csv", text: s.join("\n") }); }
@@ -4881,10 +4489,7 @@ async function buildZip(opts) {
   const nacht = opts.nacht !== undefined ? !!opts.nacht : $("nacht").checked;
   try {
     vsStep("Rechnen");
-    { /* 3.1.3 (Umbau 106, Stufe A): Die Pakete von Brust, Fuß und Drehrate gehören ab hier nur noch der Rechnung; sie werden dort nach dem Aufbereiten freigegeben. Vorher hielt der Abschluss sie bis zum Ende, und lange Aufnahmen mit 220 Hz beendeten die Seite. */
-      const D = { L, BT, AC, EC, SY, AT, TP, FT: FT0.filter(c => (c.w || "Fuß") === "Fuß"), FA: FT0, GY, RU, BA, offs, nacht, belt, rbF: RB.length ? rbFlat(RB) : null, OX: OX || [], OXW: OXW || [] };
-      RM = null; ALL = null; W = null; AC = null; FT0 = null; GY = null; PP = null; EC = null;
-      sp = await buildSpar(D, id); }
+    sp = await buildSpar({ L, BT, AC, EC, SY, AT, TP, FT: FT0.filter(c => (c.w || "Fuß") === "Fuß"), FA: FT0, GY, RU, BA, offs, nacht, belt, rbF: RB.length ? rbFlat(RB) : null, OX: OX || [], OXW: OXW || [] }, id);
     if (sp && sp.raw && belt) sp.raw.belt = belt;
     try { beltCsv(); } catch (e) {}
     if (sp && sp.raw) sp.raw.rbRaw = RB.length ? rbFlat(RB) : null; /* 1.9.1: Atem um die Zuckung aus dem Gurt */
@@ -4933,13 +4538,12 @@ async function buildZip(opts) {
       if (kern && zz.kern) kern.data = enc.encode(JSON.stringify(zz.kern));
       addEntry({ typ: "Daten", name: "Zusatztabellen: " + zz.info, start: Date.now() }); } }
   catch (e) { out.push({ name: P + "Fehler_Zusatz.txt", data: enc.encode(String(e && e.stack || e)) }); addEntry({ typ: "Fehler", name: "Zusatztabellen: " + (e.message || e), start: Date.now() }); }
-  try { if (Number.isFinite(A0) && Number.isFinite(B0)) await vsO2Co2(out, P, A0, B0); } catch (e) { addEntry({ typ: "Fehler", name: "O2Ring und CO₂ im Paket: " + (e.message || e), start: Date.now() }); }
   JoZ = null; kernObj = null;
   $("savestatus").textContent = "Packe ZIP …"; vsStep("Packen");
   if (opts.zipLater) { const zipP = makeZip8(out); zipP.catch(() => {}); vsStep(null); /* 3.0.0: das ZIP entsteht im Hintergrund, während die Dateien geschrieben werden */
-    return { blob: null, zipP, name: P + (opts.kind || "Messung") + ".zip", list: out.map(f => f.name).join(", "), kern, out, sp, raw: { EC: null, OXW } }; }
+    return { blob: null, zipP, name: P + (opts.kind || "Messung") + ".zip", list: out.map(f => f.name).join(", "), kern, out, sp, raw: { EC, OXW } }; }
   const blob = await makeZip8(out); vsStep(null);
-  return { blob, name: P + (opts.kind || "Messung") + ".zip", list: out.map(f => f.name).join(", "), kern, out, sp, raw: { EC: null, OXW } };
+  return { blob, name: P + (opts.kind || "Messung") + ".zip", list: out.map(f => f.name).join(", "), kern, out, sp, raw: { EC, OXW } };
 }
 /* Ordner merken: Handle in eigener IndexedDB, je Player ein Ordner (Tagesdaten oder Nachtdaten) */
 const ORD = { key: () => "vitalspur", name: () => "Vitalspur" };
@@ -4974,7 +4578,7 @@ async function ekgHourBlob(E, sessAll) { const meta = Float64Array.from(E.meta);
   for (let i = 0; i < E.n; i++) { const nm = E.sess[meta[4 * i + 2]]; let g = sessAll.indexOf(nm); if (g < 0) { sessAll.push(nm); g = sessAll.length - 1; } meta[4 * i + 2] = g; }
   return new Uint8Array(await new Blob([E.head, meta, E.cnt, E.val]).arrayBuffer()); }
 /* Stundenzwischenspeicher im Speicherordner: RohEKG_Stunden/EKG_JJJJMMTT-HH.bin und .json, nur für abgeschlossene Stunden */
-async function ekgCacheDir(create) { return null; /* 4.1.0: kein Stundenzwischenspeicher RohEKG_Stunden mehr, das EKG kommt von der Karte */ const h = await vsRoot(false); if (!h) return null; try { return await vsSub(h, ["RohEKG_Stunden"]); } catch (e) { return null; } }
+async function ekgCacheDir(create) { const h = await vsRoot(false); if (!h) return null; try { return await vsSub(h, ["RohEKG_Stunden"]); } catch (e) { return null; } }
 async function ekgCacheGet(dir, a) {
   try { const nm = `EKG_${idstamp(new Date(a)).slice(0, 11)}`; const jf = await (await dir.getFileHandle(nm + ".json")).getFile(), J = JSON.parse(await jf.text());
     const buf = await (await (await dir.getFileHandle(nm + ".bin")).getFile()).arrayBuffer(), hd = new Uint32Array(buf, 0, 4); if (hd[0] !== 0x32455356) return null;
@@ -5074,65 +4678,6 @@ async function rohBewExport(say) {
   if (h) { const dir = await vsSub(h, parts); await vsPut(dir, name, blob); ort = parts.join("/"); } else vsDownload(blob, name);
   addEntry({ typ: "Daten", name: `Rohdaten Bewegung gespeichert: ${name}, ${nAll} Werte, ${(blob.size / 1e6).toFixed(1).replace(".", ",")} MB, ${ort}`, start: Date.now() });
   return `${(blob.size / 1e6).toFixed(1).replace(".", ",")} MB, ${liste.length} Dateien, in ${ort}`; }
-/* ===== 3.1.2.2: alle Rohdaten aus dem Gerätespeicher exportieren, Stunde für Stunde, ohne alles im Speicher zu halten ===== */
-const ROH_BIN = ["foot", "gyro", "acc"], ROH_BIG = ["ecg", "oxw", "snd", "ppg"];
-async function rohAllExport(say) {
-  await flush(); const now = Date.now(), fl = await vsFirstLast(); if (fl.f == null) throw new Error("Gerätespeicher ist leer");
-  const first = await vsRecAt(fl.f); let a0 = first && Number.isFinite(recTime(first.k || "", first) ) ? recTime(first.k || "", first) : (first && Number.isFinite(first.t) ? first.t : now - 40 * 3600000);
-  if (!Number.isFinite(a0) || a0 < now - 48 * 3600000) a0 = now - 48 * 3600000;
-  const H = 3600000, h = await vsRoot(false), stampNow = idstamp(new Date(now)), sub = "RohAlles_" + stampNow;
-  const parts = [...vsDayParts(vsDayOf(now)), "RohAlles", sub]; const dir = h ? await vsSub(h, parts) : null;
-  const liste = [], ALL = ["acc", "atem", "bat", "beat", "co2", "ecg", "evt", "foot", "gyro", "log", "o2", "ox", "oxw", "ppg", "rb", "ruuvi", "snd", "sync", "temp", "vhr"];
-  const SMALL = ALL.filter(k => !ROH_BIN.includes(k) && !ROH_BIG.includes(k));
-  let nAll = 0, bytes = 0, tA = null, tB = null;
-  const out = async (name, blob) => { bytes += blob.size; if (dir) await vsPut(dir, name, blob); else hourFiles.push({ name, data: new Uint8Array(await blob.arrayBuffer()) }); };
-  let hourFiles = [];
-  for (let a = Math.floor(a0 / H) * H; a < now; a += H) {
-    const b = Math.min(a + H, now), hs = idstamp(new Date(a)).slice(0, 11); hourFiles = [];
-    for (const grp of [...ROH_BIN.map(k => [k]), ...ROH_BIG.map(k => [k]), SMALL]) {
-      say(`Lese ${grp.length > 1 ? "Übriges" : grp[0]} ${pad(new Date(a).getHours())}:00 …`);
-      const Rr = await readKinds(grp, a, b);
-      for (const k of grp) {
-        const L = (Rr[k] || []).filter(d => d && Number.isFinite(recTime(k, d))); if (!L.length) continue;
-        L.sort((p, q) => recTime(k, p) - recTime(k, q)); const t0 = recTime(k, L[0]), t1 = recTime(k, L[L.length - 1]);
-        if (tA === null || t0 < tA) tA = t0; if (tB === null || t1 > tB) tB = t1;
-        if (ROH_BIN.includes(k)) {
-          const pk = L.filter(p => p.v && p.v.length); if (!pk.length) continue;
-          const n = pk.length; let m = 0; pk.forEach(p => m += p.v.length);
-          const meta = new Float64Array(4 * n), cnt = new Uint32Array(n), val = new Float32Array(m), sl = []; let j = 0;
-          pk.forEach((p, i) => { let si = sl.indexOf(String(p.s)); if (si < 0) { sl.push(String(p.s)); si = sl.length - 1; }
-            meta[4 * i] = p.t; meta[4 * i + 1] = Number.isFinite(p.us) ? p.us : NaN; meta[4 * i + 2] = si; meta[4 * i + 3] = p.r || 0; cnt[i] = p.v.length; for (const x of p.v) val[j++] = x; });
-          const name = `${k}_${hs}.bin`; await out(name, new Blob([new Uint32Array([0x31525356, n, m, 0]), meta, cnt, val]));
-          liste.push({ datei: name, art: k, format: "VSR1", sitzungen: sl, pakete: n, werte: m, von: stamp(new Date(pk[0].t)), bis: stamp(new Date(pk[n - 1].t)),
-            ort: k === "foot" ? (pk.find(p => p.w) || {}).w || null : null, faktor_drehrate: k === "gyro" ? (pk.find(p => p.fo) || {}).fo || null : null }); nAll += m;
-        } else {
-          const lines = L.map(d => JSON.stringify(d) + "\n"), name = `${k}_${hs}.jsonl`; await out(name, new Blob(lines));
-          liste.push({ datei: name, art: k, format: "JSON je Zeile", saetze: L.length, von: stamp(new Date(t0)), bis: stamp(new Date(t1)) }); nAll += L.length; }
-      }
-      await new Promise(r => setTimeout(r, 0));
-    }
-    if (!dir && hourFiles.length) { say(`Packe ${pad(new Date(a).getHours())}:00 …`); vsDownload(await makeZip8(hourFiles), `RohAlles_${hs}.zip`); await new Promise(r => setTimeout(r, 800)); }
-    hourFiles = [];
-  }
-  if (!liste.length) throw new Error("keine Daten im Gerätespeicher");
-  const info = { format: "Vitalspur-RohAlles", version: 1, player: "Vitalspur " + VS_VERSION, erstellt: new Date().toISOString(), von_epoch_ms: Math.round(tA), bis_epoch_ms: Math.round(tB), phase: VS ? { phase: VS.phase, beginn: VS.phaseStart, nacht: vsNight() } : null,
-    aufbau: "Je Art und Stunde eine Datei. foot, gyro, acc als <art>_JJJJMMTT-HH.bin im Format VSR1 (wie RohBewegung: Uint32 'VSR1', n, m, 0; Float64[4n] t_ms, us, Index in sitzungen, Rate; Uint32[n] Werte je Paket; Float32[m] Werte, je drei ein Zeitpunkt). Alle anderen Arten als <art>_JJJJMMTT-HH.jsonl, je Zeile ein Datensatz so, wie er im Gerätespeicher liegt (beat: [t, rr, Sitzung, Ankunft …]; log: {typ, name, start, end …}; ecg: {t, us, r, s, v}; ox, oxw, rb, temp, bat, sync usw.).",
-    zeit: "Zeitpunkt eines Datensatzes: log start, beat [0], sonst t (Epoch ms, Handyuhr).", dateien: liste };
-  const ib = new Blob([JSON.stringify(info, null, 1)]);
-  if (dir) await vsPut(dir, "info.json", ib); else vsDownload(ib, `RohAlles_${stampNow}_info.json`);
-  const ort = dir ? parts.join("/") : "Downloads";
-  addEntry({ typ: "Daten", name: `Alle Rohdaten gespeichert: ${liste.length} Dateien, ${(bytes / 1e6).toFixed(1).replace(".", ",")} MB, ${ort}`, start: Date.now() });
-  return `${liste.length} Dateien, ${(bytes / 1e6).toFixed(1).replace(".", ",")} MB, in ${ort}`;
-}
-$("rohall").addEventListener("click", async () => {
-  const btn = $("rohall"), lab = btn.textContent; if (btn.disabled) return; btn.disabled = true; btn.style.opacity = "0.6";
-  try { await vsRoot(true); } catch (e) {}
-  const t1 = Date.now(), say = m => { btn.textContent = m + ` (${Math.round((Date.now() - t1) / 1000)} s)`; $("savestatus").textContent = "Alle Rohdaten: " + m; };
-  try { const r = await rohAllExport(say); btn.textContent = "Gespeichert: " + r; $("savestatus").textContent = "Alle Rohdaten gespeichert: " + r; }
-  catch (e) { btn.textContent = "Fehler: " + (e.message || e); $("savestatus").textContent = "Alle Rohdaten fehlgeschlagen: " + (e.message || e); addEntry({ typ: "Fehler", name: "Alle Rohdaten fehlgeschlagen: " + (e.message || e), start: Date.now() }); }
-  finally { btn.disabled = false; btn.style.opacity = ""; setTimeout(() => { if (!btn.disabled) btn.textContent = lab; }, 30000); }
-});
-$("catchgo").addEventListener("click", async () => { try { await vsRoot(true); } catch (e) {} vsCatchMark(false); $("savestatus").textContent = "Bericht wird nachgeholt …"; await vsCatchUp(true); });
 $("rohbew").addEventListener("click", async () => {
   const btn = $("rohbew"), lab = btn.textContent; if (btn.disabled) return; btn.disabled = true; btn.style.opacity = "0.6";
   try { await vsRoot(true); } catch (e) {}
@@ -5237,7 +4782,7 @@ async function vsDiagnose() {
 $("diagbtn").addEventListener("click", vsDiagnose);
 
 /* ===== 2.9: Leiste unten festhalten (Ecosia blendet die Adressleiste unten ein) ===== */
-const VS_VERSION = "4.3.2";
+const VS_VERSION = "3.1.2.1";
 function barPin() { try { const b = $("vsbar"), vv = window.visualViewport; if (!b || !vv) return;
   const off = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); const tr = off > 0 ? `translateY(${-off}px)` : "";
   if (b.style.transform !== tr) b.style.transform = tr; } catch (e) {} }
@@ -5333,12 +4878,10 @@ function oxFrame(fr) {
   if (ty === 0x02) { oxWave(fr); return; } /* 2.9.3 */
   if (ty !== 0x01 || fr.length < 9) return;
   const sp = fr[5], pr = fr[6] | ((fr[7] & 0x01) << 8), pi = fr[8] / 10, now = Date.now();
-  /* 4.2.0 (Punkt 120): Statussignal 2 an dieser Stelle kommt 5 bis 6 s, bevor der Finger draußen ist und das Gerät abschaltet */
-  if (fr.length > 9 && fr[9] === 2) { if (now - (window.oxFingerT || 0) > 30000) { addEntry({ typ: "Oxymeter", name: "Finger heraus (Statussignal des Oxymeters)", start: now }); } window.oxFingerT = now; }
   const ok = sp >= 50 && sp <= 100 && pr >= 25 && pr <= 250;
   put("ox", { t: now, s: ok ? sp : null, p: ok ? pr : null, pi: ok ? pi : null, raw: [...fr.slice(4, Math.min(fr.length, 12))] });
   oxN++; if (ok) { oxLast = { sp, pr, pi }; oxLastT = now; markRec(); oxLivePush(now, sp, pi); }
-  const v = $("oxval"); if (v && now - (window.oxFingerT || 0) < 10000) v.textContent = "Finger heraus?"; else if (v) v.textContent = ok ? `${sp} % · Puls ${pr} · PI ${String(pi).replace(".", ",")}` : "kein gültiger Wert (Finger?)";
+  const v = $("oxval"); if (v) v.textContent = ok ? `${sp} % · Puls ${pr} · PI ${String(pi).replace(".", ",")}` : "kein gültiger Wert (Finger?)";
 }
 function oxData(ev) {
   const dv = ev.target.value; for (let i = 0; i < dv.byteLength; i++) oxBuf.push(dv.getUint8(i));
@@ -5518,23 +5061,18 @@ $("clear").addEventListener("click", async () => {
   if (navigator.serviceWorker.controller) man(); else navigator.serviceWorker.addEventListener("controllerchange", man);
 })();
 
-/* 4.0.0: Knopf in der roten Meldung des Kartenspeichers */
-$("ksbtn").addEventListener("click", async () => { let h = await vsRoot(true); if (!h) { h = await ordReady(false); if (h) { vsDir = h; vsDirName = h.name; } } try { vsShow(); } catch (e) {} await ksTick(true); });
 /* ================= Start der Seite ================= */
 (async () => {
   try { await navigator.storage?.persist?.(); } catch (e) {}
   try {
     db = await openDb();
-    log = await readKind("log", Date.now() - 48 * 3600000, Date.now() + 3600000); log.slice(-300).forEach(row); vSyncLine();
+    log = await readKind("log"); log.slice(-300).forEach(row); vSyncLine();
+    for (const k of Object.keys(counts)) counts[k] = await countKind(k);
   } catch (e) { $("mem").textContent = "Gerätespeicher nicht verfügbar: " + (e.message || e); }
   try { for (const [k, id] of [["messplayer_nacht", "nacht"]]) { const v = localStorage.getItem(k); if (v !== null) $(id).checked = v === "1"; $(id).addEventListener("change", () => { try { localStorage.setItem(k, $(id).checked ? "1" : "0"); } catch (e) {} addEntry({ typ: "Daten", name: "Nachtmodus " + ($(id).checked ? "an" : "aus"), start: Date.now() }); }); } const vr = localStorage.getItem("messplayer_vrate"); if (vr) $("vrate").value = vr; $("vrate").addEventListener("change", () => { try { localStorage.setItem("messplayer_vrate", $("vrate").value); } catch (e) {} }); } catch (e) {}
   try { const bd = localStorage.getItem('messplayer_bigdata'); if (bd !== null) $("bigdata").checked = bd === '1'; } catch (e) {}
   $("bigdata").addEventListener("change", () => { try { localStorage.setItem('messplayer_bigdata', $("bigdata").checked ? '1' : '0'); } catch (e) {} addEntry({ typ: "Daten", name: "BigData " + ($("bigdata").checked ? "an" : "aus"), start: Date.now() }); });
-  try { const c = localStorage.getItem("vs_nppg"); if (c !== null) $("nppg").checked = c === "1"; $("nppg").addEventListener("change", () => { try { localStorage.setItem("vs_nppg", $("nppg").checked ? "1" : "0"); } catch (e) {} }); } catch (e) {}
   memStatus(); showOrder(); renderReview(); listMics(); crashCheck(); masterShow(); testShow(); vsStart();
-  VS_READY = true; try { addEntry({ typ: "Daten", name: `Vitalspur ${VS_VERSION} bereit nach ${((performance.now() - VS_T0) / 1000).toFixed(1).replace(".", ",")} s`, start: Date.now() }); ksShow(); } catch (e) {}
-  /* 4.1.0: die Zähler je Datenart erst nach dem Start (Todo 121) */
-  try { if (db) { for (const k of Object.keys(counts)) { const c = await countKind(k); counts[k] = Math.max(counts[k] || 0, c); } memStatus(); } } catch (e) {}
 })();
 
 /* ================= Nachtplayer: Auswertung je gültiger Zuckung (Excel) und Nachtbericht (PDF) ================= */
@@ -6373,14 +5911,7 @@ async function vsAppend(dir, name, head, rows) {
   let txt = f.size === 0 ? "﻿" + head + "\n" : ""; txt += rows.join("\n") + "\n";
   await w.seek(f.size); await w.write(txt); await w.close();
 }
-const VSPUT = { neu: false, eigen: false };
-async function vsPut(dir, name, data) {
-  if (VSPUT.neu && !VSPUT.eigen) { let f = null; try { f = await (await dir.getFileHandle(name)).getFile(); } catch (e) {}
-    if (f && f.size > 0) { /* 4.1.0: nie überschreiben. Die vorhandene Datei bleibt als Kopie im Unterordner Ersetzt erhalten; scheitert die Kopie, wird nicht geschrieben */
-      const ers = await dir.getDirectoryHandle("Ersetzt", { create: true }), nn = name.replace(/(\.[^.]+)?$/, "_bis_" + idstamp(new Date(f.lastModified)) + "$1"), w0 = await (await ers.getFileHandle(nn, { create: true })).createWritable();
-      await w0.write(f); await w0.close(); const chk = await (await ers.getFileHandle(nn)).getFile(); if (chk.size !== f.size) throw new Error("Sicherung von " + name + " unvollständig, nicht überschrieben");
-      try { addEntry({ typ: "Daten", name: `Vorhandene Datei nicht überschrieben, sondern gesichert: Ersetzt/${nn}`, start: Date.now() }); } catch (e) {} } }
-  const fh = await dir.getFileHandle(name, { create: true }), w = await fh.createWritable(); await w.write(data); await w.close(); }
+async function vsPut(dir, name, data) { const fh = await dir.getFileHandle(name, { create: true }), w = await fh.createWritable(); await w.write(data); await w.close(); }
 function readAfter(key, limit) {
   return new Promise(res => { const out = [], r = db.transaction("rec").objectStore("rec").openCursor(IDBKeyRange.lowerBound(key, true));
     r.onsuccess = () => { const c = r.result; if (c && out.length < limit) { out.push({ key: c.primaryKey, k: c.value.k, d: c.value.d }); c.continue(); } else res(out); };
@@ -6397,7 +5928,7 @@ async function vsFlush(why) {
     if (vsDirOk !== true) { vsDirOk = true; dirWarnShow(); }
     /* 2.9.9: läuft ein Tag über Mitternacht, beginnt um 0 Uhr ein neuer Tagesordner für die laufenden Tabellen */
     try { if (VS.phase === "Tag" && !vsSw && ymd(new Date()) !== VS.day) { const d0 = new Date(); d0.setHours(0, 0, 0, 0); const alt = VS.day; VS.day = ymd(d0); VS.dayStart = d0.getTime(); vsSave(); addEntry({ typ: "Daten", name: `Mitternacht am Tag: neuer Tagesordner ${VS.day} (vorher ${alt})`, start: Date.now() }); } } catch (e) {}
-    const pid = pidVal() || "ohneID", pre = `${pid}_${st12(VS.dayStart)}_`, big = false; /* 4.1.0: keine stündlichen CSV-Rohdaten mehr, die Karte (Roh/…vsk) hält alles */
+    const pid = pidVal() || "ohneID", pre = `${pid}_${st12(VS.dayStart)}_`, big = $("bigdata").checked;
     let total = 0;
     for (let round = 0; round < 50; round++) {
       const recs = await readAfter(VS.lastKey, 30000); if (!recs.length) break;
@@ -6475,14 +6006,13 @@ async function vsVersuche(h) {
 }
 
 /* ---------- Bericht beim Umlegen des Schalters ---------- */
-async function vsReport(a, b, night, dayParts, dayStart) { const t = Date.now(); VSPUT.neu = true; VSPUT.eigen = !!(VS && VS.rep && VS.rep.a === a); try { return await vsReport0(a, b, night, dayParts, dayStart); } finally { VSPUT.neu = false; VSPUT.eigen = false; diagT((night ? "Nachtbericht " : "Tagesbericht ") + Math.round((b - a) / 60000) + " min", Date.now() - t); } }
+async function vsReport(a, b, night, dayParts, dayStart) { const t = Date.now(); try { return await vsReport0(a, b, night, dayParts, dayStart); } finally { diagT((night ? "Nachtbericht " : "Tagesbericht ") + Math.round((b - a) / 60000) + " min", Date.now() - t); } }
 async function vsReport0(a, b, night, dayParts, dayStart) {
   try { dayParts = vsDayParts(vsTagOf(night, a)); } catch (e) {} /* 2.9.9: Ordner aus derselben Regel wie die Bezeichnung im Paket */
   const pid = pidVal() || "ohneID", P = `${pid}_${st12(a)}_`, kind = night ? "Nacht" : "Tag";
   if (b - a < 60000) return false;
   vsStepReset();
   const z = await buildZip({ a, b, nacht: night, kind, prefix: P, noRaw: true, zipLater: true });
-  if (z.sp && z.sp.raw && Array.isArray(z.sp.raw.B) && z.sp.raw.B.length === 0) { vsStep(null); addEntry({ typ: "Daten", name: `${kind === "Nacht" ? "Nachtbericht" : "Tagesbericht"} nicht geschrieben: keine Herzschläge von ${hhmm(a)} bis ${hhmm(b)} Uhr`, start: Date.now() }); return true; }
   vsStep("Schreiben");
   const h = await vsRoot(false);
   if (!h) { vsDownload(await z.zipP, z.name); addEntry({ typ: "Fehler", name: `${kind}esbericht nicht in den Ordner geschrieben (nicht freigegeben), ZIP in den Downloads`, start: Date.now() }); return false; }
@@ -6514,7 +6044,6 @@ async function vsReport0(a, b, night, dayParts, dayStart) {
     try { await vsPut(ber, z.name, await z.zipP); $("savestatus").textContent = txt0 + " ZIP, EKG und Pulswelle sind fertig."; } catch (e) { addEntry({ typ: "Fehler", name: "ZIP des Berichts nicht geschrieben: " + ((e && e.message) || e), start: Date.now() }); $("savestatus").textContent = txt0; } }
   vsStep(null); try { addEntry({ typ: "Daten", name: vsStepLine(night ? "Nacht" : "Tag"), start: Date.now() }); flush(); } catch (e) {}
   try { blkVerifyPlan(a, b); } catch (e) {}
-  try { spPruef(a, b); } catch (e) {}
   return true;
 }
 /* 1.9.4: Rückfrage des Browsers vor dem Schließen oder Neuladen, solange aufgezeichnet oder ein Bericht geschrieben wird */
@@ -6696,21 +6225,6 @@ setInterval(() => { try { lvEkgDraw(); } catch (e) {} }, 500);
 async function rbBatt() { try { if (!rbDev || !rbDev.getBatteryLevel) return; const v = await rbDev.getBatteryLevel(); if (!Number.isFinite(v)) return; batSet("Atemgurt", v, v + " %", false);
   if (v <= 20) rbStatus(`Akku des Atemgurts nur noch ${v} %, bitte vor der nächsten Nacht laden.`); } catch (e) {} }
 setInterval(rbBatt, 600000); setTimeout(rbBatt, 30000);
-/* ===== 4.3.2 (Todo 136): Zurück-Taste und Zurück-Geste abfangen =====
-   In der Nacht 2./3.12. und am 03.12. hat ein Tipp auf Zurück die Seite geschlossen und die Aufzeichnung beendet, auch bei angehefteter App.
-   Vitalspur legt darum einen eigenen Eintrag in den Verlauf. Zurück nimmt dann nur diesen Eintrag weg: Die Seite bleibt offen, ein offenes Menü geht zu, ein Hinweis erscheint,
-   und der Eintrag wird neu gelegt. Der Browser lässt solche Einträge nur nach einer Berührung der Seite gelten; nach jedem Abfangen ist der Schutz darum erst nach dem nächsten Tipp
-   auf die Seite wieder voll da. Zweimal Zurück ohne Tipp dazwischen verlässt Vitalspur. */
-const BK = { armed: false, n: 0, el: null, tm: 0 };
-function bkArm() { if (BK.armed) return; try { history.pushState({ vsZurueck: Date.now() }, ""); BK.armed = true; } catch (e) {} }
-function bkHint(txt) { try { if (!BK.el) { BK.el = document.createElement("div"); BK.el.style.cssText = "position:fixed;left:4%;right:4%;bottom:18%;z-index:10050;background:#c0392b;color:#fff;font-size:1.05rem;font-weight:600;padding:.8rem 1rem;border-radius:10px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.6)"; document.body.appendChild(BK.el); }
-    BK.el.textContent = txt; BK.el.style.display = "block"; clearTimeout(BK.tm); BK.tm = setTimeout(() => { BK.el.style.display = "none"; }, 6000); } catch (e) {} }
-window.addEventListener("popstate", () => { BK.armed = false; BK.n++;
-  let zu = ""; try { const m = document.getElementById("vmenu"); if (m && m.style.display !== "none") { document.getElementById("vmBack").click(); zu = ", Menü geschlossen"; } } catch (e) {}
-  bkArm(); bkHint("Zurück abgefangen. Vitalspur bleibt offen. Einmal auf den Bildschirm tippen, dann ist der Schutz wieder voll da.");
-  try { addEntry({ typ: "Bildschirm", name: "Zurück abgefangen (" + BK.n + ")" + zu + (anyActive() ? ", Aufzeichnung läuft weiter" : ""), start: Date.now() }); } catch (e) {} });
-["pointerdown", "touchstart", "keydown", "click"].forEach(ev => window.addEventListener(ev, () => { if (!BK.armed) bkArm(); else if (!(history.state && history.state.vsZurueck)) { BK.armed = false; bkArm(); } }, { capture: true, passive: true }));
-window.addEventListener("pageshow", () => { BK.armed = !!(history.state && history.state.vsZurueck); });
 window.addEventListener("beforeunload", e => { try { if (anyActive() || vsRepBusy) { e.preventDefault(); e.returnValue = ""; return ""; } } catch (x) {} });
 /* 1.9.4: gleitendes Mittel der letzten 20 s (Grundspannung des Atemgurts) */
 function trail20(t, f, w = 20000) { const n = t.length, o = new Float32Array(n); let j = 0, s = 0, c = 0;
@@ -6734,27 +6248,10 @@ async function vsLastData() {
   return m;
 }
 /* 1.9: beim Start Berichte nachholen, solange die Daten noch im Gerätespeicher liegen */
-/* 3.1.2.2: Schutz gegen eine Absturzschleife. Beendet das Nachholen die Seite (Speicher), startete es bisher bei jedem Laden neu.
-   Vor dem Rechnen steht ein Vermerk in localStorage, danach wird er gelöscht. Steht er beim nächsten Laden noch da, oder steht im Protokoll
-   seit Beginn der Phase ein „Bericht nachgeholt“ ohne spätere „Dauer des Abschlusses“, holt die Seite nicht mehr von selbst nach. */
-var vsCatchBlocked = null;
-function vsCatchKey() { return VS ? (VS.pend ? "p" + VS.pend.a : "l" + VS.phaseStart) : ""; }
-async function vsCatchCrashed() {
-  try { const m = JSON.parse(localStorage.getItem("vs_catch_try") || "null"); if (m && m.k === vsCatchKey()) return "Vermerk"; } catch (e) {}
-  try { const a = VS.pend ? VS.pend.a : VS.phaseStart, L = (await readKind("log", a - 60000, Date.now() + 60000)).sort((x, y) => x.start - y.start);
-    let off = false; for (const r of L) { const n = String(r.name || ""); if (/^Bericht nachgeholt/.test(n)) off = true; else if (/^Dauer des Abschlusses/.test(n)) off = false; }
-    if (off) return "Protokoll"; } catch (e) {}
-  return null;
-}
-function vsCatchMark(on) { try { if (on) localStorage.setItem("vs_catch_try", JSON.stringify({ k: vsCatchKey(), t: Date.now() })); else localStorage.removeItem("vs_catch_try"); } catch (e) {} }
-async function vsCatchUp(force) {
+async function vsCatchUp() {
   if (!VS || !db || vsSw || vsRepBusy) return;
   const h = await vsRoot(false); if (!h) { vsCatchWait = true; return; } vsCatchWait = false;
-  if (!force) { const why = await vsCatchCrashed();
-    if (why) { if (vsCatchBlocked !== vsCatchKey()) { vsCatchBlocked = vsCatchKey(); addEntry({ typ: "Daten", name: `Bericht nachholen nicht von selbst gestartet: ein früherer Versuch hat die Seite beendet (${why}). Rohdaten bleiben im Gerätespeicher; ☰ „Alle Rohdaten exportieren“ oder „Bericht nachholen“.`, start: Date.now() }); }
-      try { $("savestatus").textContent = "Bericht fehlt: Das Nachholen hat beim letzten Mal die Seite beendet und startet nicht mehr von selbst. Unter ☰ bei „Daten als ZIP“: „Alle Rohdaten exportieren“ (für die Rechnung am Rechner) oder „Bericht nachholen“."; } catch (e) {}
-      return; } }
-  vsRepBusy = true; vsCatchMark(true);
+  vsRepBusy = true;
   try {
     if (VS.pend) { const p = VS.pend;
       if (Date.now() - p.b < 36 * 3600000) { addEntry({ typ: "Daten", name: `Bericht nachgeholt: ${p.night ? "Nacht" : "Tag"} ab ${hhmm(p.a)} Uhr (beim Schalter nicht fertig geworden)`, start: Date.now() });
@@ -6766,7 +6263,7 @@ async function vsCatchUp(force) {
         addEntry({ typ: "Daten", name: `Bericht nachgeholt: ${VS.phase} bis ${hhmm(last)} Uhr (Aufnahme ohne Bericht beendet)`, start: Date.now() });
         await vsFlush("Nachholen"); await vsReport(VS.phaseStart, last + 1000, vsNight(), vsDayParts(), VS.dayStart); } }
   } catch (e) { addEntry({ typ: "Fehler", name: "Bericht nachholen: " + (e.message || e), start: Date.now() }); }
-  finally { vsRepBusy = false; vsCatchMark(false); }
+  finally { vsRepBusy = false; }
 }
 
 /* ---------- Schalter Tag/Nacht ---------- */
@@ -6780,23 +6277,15 @@ async function vsSenseRestart() {
   if (!vWanted || !vDev || !vDev.gatt || !vDev.gatt.connected) return;
   for (const c of [[0x03, 0x02], [0x03, 0x05], [0x03, 0x01]]) { try { await vSend(c); } catch (e) {} }
   await vSdkOff();
-  vOrt = vsNight() ? ($("nort")?.value || "Fuß rechts") : $("vplace").value; vPlace = vsNight() ? vNachtPlace(vOrt) : vPlaceOf(vOrt);
+  vOrt = vsNight() ? ($("nort")?.value || "Fuß rechts") : $("vplace").value; vPlace = vsNight() ? "Fuß" : vPlaceOf(vOrt);
   vRec = idstamp(new Date()); vN = 0; vP = 0; vG = 0; vFrameSeen = false; vPpgSeen = false; vGSeen = false;
   /* 2.9: sauber trennen und frisch verbinden; nur umstellen ließ den Sense bei 0 Daten stehen */
   vReconn = true; try { vDev.gatt.disconnect(); } catch (e) {} await wait(1500); vReconn = false;
   try { await vAttach(); addEntry({ typ: "Sense", name: `Neu gestartet für ${VS.phase}: ${vPlace}, ${vRateNom} Hz`, start: Date.now(), session: vRec }); }
   catch (e) { addEntry({ typ: "Fehler", name: "Sense nach dem Schalter nicht neu gestartet: " + (e.message || e), start: Date.now() }); }
 }
-/* 4.1.0: Beginn der Phase nie älter als 36 h. Anlass: In Chrome stand noch eine Phase vom 23.11., Berichte vom 01.12. bekamen deren Namen und Ordner.
-   Neuer Beginn ist die erste Kartendatei der letzten 36 h, sonst jetzt. */
-async function vsPhaseFix() {
-  if (!VS || !VS.phaseStart) return false; const now = Date.now(), G = 36 * 3600000; if (now - VS.phaseStart <= G) return false;
-  let neu = now; try { const h = await ksRoot(); if (h) { const L = await ksList(h, now - G, now); for (const x of L) if (x.nt && x.nt.t0 >= now - G && x.nt.t0 < neu) neu = x.nt.t0; } } catch (e) {}
-  const alt = VS.phaseStart, night = VS.phase === "Nacht"; VS.phaseStart = neu; VS.dayStart = neu; VS.day = night ? vsTagOf(true, neu) : ymd(new Date(neu)); delete VS.rep; if (VS.pend && VS.pend.a < now - G) delete VS.pend; vsSave();
-  addEntry({ typ: "Daten", name: `Phase berichtigt: Beginn stand auf ${new Date(alt).toLocaleString("de-DE")} (älter als 36 h), jetzt ${new Date(neu).toLocaleString("de-DE")}; Ordner ${VS.day}`, start: now }); try { vsShow(); } catch (e) {} return true;
-}
 async function vsSwitch() {
-  vsInit(); window.vsSwFrom = VS.phase; window.vsSwT = Date.now(); vsSw = true; vsShow(); try { await vsPhaseFix(); } catch (e) {}
+  vsInit(); vsSw = true; vsShow();
   const wasNight = vsNight(), from = VS.phaseStart, dayParts = vsDayParts(), dayStart = VS.dayStart;
   try {
     if (wasNight) askWeight();
@@ -7174,7 +6663,7 @@ async function vsSesFinish() {
     const pid = pidVal() || "ohneID", P = `${pid}_${st12(s.start)}_${vsClean(s.name) || "Eigene"}_`;
     const z = await buildZip({ a: s.start, b: end + 1, nacht: vsNight(), kind: "Session", prefix: P });
     const h = await vsRoot(false), yr = String(new Date(s.start).getFullYear()), mb = (z.blob.size / 1e6).toFixed(1).replace(".", ",");
-    if (h) { const dir = await vsSub(h, [yr, "Sessions"]); VSPUT.neu = true; try { await vsPut(dir, z.name, z.blob); } finally { VSPUT.neu = false; }
+    if (h) { const dir = await vsSub(h, [yr, "Sessions"]); await vsPut(dir, z.name, z.blob);
       msg = `Session ${s.name} gespeichert: ${yr}/Sessions/${z.name} (${mb} MB, ${z.out.length} Dateien).`;
       addEntry({ typ: "Daten", name: `Session ${s.name} gespeichert: ${yr}/Sessions/${z.name} (${mb} MB)`, start: Date.now() }); }
     else { vsDownload(z.blob, z.name); msg = `Kein Speicherordner freigegeben: Session ${s.name} als ZIP in den Downloads.`; }
@@ -7228,7 +6717,7 @@ function vsGrantTap() {
 var vsDirOk; let vsGrantLast = 0;
 document.addEventListener("click", ev => { try { const bt = ev.target && ev.target.closest ? ev.target.closest("button") : null;
   if (bt && (bt.id === "vsord" || bt.id === "ordnew")) return; /* diese wählen den Ordner selbst */
-  if (bt && (/^(hrconnect|vconnect|rbconnect|oxconnect|o2connect|co2connect|bgconnect|ruconnect|tpget|tp2get)$/.test(bt.id) || bt.closest("#vmDev"))) return; /* 3.1.1: Bluetooth braucht den Tipp selbst (Punkt 75) */
+  if (bt && (/^(hrconnect|vconnect|rbconnect|oxconnect|bgconnect|ruconnect|tpget|tp2get)$/.test(bt.id) || bt.closest("#vmDev"))) return; /* 3.1.1: Bluetooth braucht den Tipp selbst (Punkt 75) */
   if (vsDirOk === true) { if (bt) vsRoot(true).catch(() => {}); return; }
   if (!bt && Date.now() - vsGrantLast < 120000) return; vsGrantLast = Date.now(); vsGrantTap(); } catch (e) {} }, true);
 function dirGrant() { $("vsord").click(); setTimeout(vsDirCheck, 1500); setTimeout(vsDirCheck, 5000); }
@@ -9097,7 +8586,7 @@ async function fRaw(A, B) {
   const rd = async k => { try { return await readKind(k, A - 5000, B + 5000); } catch (e) { return []; } };
   fstat("Lese Rohdaten …"); const RK = await readKinds(["ecg", "acc", "foot", "gyro", "rb", "beat", "ox"], A - 5000, B + 5000);
   const EC = RK.ecg, AC = RK.acc, FT = RK.foot.filter(c => (c.w || "Fuß") === "Fuß"), GY = RK.gyro, RB = RK.rb, BT = RK.beat;
-  let LG = []; try { LG = (await readKinds(["log"], A - 36 * 3600000, B + 3600000)).log.filter(r => r.start < B && (r.end || r.start) >= A); } catch (e) {}
+  let LG = []; try { LG = (await readKind("log")).filter(r => r.start < B && (r.end || r.start) >= A); } catch (e) {}
   if (!EC.length && !AC.length && !FT.length && !RB.length && !(RK.ox || []).length) return null;
   const offs = {}; [["a", AC], ["e", EC], ["f", FT.concat(GY)]].forEach(([k, arr]) => arr.forEach(c => { const o = c.t - c.us / 1000, kk = k + (c.s ?? ""); if (offs[kk] === undefined || o < offs[kk]) offs[kk] = o; }));
   const cut = (X, ch) => { if (!X) return null; const t = [], c = []; for (let j = 0; j < ch; j++) c.push([]); for (let i = 0; i < X.t.length; i++) if (X.t[i] >= A && X.t[i] < B) { t.push(X.t[i]); for (let j = 0; j < ch; j++) c[j].push(X.c[j][i]); } return t.length ? { t, c } : null; };
@@ -9282,7 +8771,7 @@ function fRawSheets(RO, A0, name, sh) {
 }
 async function fLiveSave(sh) {
   const A0 = sh.a, B1 = sh.b, d = new Date(A0), name = `${sh.label === "Aufnahme" ? "Aufnahme" : "Ausschnitt"}_${ymd(d)}_${fhms(A0)}_bis_${fhms(B1)}_live`;
-  const raw = await fRaw(A0, B1); if (!raw) throw new Error("keine Rohdaten für " + fhms(A0) + " bis " + fhms(B1) + " gefunden (Quelle " + (KS.last ? KS.last.quelle + ", " + KS.last.dateien + " Dateien, " + KS.last.ausKarte + " von der Karte, " + KS.last.ausPuffer + " aus dem Puffer" : "unbekannt") + ")");
+  const raw = await fRaw(A0, B1); if (!raw) throw new Error("keine Daten im Gerätespeicher");
   const RO = fRawObj(raw, A0);
   const O = { format: "Vitalspur-Ausschnitt", version: "2.8", name, notiz: sh.note || "", geraet: typeof devName === "function" ? devName() : "", erstellt: new Date().toISOString(),
     t0_epoch_ms: Math.round(A0), bild_von_ms: 0, bild_bis_ms: rt(B1 - A0), ende_ms: rt(B1 - A0),
@@ -9487,12 +8976,10 @@ function vmDevState(d) { const now = Date.now(), fresh = (t, s) => t && now - t 
     if (d === "gurt") { const st = rbBusy && !rbHas() ? "wait" : !rbHas() && !rbWanted ? "off" : rbLive.t.length && fresh(rbLive.t[rbLive.t.length - 1], 10) ? "ok" : "wait";
       if (st !== "ok") return st; try { const r = calLastEntry(), t = r ? (r.tm || r.start) : 0; if (cal.on || cal.pend || !r || !rbT0 || t < rbT0) return "nocal"; } catch (e) {} return st; } /* 3.1.2: gestrichelt bis kalibriert (Punkt 92) */
     if (d === "oxy") return !oxWanted ? "off" : fresh(oxLastT, 10) ? "ok" : "wait";
-    if (d === "o2") return !O2.wanted ? "off" : fresh(O2.last, 10) ? "ok" : "wait";
-    if (d === "co2") return !CO2.wanted ? "off" : fresh(CO2.last, 1500) ? "ok" : "wait";
     if (d === "uhr") return !bgWanted ? "off" : bgDev && bgDev.gatt && bgDev.gatt.connected ? "ok" : "wait";
     if (d === "temp") { const any = !!tpDev || !!tp2Dev || ruWanted; if (!any) return "off"; if (ruWanted && !fresh(ruLast, 120)) return "wait"; return "ok"; }
   } catch (e) {} return "off"; }
-const VM_DEV = { o2: ["o2connect", "o2status"], co2: ["co2connect", "co2status"], h10: ["hrconnect", "hrstatus"], sense: ["vconnect", "vstatus"], gurt: ["rbconnect", "rbstatus"], oxy: ["oxconnect", "oxstatus"], uhr: ["bgconnect", "bgstatus"], temp: [null, "tpstatus"] };
+const VM_DEV = { h10: ["hrconnect", "hrstatus"], sense: ["vconnect", "vstatus"], gurt: ["rbconnect", "rbstatus"], oxy: ["oxconnect", "oxstatus"], uhr: ["bgconnect", "bgstatus"], temp: [null, "tpstatus"] };
 function vmShowMenu(on, target, mode) { const m = document.getElementById("vmenu"), v = document.getElementById("vmain"); m.style.display = on ? "" : "none"; v.style.display = on ? "none" : "";
   vmSubMenu(on && mode === "ses" ? document.getElementById("sesbtn").closest("fieldset") : null); if (on && mode === "ses") { window.scrollTo(0, 0); document.body.classList.remove("vmq"); try { lvDraw(true); } catch (e) {} return; }
   document.body.classList.toggle("vmq", !on); try { lv.spanSet = true; lvDraw(true); } catch (e) {}
@@ -9504,7 +8991,7 @@ function vmTick() {
   { const on = typeof anyActive === "function" && anyActive(), lp = document.getElementById("vmLamp"); lp.textContent = on ? "●" : "✕"; lp.className = on ? "on" : "off"; } /* Punkt 79 */
   vmInfoShow(); vmFotoShow(); if (!(typeof anyActive === "function" && anyActive())) { try { lvDraw(true); } catch (e) {} }
   const M = $("master"), R = $("vmRec"), act = typeof anyActive === "function" && anyActive(); const mt = M.textContent || "Aufzeichnung"; R.textContent = /Wirklich|Klopfen|Atemz/.test(mt) ? mt : act ? "■ " + mt.split(" · ")[0] : "● " + mt.split(" · ")[0]; R.disabled = M.disabled; R.classList.toggle("on", act);
-  const P = $("vmPhase"); if (vsSw && window.vsSwFrom) { const vonN = window.vsSwFrom === "Nacht"; P.textContent = `${vonN ? "☾ → ☀" : "☀ → ☾"} Abschluss läuft … ${Math.round((Date.now() - window.vsSwT) / 1000)} s`; } else { P.textContent = (vsSw ? "Abschluss läuft …" : $("vsphase").textContent.replace(/\s*\(.*\)\s*$/, "")); P.textContent = (night ? "☾ " : "☀ ") + P.textContent; } /* 4.2.0: Punkt 112 */ P.classList.toggle("nightsw", night); P.classList.toggle("daysw", !night); /* 3.1.2: Punkt 97 */
+  const P = $("vmPhase"); P.textContent = (vsSw ? "Abschluss läuft …" : $("vsphase").textContent.replace(/\s*\(.*\)\s*$/, "")) ; P.textContent = (night ? "☾ " : "☀ ") + P.textContent; P.classList.toggle("nightsw", night); P.classList.toggle("daysw", !night); /* 3.1.2: Punkt 97 */
   { const Se = $("vmSes"); Se.disabled = false; /* 3.1.1: nie grau (Punkt 87) */
     if (VS && VS.ses) { const sec = Math.round((Date.now() - VS.ses.start) / 1000); Se.textContent = `■ ${VS.ses.name} ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`; }
     else Se.textContent = "Tätigkeit · Session" + (typeof vsActSel !== "undefined" && vsActSel ? `: ${vsActSel}` : ""); }
@@ -9563,18 +9050,6 @@ function vmAskSync(why, announce, grund) { const p = document.getElementById("vm
   document.getElementById("vmPop").style.display = "flex"; if (announce) say("Neu abgleichen?"); }
 /* Punkt 89: Auswahl beim Kalibrieren */
 function vmPopClose() { document.getElementById("vmPop").style.display = "none"; }
-/* 4.2.0: Tipp auf einen verbundenen Geräteknopf: Trennen, Einstellungen, Zurück. Nach dem Trennen ist der Knopf grau, der nächste Tipp verbindet neu (mit Auswahl). */
-const VM_STOP = { sense: "vstop", gurt: "rbstop", oxy: "oxstop", uhr: "bgstop", o2: "o2stop", co2: "co2stop" };
-function vmDevPop(d, name, st, stEl) { const p = document.getElementById("vmPopIn"); p.innerHTML = "";
-  const h = document.createElement("div"); h.className = "why"; h.textContent = `${name}: ${({ off: "aus", wait: "wartet auf Daten", ok: "läuft", nocal: "läuft, noch nicht abgeglichen" })[st] || st}`; p.appendChild(h);
-  const add = (txt, why, fn) => { const b = document.createElement("button"); b.textContent = txt; b.disabled = !!why; b.addEventListener("click", () => { vmPopClose(); fn(); }); p.appendChild(b); if (why) { const w = document.createElement("div"); w.className = "why"; w.textContent = why; p.appendChild(w); } };
-  const sid = VM_STOP[d], sb = sid && $(sid);
-  if (d === "temp") add("Thermometer im Menü trennen", null, () => vmShowMenu(true, stEl));
-  else if (d === "h10") add("Trennen", "Der H10 trägt die Aufzeichnung; Trennen beendet sie. Dafür den roten Knopf nehmen.", () => {});
-  else add("Trennen", sb && st !== "off" ? null : "nicht verbunden", () => { addEntry({ typ: "Hauptansicht", name: `${name} getrennt von Hand (Gerätemenü)`, start: Date.now() }); const war = sb.disabled; sb.disabled = false; sb.click(); if (war) sb.disabled = true; });
-  add("Einstellungen", null, () => vmShowMenu(true, stEl));
-  const z = document.createElement("button"); z.textContent = "Zurück"; z.addEventListener("click", vmPopClose); p.appendChild(z);
-  document.getElementById("vmPop").style.display = "flex"; }
 function vmCalPop() { const p = document.getElementById("vmPopIn"); p.innerHTML = "";
   const add = (txt, why, fn) => { const b = document.createElement("button"); b.textContent = txt; b.disabled = !!why; b.addEventListener("click", () => { vmPopClose(); fn(); }); p.appendChild(b); if (why) { const w = document.createElement("div"); w.className = "why"; w.textContent = why; p.appendChild(w); } };
   let whyA = null; try { if (!rbHas()) whyA = "Atem nicht verbunden"; else if (cal.on || cal.pend) whyA = "Kalibrierung läuft schon"; else if ($("lvcal").disabled) whyA = ($("lvcalst").textContent || "gerade nicht möglich"); } catch (e) { whyA = "gerade nicht möglich"; }
@@ -9597,7 +9072,7 @@ function vmInit() {
     const geht = st === "off" && cb && $(cb) && !$(cb).disabled; /* 3.1.1: jeder Tipp ins Protokoll (Punkt 77) */
     try { addEntry({ typ: "Hauptansicht", name: `Tipp ${b.textContent.replace("●", "").trim()}: Zustand ${({ off: "aus", wait: "wartet", ok: "läuft", nocal: "läuft, ohne Klopfabgleich" })[st] || st} → ${geht ? "Verbinden" : st === "off" && cb && $(cb) && $(cb).disabled ? "Knopf gesperrt, Menü" : "Menü"}`, start: Date.now() }); } catch (e) {}
     if (geht) { $(cb).click(); return; } /* requestDevice im selben Tipp */
-    vmDevPop(d, b.textContent.replace("●", "").trim(), st, stEl); })); /* 4.2.0: kleines Menü statt der ganzen Seite */
+    vmShowMenu(true, stEl); }));
   $("vmMenu").addEventListener("click", () => vmShowMenu(true)); $("vmCfg").addEventListener("click", () => vmShowMenu(true, "vsphase")); $("vmBack").addEventListener("click", () => vmShowMenu(false));
   $("vmBack2").addEventListener("click", () => vmShowMenu(false));
   $("sesSync").addEventListener("click", () => { if (!hrWanted || !vWanted) { vmFlash("Für den Klopfabgleich H10 und Sense verbinden"); return; } addEntry({ typ: "Abgleich", name: "Klopfabgleich von Hand angefordert (Untermenü Session)", start: Date.now() }); syncOpen("von Hand", true); });
