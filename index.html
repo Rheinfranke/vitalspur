@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vitalspur 4.4.0</title>
+<title>Vitalspur 4.5.0</title>
 <style>
   body { font-family: system-ui, sans-serif; max-width: 680px; margin: 1.5rem auto; padding: 0 1rem; color: #222; background: #fafaf7; line-height: 1.5; }
   h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.2rem; }
@@ -176,7 +176,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="recbar" class="off">● Aufzeichnung gestoppt</div>
 <div id="dirwarn">Speicherordner nicht freigegeben. Die Daten bleiben im Gerätespeicher, bis der Ordner wieder freigegeben ist.<br><button id="dirbtn">Ordner freigeben</button></div>
 <div id="vmain" class="day">
-  <div id="vmHead"><b id="vmTitle">Vitalspur 4.4.0</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
+  <div id="vmHead"><b id="vmTitle">Vitalspur 4.5.0</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
   <div id="kswarn"><b>Kartenspeicher</b> <span id="kswarnTxt"></span><br><button id="ksbtn">Ordner freigeben und nachschreiben</button></div>
   <div id="ksLine" class="ok">Karte: bereit</div>
   <div id="vmDev"><button data-d="h10"><i>●</i>H10</button><button data-d="sense"><i>●</i>Sense</button><button data-d="gurt"><i>●</i>Atem</button><button data-d="oxy"><i>●</i>Oxy</button><button data-d="uhr"><i>●</i>Uhr</button><button data-d="temp"><i>●</i>Temp</button><button data-d="o2"><i>●</i>O2Ring</button><button data-d="co2"><i>●</i>CO₂</button></div>
@@ -191,7 +191,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="vmPop"><div id="vmPopIn"></div></div>
 <div id="vmenu" style="display:none">
 <button id="vmBack">◀ Zur Hauptansicht</button>
-<h1>Vitalspur 4.4.0</h1>
+<h1>Vitalspur 4.5.0</h1>
 <div id="verbanner"></div>
 <div class="hint">Herz, Atmung, Bewegung, Klang und Musik mit derselben Uhr, für Tag und Nacht. Die App schreibt alle 5 Minuten in den Speicherordner.</div>
 
@@ -199,7 +199,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <fieldset>
   <legend>Markeruhr (Bangle.js 2)</legend>
   <div class="hint">Ein Druck auf den Knopf der Uhr setzt einen Marker mit genauer Zeit, danach 10 s Auswahl auf dem Bildschirm. Vorher App Loader oder Espruino IDE trennen, die Uhr kann nur mit einem Gerät verbunden sein.</div>
-  <button id="bgconnect">Uhr verbinden</button> <button id="bgstop" disabled>Uhr trennen</button>
+  <button id="bgconnect">Uhr verbinden</button> <button id="bgstop" disabled>Uhr trennen</button> <button id="stoeend">Offene Störung beenden</button>
   <label>Eigene Ereignisse auf der Uhr (durch Komma getrennt): <input id="bgfelder" type="text" style="width:100%" placeholder="zum Beispiel Kaffee, Telefonat, Treppe"></label>
   <label>Licht der Uhr: <select id="bglicht"><option value="0">aus</option><option value="0.1">schwach</option><option value="0.4">mittel</option><option value="1">hell</option></select></label>
   <div id="bgstatus" class="stat"></div>
@@ -516,7 +516,8 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
   <button id="fsend2" title="Alle neuen Ausschnitte der letzten 10 Tage in eine ZIP">Ausschnitte senden</button> <button class="main" id="saveall">Aktuellen Abschnitt als ZIP (ohne Rohdaten)</button> <button id="ordnew">Speicherordner wählen</button>
   <div id="diagmsg"></div>
   <button id="diagbtn" title="Version, letzte Fehler, Rechenzeiten und Speicherstand in eine kleine Datei (Ordner Diagnose)">Diagnose</button>
-  <button id="rohall" title="Alle Rohdaten aus dem Gerätespeicher (rund 36 h) Stunde für Stunde als einzelne Dateien in den Ordner des heutigen Tages, Unterordner RohAlles; ohne Speicherordner je Stunde eine ZIP in die Downloads. Für die Rechnung am Rechner. Seit 4.3 liest der Export aus dem Spiegel und braucht für eine Nacht einige Minuten; Vitalspur dabei offen lassen.">Alle Rohdaten exportieren</button>
+  <button id="rohall" title="Alle Rohdaten aus dem Gerätespeicher (rund 36 h), je Stunde und Art eine Datei. Sie liegen im Ordner des Tages, an dem sie aufgenommen wurden, Unterordner RohAlles und Art. Was schon fertig gespeichert ist, wird ausgelassen; Marker und Herzschläge werden immer neu geschrieben. Ohne Speicherordner je Stunde eine ZIP in die Downloads. Vitalspur dabei offen lassen.">Alle Rohdaten exportieren</button>
+  <button id="rohneu" title="Rohdaten noch einmal vollständig in einen eigenen Ordner schreiben (Tag von heute, RohAlles, Neu_Datum-Uhrzeit)">Neu exportieren</button> <select id="rohneuw" title="Zeitraum für Neu exportieren"><option value="alles">alles</option><option value="heute">nur heute</option><option value="nacht">nur letzte Nacht</option></select>
   <button id="catchgo" title="Fehlenden Bericht jetzt nachholen (läuft sonst von selbst, außer ein früherer Versuch hat die Seite beendet)">Bericht nachholen</button>
   <button id="rohbew" title="Rohwerte von Fuß (Sense), Drehrate und Brust (H10) aus dem Gerätespeicher (rund 36 h) als gepackte Datei in den Tagesordner, Unterordner RohBewegung">Rohdaten Bewegung exportieren</button>
   <button id="rohekg" title="Ganzes EKG aus dem Gerätespeicher (rund 36 h) als gepackte Datei in den Tagesordner, Unterordner RohEKG">Roh-EKG exportieren</button>
@@ -737,11 +738,11 @@ setTimeout(() => { blkCatch(); }, 25000);
 /* Blöcke prüfen: der letzte Datensatz jedes Blocks muss noch mit derselben Zeit im Gerätespeicher stehen */
 function blkCheck(list) { return new Promise(res => { if (!list.length) return res([]); try { const st = db.transaction("rec").objectStore("rec"), out = new Array(list.length); let left = list.length;
       list.forEach((x, i) => { const r = st.get(x.k1); r.onsuccess = () => { const v = r.result; if (!v) out[i] = 0; else { const t = recTime(v.k, v.d); out[i] = v.k === x.sk && (t === x.st || (x.st === null && !Number.isFinite(t))) ? 1 : -1; } if (!--left) res(out); }; r.onerror = () => { out[i] = 0; if (!--left) res(out); }; }); } catch (e) { res(list.map(() => 0)); } }); }
-async function readKindsIdb(kinds, a, b) {
+async function readKindsIdb(kinds, a, b, L) {
   const T = performance.now(), out = {}; kinds.forEach(k => out[k] = []); const set = new Set(kinds), M = 600000, S = { bloecke: 0, ausBlock: 0, ausSpeicher: 0, ms: 0 };
-  let over = 0, stop = false;
+  let over = 0, stop = false, nD = 0;
   const take = (k, d, t) => { if (t > b + M) { if (++over > 3000) { stop = true; return false; } } else over = 0; if (set.has(k) && t >= a && t < b) out[k].push(d); return true; };
-  const fromDb = (key, k, d) => take(k, d, recTime(k, d));
+  const fromDb = (key, k, d) => { if (L && ++nD % 2000 === 0) laufTick(L); return take(k, d, recTime(k, d)); };
   const k0 = await vsKeyAtTime(a - M); let pos = k0 == null ? -Infinity : k0 - 0.5;
   let list = [];
   if (BLK.on && !BLK.bypass) { try { const idx = await blkLoad(); /* Blöcke mit Daten, die älter als 35 Stunden sind, können im Gerätespeicher schon teilweise gelöscht sein: dort gilt der Gerätespeicher */
@@ -756,7 +757,7 @@ async function readKindsIdb(kinds, a, b) {
     let R = null; try { R = blkDec(await (await (await dir.getFileHandle(x.f)).getFile()).arrayBuffer(), want); if (R.length !== x.n) R = null; } catch (e) { R = null; }
     if (!R) { S.ausSpeicher += await idbScan(pos, x.k1, fromDb); pos = x.k1; continue; }
     for (let i = 0; i < R.length; i++) { const r = R[i]; if (r[0] <= pos) continue; if (take(r[1], r[2], r[3]) === false) break; S.ausBlock++; }
-    S.bloecke++; pos = x.k1; }
+    S.bloecke++; pos = x.k1; laufTick(L); }
   if (!stop) S.ausSpeicher += await idbScan(pos, Infinity, fromDb);
   S.ms = Math.round(performance.now() - T); BLK.last = S; try { VSD.lesen.push(S); } catch (e) {}
   return out;
@@ -966,7 +967,7 @@ async function ksRead(kinds, a, b, S) {
   KS.ohne = true; try { const r0 = await ksRead0(kinds, a, b, S, h, false); if (r0 && S) S.ohneFreigabe = true; return r0; } catch (e) { return null; } finally { KS.ohne = false; }
 }
 async function ksRead0(kinds, a, b, S, h, frei) {
-  const L = await ksList(h, a, b, !frei); if (!L.length) return null;
+  const LF = S && S.lauf; const L = await ksList(h, a, b, !frei); laufTick(LF); if (!L.length) return null;
   const set = new Set(kinds), out = {}; kinds.forEach(k => out[k] = []); let first = Infinity, bad = 0; const want = (k, t) => set.has(k) && t >= a && t < b;
   const wLog = set.has("log"), wRoh = kinds.some(k => k !== "log"), seen = new Set(), mine = "_" + KS.run + "_", M = 600000;
   for (const x of L) if (x.nt && x.nt.t0 < first) first = x.nt.t0;
@@ -982,13 +983,13 @@ async function ksRead0(kinds, a, b, S, h, frei) {
       if (S) { S.karteN = (S.karteN || 0) + 1; S.karteMs = (S.karteMs || 0) + performance.now() - tK; }
       hd = ksHead(buf); if (!hd || buf.byteLength !== 48 + hd.len || ksCrc(new Uint8Array(buf, 48)) !== hd.crc) { bad++; continue; }
       if (x.nt && x.nt.t0 > Date.now() - SP.keep + 3600000) await spPut(x.day, x.hr, x.n, buf); }
-    const R = blkDec(buf.slice(48), want); S.dateien++;
+    const R = blkDec(buf.slice(48), want); S.dateien++; laufTick(LF);
     const my = x.n.includes(mine); for (const r of R) { if (my) seen.add(r[0]); if (r[2] === null || !want(r[1], r[3])) continue; out[r[1]].push(r[2]); S.ausKarte++; } }
   if (bad) { S.defekt = bad; try { addEntry({ typ: "Fehler", name: `Kartenspeicher: ${bad} Dateien beschädigt oder unlesbar, übersprungen`, start: Date.now() }); } catch (e) {} }
   if (!Number.isFinite(first)) return null;
   if (!frei) { /* ohne Freigabe: alles nach der letzten Kartendatei steht im Gerätespeicher (wie beim Nachtragen nach dem Neuladen) */
     let last = -Infinity; for (const x of L.slice(-40)) { const hd = await ksHd(x); if (!hd) throw new Error("ohne Freigabe"); if (hd.t1 > last) last = hd.t1; }
-    if (b > last) { await flush(); const o = await readKindsIdb(kinds, Math.max(a, last + 0.001), b); for (const k of kinds) { for (const d of o[k]) out[k].push(d); S.ausBrowser += o[k].length; } }
+    if (b > last) { await flush(); const o = await readKindsIdb(kinds, Math.max(a, last + 0.001), b, LF); for (const k of kinds) { for (const d of o[k]) out[k].push(d); S.ausBrowser += o[k].length; } }
     return { out, first }; }
   /* was noch nicht auf der Karte ist (Puffer), dazunehmen */
   const live = [...KS.pend.map(p => p.rows || []), KS.buf].flat(); for (const r of live) { if (seen.has(r[0])) continue; const t = recTime(r[1], r[2]); if (want(r[1], t)) { out[r[1]].push(r[2]); S.ausPuffer++; } }
@@ -997,16 +998,17 @@ async function ksRead0(kinds, a, b, S, h, frei) {
 /* Protokoll aus dem Browserspeicher über den Index der Datenart (liest nur die Protokollzeilen, nicht alle Rohdaten) */
 function ksIdbLog(a, b) { return new Promise(res => { const out = []; if (!db) { res(out); return; }
   try { const rq = db.transaction("rec").objectStore("rec").index("k").openCursor(IDBKeyRange.only("log")); rq.onsuccess = () => { const c = rq.result; if (!c) { res(out); return; } const d = c.value && c.value.d; if (d && d.start >= a && d.start < b) out.push(d); c.continue(); }; rq.onerror = () => res(out); } catch (e) { res(out); } }); }
-async function readKinds(kinds, a, b) {
-  const T = performance.now(), S = { quelle: "Karte", dateien: 0, ausKarte: 0, ausPuffer: 0, ausBrowser: 0, ms: 0 };
-  let K = null; try { K = await ksRead(kinds, a, b, S); } catch (e) { K = null; try { addEntry({ typ: "Fehler", name: "Lesen von der Karte: " + ((e && e.message) || e) + ", lese aus dem Browserspeicher", start: Date.now() }); } catch (x) {} }
-  if (!K) { S.quelle = "Browser"; const o = kinds.length === 1 && kinds[0] === "log" ? { log: await ksIdbLog(a, b) } : await readKindsIdb(kinds, a, b); /* ohne Karte: was nur im Puffer liegt, steht auch im Browserspeicher */ S.ms = Math.round(performance.now() - T); KS.last = S; try { VSD.lesen.push(S); } catch (e) {} return o; }
+async function readKinds(kinds, a, b, L) {
+  const T = performance.now(), S = { lauf: L || null, quelle: "Karte", dateien: 0, ausKarte: 0, ausPuffer: 0, ausBrowser: 0, ms: 0 };
+  laufTick(L); let K = null; try { K = await ksRead(kinds, a, b, S); } catch (e) { K = null; try { addEntry({ typ: "Fehler", name: "Lesen von der Karte: " + ((e && e.message) || e) + ", lese aus dem Browserspeicher", start: Date.now() }); } catch (x) {} }
+  if (!K) { S.quelle = "Browser"; const o = kinds.length === 1 && kinds[0] === "log" ? { log: await ksIdbLog(a, b) } : await readKindsIdb(kinds, a, b, L); /* ohne Karte: was nur im Puffer liegt, steht auch im Browserspeicher */ S.ms = Math.round(performance.now() - T); KS.last = S; try { VSD.lesen.push(S); } catch (e) {} return o; }
   const out = K.out;
   if (a < K.first - 1000) { /* Teil vor der ersten Kartendatei: Browserspeicher; das Protokoll von dort wird je Sitzung nur einmal gelesen */
     let o; const nurLog = kinds.length === 1 && kinds[0] === "log";
     if (nurLog) { if (!KS.altLog || KS.altLog.first !== K.first) KS.altLog = { first: K.first, L: await ksIdbLog(K.first - 48 * 3600000, K.first) }; o = { log: KS.altLog.L.filter(r => { const t = recTime("log", r); return t >= a && t < Math.min(b, K.first); }) }; }
-    else o = await readKindsIdb(kinds, a, Math.min(b, K.first));
+    else o = await readKindsIdb(kinds, a, Math.min(b, K.first), L);
     for (const k of kinds) { S.ausBrowser += o[k].length; out[k] = o[k].concat(out[k]); } S.quelle = "Karte und Browser"; }
+  laufTick(L);
   S.ms = Math.round(performance.now() - T); KS.last = S; try { VSD.lesen.push(S); } catch (e) {}
   return out;
 }
@@ -1048,22 +1050,23 @@ async function o2Attach() {
       if (leer > 40) { addEntry({ typ: "Fehler", name: "O2Ring: 10 s keine gültige Antwort, verbinde neu", start: Date.now() }); try { dev.gatt.disconnect(); } catch (e) {} break; }
       const rest = 250 - (performance.now() - t); if (rest > 0) await wait(rest); } })();
 }
+function o2Hoer(d) { d.addEventListener("gattserverdisconnected", () => { if (!O2.wanted || O2.dev !== d) return; addEntry({ typ: "O2Ring", name: "Verbindung verloren", start: Date.now() }); o2Retry(); }); }
 async function o2Connect() {
   if (O2.busy) return; O2.busy = true;
   try { addEntry({ typ: "O2Ring", name: "Verbinden getippt", start: Date.now() });
     O2.dev = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "O2" }], optionalServices: [O2.S] }); O2.wanted = true;
-    O2.dev.addEventListener("gattserverdisconnected", () => { if (!O2.wanted) return; addEntry({ typ: "O2Ring", name: "Verbindung verloren", start: Date.now() }); o2Retry(); });
+    o2Hoer(O2.dev);
     await o2Attach(); $("o2stop").disabled = false; }
   catch (e) { addEntry({ typ: "Fehler", name: "O2Ring: " + ((e && e.message) || e), start: Date.now() }); o2Status("Fehler: " + ((e && e.message) || e)); if (O2.wanted) o2Retry(); }
   finally { O2.busy = false; }
 }
 function o2Retry() { if (!O2.wanted || O2.rt) return; const pause = Math.min(60000, 5000 * Math.pow(1.5, O2.tries++));
-  O2.rt = setTimeout(async () => { O2.rt = 0; if (btrOn()) { o2Retry(); return; } if (!O2.wanted || (O2.dev.gatt && O2.dev.gatt.connected)) return; try { await o2Attach(); addEntry({ typ: "O2Ring", name: `Wieder verbunden (Versuch ${O2.tries}, von selbst)`, start: Date.now() }); } catch (e) { o2Retry(); } }, pause); }
+  O2.rt = setTimeout(async () => { O2.rt = 0; if (btrOn()) { o2Retry(); return; } if (!O2.wanted || (O2.dev.gatt && O2.dev.gatt.connected)) return; try { await o2Attach(); addEntry({ typ: "O2Ring", name: `Wieder verbunden (Versuch ${O2.tries}, von selbst)`, start: Date.now() }); } catch (e) { if (!btrOn()) await btFrisch("O2Ring", O2.dev, O2.tries, d => { O2.dev = d; o2Hoer(d); }, "O2Ring"); o2Retry(); } }, pause); }
 function o2Stop() { O2.wanted = false; try { O2.dev && O2.dev.gatt.disconnect(); } catch (e) {} $("o2stop").disabled = true; addEntry({ typ: "O2Ring", name: `Getrennt von Hand nach ${O2.n} Antworten`, start: Date.now() }); o2Status("getrennt"); }
 setInterval(() => { if (!O2.wanted) return; const alt = Math.round((Date.now() - O2.last) / 1000), r = O2.val;
   o2Status(O2.last && alt < 10 && r ? `O2Ring läuft · SpO₂ ${r.se === 0 || r.sp ? r.sp : "–"} % · Puls ${r.pr || "–"} · PI ${r.pi.toFixed(1).replace(".", ",")} % · ${O2.n} Antworten` : `O2Ring: keine Daten seit ${O2.last ? alt + " s" : "dem Verbinden"}`); }, 1000);
 
-const CO2 = { CID: 0x0969, dev: null, wanted: false, last: 0, lastPut: 0, z: null, val: null, n: 0 };
+const CO2 = { CID: 0x0969, dev: null, wanted: false, seit: 0 /* 4.5.0: Beginn des Mithörens, Bezug bis zum ersten Paket */, last: 0, lastPut: 0, z: null, val: null, n: 0 };
 /* Herstellerdaten 0x0969 (16 Byte): 0–5 Adresse, 6 Zähler, 7 Akku, 8 untere 4 Bit Zehntelgrad, 9 Bit 7 Vorzeichen (gesetzt = plus) und Grad, 10 Feuchte, 13–14 CO2 (hohes Byte zuerst) */
 function co2Parse(b) { if (!b || b.length < 15) return null; const co2 = (b[13] << 8) | b[14], grad = (b[9] & 0x7f) + (b[8] & 0x0f) / 10; if (co2 < 100 || co2 > 20000) return null;
   return { mac: [...b.slice(0, 6)].map(x => x.toString(16).padStart(2, "0").toUpperCase()).join(":"), z: b[6], bat: b[7] & 0x7f, temp: (b[9] & 0x80) ? grad : -grad, hum: b[10] & 0x7f, co2 }; }
@@ -1074,15 +1077,16 @@ async function co2Connect() {
     let dev; try { dev = await navigator.bluetooth.requestDevice({ filters: [{ manufacturerData: [{ companyIdentifier: CO2.CID }] }], optionalManufacturerData: [CO2.CID] }); }
     catch (e) { if (e && e.name === "TypeError") dev = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalManufacturerData: [CO2.CID] }); else throw e; }
     if (!("watchAdvertisements" in dev)) throw new Error("Dieser Browser gibt keine Werbepakete heraus. In Chrome unter chrome://flags „Experimental Web Platform features“ einschalten");
-    CO2.dev = dev; CO2.wanted = true;
+    CO2.dev = dev; CO2.wanted = true; CO2.seit = Date.now(); CO2.last = 0; CO2.val = null; /* 4.5.0 (A5): die Zählung beginnt mit dem Verbinden */
     if (!dev.__vsCo2) { dev.__vsCo2 = true; dev.addEventListener("advertisementreceived", co2Adv); }
     CO2.mac = null; CO2.rwLeer = 0; await co2Watch(dev); $("co2stop").disabled = false;
     addEntry({ typ: "CO2", name: "Höre auf die Werbepakete von " + (dev.name || "SwitchBot"), start: Date.now() }); }
   catch (e) { addEntry({ typ: "Fehler", name: "CO2-Messgerät: " + ((e && e.message) || e), start: Date.now() }); co2Status("Fehler: " + ((e && e.message) || e)); }
 }
+const co2Bezug = () => Math.max(CO2.last || 0, CO2.seit || 0) || Date.now();
 /* 4.4.0: Werbepaket des CO₂-Messgeräts (vorher namenlos in co2Connect; jetzt eigene Funktion, damit sie nur einmal je Geräteobjekt angehängt wird) */
 function co2Adv(ev) { const dv = ev.manufacturerData && ev.manufacturerData.get(CO2.CID); if (!dv) return; const r = co2Parse(new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength)); if (!r) return;
-      const now = Date.now(); if (CO2.rwLeer) { addEntry({ typ: "CO2", name: `Wieder Pakete nach ${Math.round((now - CO2.last) / 1000)} s (${CO2.rwLeer} Mal neu mitgehört)`, start: now }); CO2.rwLeer = 0; } CO2.last = now; CO2.val = r; if (!CO2.mac) { CO2.mac = r.mac; addEntry({ typ: "CO2", name: "Gerät " + r.mac, start: now }); }
+      const now = Date.now(); if (CO2.rwLeer) { addEntry({ typ: "CO2", name: `${CO2.last ? "Wieder Pakete" : "Erstes Paket"} nach ${Math.round((now - co2Bezug()) / 1000)} s (${CO2.rwLeer} Mal neu mitgehört)`, start: now }); CO2.rwLeer = 0; } CO2.last = now; CO2.val = r; if (!CO2.mac) { CO2.mac = r.mac; addEntry({ typ: "CO2", name: "Gerät " + r.mac, start: now }); }
       if (r.z !== CO2.z || now - CO2.lastPut > 60000) { CO2.z = r.z; CO2.lastPut = now; CO2.n++; put("co2", { t: now, co2: r.co2, temp: r.temp, hum: r.hum, bat: r.bat, z: r.z, mac: r.mac }); } }
 /* 4.4.0: Mithören mit eigenem Abbruchsignal. Anlass: Nacht 9./10.12.2026. Nach dem Verlassen der Reichweite kam die ganze Nacht kein Paket mehr an, trotz über 200 Mal „neu mitgehört“ und
    fünfmal Verbinden von Hand. Vermutung: Chrome führt das Gerät weiter als „hört mit“, ein neues watchAdvertisements() bleibt dann ohne Wirkung; die bisher benutzte Methode
@@ -1094,19 +1098,19 @@ async function co2Watch(dev) {
 }
 /* 4.2.1: Chrome hört nach Bildschirm aus oder Hintergrund auf, Werbepakete durchzureichen. Kommt 3 min nichts, wird neu mitgehört (ohne Auswahl), höchstens alle 2 min, und sofort bei der Rückkehr der Seite.
    4.4.0: abbrechen, kurz warten, frisch starten; jedes dritte Mal ohne Erfolg ein frisches Geräteobjekt vom Browser holen (getDevices). Zeilen im Protokoll nur für die ersten drei Versuche einer Lücke und dann jeden 15. */
-async function co2Rewatch(alt, sofort) { if (!CO2.wanted || !CO2.dev || CO2.rw) return; const now = Date.now(); if (!sofort && (alt < 180 || now - (CO2.rwT || 0) < 120000)) return; if (sofort && now - CO2.last < 60000) return;
+async function co2Rewatch(alt, sofort) { if (!CO2.wanted || !CO2.dev || CO2.rw) return; const now = Date.now(); if (!sofort && (alt < 180 || now - (CO2.rwT || 0) < 120000)) return; if (sofort && now - co2Bezug() < 60000) return;
   CO2.rw = true; CO2.rwT = now; CO2.rwN = (CO2.rwN || 0) + 1; CO2.rwLeer = (CO2.rwLeer || 0) + 1; const zeile = CO2.rwLeer <= 3 || CO2.rwLeer % 15 === 0; let wie = "Mithören abgebrochen und frisch gestartet";
   try { try { if (CO2.ac) CO2.ac.abort(); } catch (e) {} await wait(500);
     if (CO2.rwLeer % 3 === 0 && navigator.bluetooth && navigator.bluetooth.getDevices) { try { const L = await navigator.bluetooth.getDevices(), d = L.find(x => x.id === CO2.dev.id);
         if (d && d !== CO2.dev) { if (!d.__vsCo2) { d.__vsCo2 = true; d.addEventListener("advertisementreceived", co2Adv); } CO2.dev = d; wie = "frisches Geräteobjekt vom Browser geholt, Mithören gestartet"; } } catch (e) {} }
     await co2Watch(CO2.dev);
-    if (zeile) addEntry({ typ: "CO2", name: `Neu mitgehört (${CO2.rwN}. Mal, ${Math.round((now - CO2.last) / 1000)} s ohne Paket): ${wie}` + (CO2.rwLeer === 3 ? "; weitere Versuche alle 2 min, Zeile nur noch bei jedem 15." : ""), start: now }); }
+    if (zeile) addEntry({ typ: "CO2", name: `Neu mitgehört (${CO2.rwN}. Mal, ${Math.round((now - co2Bezug()) / 1000)} s ohne Paket): ${wie}` + (CO2.rwLeer === 3 ? "; weitere Versuche alle 2 min, Zeile nur noch bei jedem 15." : ""), start: now }); }
   catch (e) { if (zeile) addEntry({ typ: "Fehler", name: "CO2-Messgerät, neu mithören: " + ((e && e.message) || e), start: now }); } finally { CO2.rw = false; } }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") co2Rewatch(0, true); });
 function co2Stop() { CO2.wanted = false; try { if (CO2.ac) CO2.ac.abort(); CO2.ac = null; } catch (e) {} $("co2stop").disabled = true; addEntry({ typ: "CO2", name: "Mithören beendet", start: Date.now() }); co2Status("aus"); }
-setInterval(() => { if (!CO2.wanted) return; const r = CO2.val, alt = Math.round((Date.now() - CO2.last) / 1000);
+setInterval(() => { if (!CO2.wanted) return; const r = CO2.val, alt = Math.round((Date.now() - co2Bezug()) / 1000);
   co2Rewatch(alt);
-  co2Status(r ? `${r.mac} · CO₂ ${r.co2} ppm · ${String(r.temp.toFixed(1)).replace(".", ",")} °C · ${r.hum} % Feuchte · Akku ${r.bat} % · letztes Paket vor ${alt} s · ${CO2.n} Werte gespeichert` : "wartet auf das erste Werbepaket (Gerät in Reichweite?)"); }, 1000);
+  co2Status(r ? `${r.mac} · CO₂ ${r.co2} ppm · ${String(r.temp.toFixed(1)).replace(".", ",")} °C · ${r.hum} % Feuchte · Akku ${r.bat} % · letztes Paket vor ${alt} s · ${CO2.n} Werte gespeichert` : `wartet auf das erste Werbepaket (seit ${alt} s, Gerät in Reichweite?)`); }, 1000);
 document.getElementById("o2connect").addEventListener("click", () => o2Connect()); document.getElementById("o2stop").addEventListener("click", o2Stop);
 document.getElementById("co2connect").addEventListener("click", () => co2Connect()); document.getElementById("co2stop").addEventListener("click", co2Stop);
 
@@ -1173,7 +1177,9 @@ function addEntry(r) { if (!r.session) r.session = sessionId || hrRec || vRec ||
 /* ================= Wachhalten ================= */
 let wakeLock = null, wlPending = null;
 setInterval(() => { const el = $("miclive"); if (el) el.style.display = micOn ? "" : "none"; }, 500); /* 1.8 */
-function needAwake() { return running || hrWanted || micOn || !!breath || vWanted || (typeof wkArmed === "function" && wkArmed()); }
+function needAwake() { return laufAktiv() /* 4.5.0 (A2) */ || running || hrWanted || micOn || !!breath || vWanted || (typeof wkArmed === "function" && wkArmed()); }
+/* 4.5.0 (A2): nach dem Abschluss darf der Bildschirm wieder ausgehen */
+function wlFrei() { if (needAwake()) return; try { if (wakeLock && !wakeLock.released) wakeLock.release(); } catch (e) {} }
 async function keepAwake() {
   keepTone();
   if (wakeLock && !wakeLock.released) return;
@@ -1658,6 +1664,14 @@ $("hrconnect").addEventListener("click", async () => {
     hrStatus("Verbunden mit " + (hrDev.name || "Gurt") + ". Warte auf Herzschläge …");
   } catch (e) { hrStatus("Verbindung nicht möglich: " + (e && e.message ? e.message : e)); }
 });
+/* ===== 4.5.0 (A3): nach je fünf Fehlversuchen ein Gerät ganz trennen, 10 s warten, frisch beginnen (wenn möglich mit einem frischen Geräteobjekt). Gilt in jeder Wiederholschleife. ===== */
+async function btFrisch(name, dev, fehl, setz, typ) {
+  if (!dev || fehl < 5 || fehl % 5) return false;
+  try { dev.gatt.disconnect(); } catch (e) {}
+  if (fehl === 5 || fehl % 50 === 0) addEntry({ typ: typ || "Bluetooth", name: `${name}: ${fehl} Fehlversuche, ganz getrennt, 10 s Pause, dann frisch`, start: Date.now() });
+  await wait(10000);
+  try { if (setz && navigator.bluetooth && navigator.bluetooth.getDevices) { const d = (await navigator.bluetooth.getDevices()).find(x => x.id === dev.id); if (d && d !== dev) setz(d); } } catch (e) {}
+  return true; }
 let reconnecting = false;
 async function onGattLost() {
       if (!hrWanted || reconnecting || btrOn()) return;
@@ -1668,7 +1682,8 @@ async function onGattLost() {
       for (let i = 0; i < (typeof hrWd !== "undefined" && hrWd.max ? hrWd.max : 40) && hrWanted && !btrOn(); i++) { /* 2.9.9: nach wiederholten Eingriffen des Wächters nur noch 4 Versuche je Eingriff */
         try { try { hrDev.gatt.disconnect(); } catch (e) {} await wait(300);
           await withTO(hrAttach(), 20000, "Gurt"); addEntry({ typ: "Gurt", name: `Wieder verbunden (Versuch ${i + 1})`, start: Date.now() }); reconnecting = false; if (vWanted) syncOpen("Gurt neu verbunden", true); return; }
-        catch (e) { if (i < 2 || i === 39) addEntry({ typ: "Fehler", name: `H10: Neuverbinden Versuch ${i + 1} fehlgeschlagen: ${errTxt(e)}` + (i === 1 ? " (weitere Versuche ohne Zeile)" : ""), start: Date.now() }); await new Promise(r => setTimeout(r, 3000)); }
+        catch (e) { if (i < 2 || i === 39) addEntry({ typ: "Fehler", name: `H10: Neuverbinden Versuch ${i + 1} fehlgeschlagen: ${errTxt(e)}` + (i === 1 ? " (weitere Versuche ohne Zeile)" : ""), start: Date.now() });
+          if (!(await btFrisch("H10", hrDev, i + 1, d => { hrDev = d; hrDevListened = d; d.addEventListener("gattserverdisconnected", onGattLost); }, "Gurt"))) await new Promise(r => setTimeout(r, 3000)); }
       }
       reconnecting = false;
       hrStatus("Neu verbinden fehlgeschlagen. Bitte erneut „H10 verbinden“ tippen.");
@@ -2113,10 +2128,10 @@ async function vAttach0() {
   if (vsNight()) { vOrt = $("nort")?.value || "Fuß rechts"; vPlace = vNachtPlace(vOrt);
     addEntry({ typ: "Sense", name: `Nacht, getragen: ${vOrt}. ` + (vPlace === "Arm" ? "Haken „PPG nachts“ gesetzt: Pulswelle, dazu Beschleunigung mit 52 Hz ohne Drehrate; Zuckungen werden aus den 52 Hz erkannt" : vPlaceOf(vOrt) === "Arm" ? "Haken „PPG nachts“ nicht gesetzt: Beschleunigung mit 208 Hz und Drehrate, keine Pulswelle" : "Beschleunigung mit 208 Hz und Drehrate"), start: Date.now(), session: vRec }); }
   if (vPlace !== "Fuß") { /* 1.4: am Arm SDK-Modus für die höchste PPG-Rate */
-    const sd = await vSend([0x02, 0x09]); vSdk = sd === 0;
-    addEntry({ typ: "Sense", name: vSdk ? "SDK-Modus an (für PPG in hoher Rate)" : "SDK-Modus nicht möglich, Code " + sd + ", PPG mit 55 Hz", start: Date.now(), session: vRec }); }
+    const sd = await vSend([0x02, 0x09]); vSdk = sd === 0 || sd === 6; /* 4.5.0 (A4): Code 6 = der Modus ist schon an */
+    addEntry({ typ: "Sense", name: vSdk ? "SDK-Modus an (für PPG in hoher Rate" + (sd === 6 ? ", war schon an, Code 6)" : ")") : "SDK-Modus nicht möglich, Code " + sd + ", PPG mit 55 Hz", start: Date.now(), session: vRec }); }
   if (vPlace === "Fuß") { const want = vsNight() ? 208 : +$("vrate").value;
-    if (want <= 52) { for (const c of [[0x03, 0x02], [0x03, 0x05], [0x03, 0x01]]) { try { await vSend(c); } catch (e) {} } await vSdkOff(); } else { const sd = await vSend([0x02, 0x09]); vSdk = sd === 0; addEntry({ typ: "Sense", name: vSdk ? "SDK-Modus an (für höhere Raten)" : "SDK-Modus nicht möglich, Code " + sd, start: Date.now(), session: vRec }); }
+    if (want <= 52) { for (const c of [[0x03, 0x02], [0x03, 0x05], [0x03, 0x01]]) { try { await vSend(c); } catch (e) {} } await vSdkOff(); } else { const sd = await vSend([0x02, 0x09]); vSdk = sd === 0 || sd === 6; addEntry({ typ: "Sense", name: vSdk ? "SDK-Modus an (für höhere Raten" + (sd === 6 ? ", war schon an, Code 6)" : ")") : "SDK-Modus nicht möglich, Code " + sd, start: Date.now(), session: vRec }); }
     const st0 = await vGet(2); if (st0 && st0[0]) { addEntry({ typ: "Sense", name: `Sense kann Beschleunigung mit ${st0[0].join(", ")} Hz` + (st0[2] ? `, Bereich ${st0[2].join(", ")} g` : ""), start: Date.now(), session: vRec }); const ok = st0[0].filter(r => r <= want); vRateNom = ok.length ? Math.max(...ok) : 52; } else vRateNom = want; }
   let full = [0x02, 0x02, 0x00, 0x01, vRateNom & 255, vRateNom >> 8, 0x01, 0x01, 0x10, 0x00, 0x02, 0x01, 0x08, 0x00, 0x04, 0x01, 0x03];
   let st = await vSend(full);
@@ -2169,7 +2184,8 @@ async function onVLost() {
   for (let i = 0; i < 40 && vWanted && !btrOn(); i++) {
     try { try { vDev.gatt.disconnect(); } catch (e) {} await wait(300);
       await withTO(vAttach(), 40000, "Sense"); addEntry({ typ: "Sense", name: `Wieder verbunden (Versuch ${i + 1})`, start: Date.now(), session: vRec }); vReconn = false; if (hrWanted) syncOpen("Sense neu verbunden", true); return; }
-    catch (e) { addEntry({ typ: "Fehler", name: `Sense: Neuverbinden Versuch ${i + 1} fehlgeschlagen: ${errTxt(e)}`, start: Date.now(), session: vRec }); await wait(3000); }
+    catch (e) { addEntry({ typ: "Fehler", name: `Sense: Neuverbinden Versuch ${i + 1} fehlgeschlagen: ${errTxt(e)}`, start: Date.now(), session: vRec });
+      if (!(await btFrisch("Sense", vDev, i + 1, d => { vDev = d; vListened = d; d.addEventListener("gattserverdisconnected", onVLost); }, "Sense"))) await wait(3000); }
   }
   vReconn = false; vStatus("Neu verbinden fehlgeschlagen. Bitte „Fußsensor verbinden“ tippen.");
 }
@@ -2621,15 +2637,19 @@ async function bgAttach() {
   await bgSend(`setTime(${(Date.now() / 1000).toFixed(3)});MK.hello()`);
   setTimeout(() => { if (bgWanted && !bgHi) bgStatus("Uhr verbunden, aber die Markeruhr antwortet nicht. Ist sie als Zifferblatt aktiv?"); }, 6000);
 }
+let bgVersuch = false; const bgSetz = d => { bgDev = d; bgListened = d; d.addEventListener("gattserverdisconnected", onBgLost); }; /* 4.5.0 */
 async function onBgLost() {
   bgRx = null; bgHi = false; if (!bgWanted || bgReconn) return;
   bgReconn = true; bgStatus("Uhr: Verbindung verloren, verbinde neu …"); addEntry({ typ: "Uhr", name: "Verbindung verloren", start: Date.now() });
   /* 2.9.9: nicht nach 60 Versuchen aufgeben. Pause wächst von 5 s auf 5 min, Zeile im Protokoll beim ersten und dann bei jedem zehnten Fehlschlag, keine Ansage.
      „Uhr neu verbinden“ verbindet sofort. Die Marker bleiben so lange auf der Uhr gespeichert. */
-  for (let i = 0; bgWanted; i++) { await btrFrei(); try { try { bgDev.gatt.disconnect(); } catch (e) {} await wait(300);
-      await withTO(bgAttach(), 10000, "Uhr"); addEntry({ typ: "Uhr", name: `Wieder verbunden (Versuch ${i + 1}, von selbst)`, start: Date.now() }); bgReconn = false; return; }
-    catch (e) { bgRx = null; if (i === 0 || i % 10 === 9) addEntry({ typ: "Uhr", name: `Neuverbinden Versuch ${i + 1} fehlgeschlagen: ${errTxt(e)}, versuche weiter`, start: Date.now() });
+  for (let i = 0; bgWanted; i++) { await btrFrei();
+      if (bgHi && bgDev && bgDev.gatt.connected) { bgReconn = false; return; } /* 4.5.0: der Bluetooth-Eingriff hat die Uhr schon zurückgeholt */
+      if (!bgReconn) return; bgVersuch = true; try { try { bgDev.gatt.disconnect(); } catch (e) {} await wait(300);
+      await withTO(bgAttach(), 10000, "Uhr"); addEntry({ typ: "Uhr", name: `Wieder verbunden (Versuch ${i + 1}, von selbst)`, start: Date.now() }); bgReconn = false; bgVersuch = false; return; }
+    catch (e) { bgVersuch = false; bgRx = null; if (i === 0 || i % 10 === 9) addEntry({ typ: "Uhr", name: `Neuverbinden Versuch ${i + 1} fehlgeschlagen: ${errTxt(e)}, versuche weiter`, start: Date.now() });
       bgStatus(`Uhr nicht verbunden seit ${i + 1} Versuchen, versuche weiter. „Uhr neu verbinden“ verbindet sofort. Die Marker bleiben auf der Uhr gespeichert.`);
+      if (!btrOn()) await btFrisch("Uhr", bgDev, i + 1, bgSetz, "Uhr"); if (!bgReconn) return;
       const pz = Math.min(300000, 5000 * 2 ** Math.min(6, Math.floor(i / 6))), t9 = Date.now(); while (bgWanted && bgReconn && Date.now() - t9 < pz) await wait(1000); if (!bgReconn) return; } }
   bgReconn = false;
 }
@@ -2648,6 +2668,7 @@ function bgBind() {
       b.textContent = "Uhr neu verbinden"; $("bgstop").disabled = false;
     } catch (e) { bgStatus("Verbindung nicht möglich: " + (e && e.message ? e.message : e)); }
   });
+  $("stoeend").addEventListener("click", () => { const n = stoeEnde(); bgStatus(n ? "Offene Störung beendet. Sie zählt als einzelner Zeitpunkt." : "Es ist keine Störung offen."); }); /* 4.5.0 (A7) */
   $("bgstop").addEventListener("click", () => {
     bgWanted = false; try { bgDev?.gatt.disconnect(); } catch (e) {}
     addEntry({ typ: "Uhr", name: "Getrennt", start: Date.now() }); bgStatus("Getrennt. Marker ohne Verbindung bleiben auf der Uhr und kommen beim nächsten Verbinden."); $("bgstop").disabled = true; $("bgconnect").textContent = "Uhr verbinden"; flush();
@@ -2703,7 +2724,7 @@ async function ruAttach() {
 async function onRuLost() {
   if (!ruWanted || ruReconn) return;
   ruReconn = true; ruStatus("Ruuvi: Verbindung verloren, verbinde neu …"); addEntry({ typ: "Ruuvi", name: "Verbindung verloren", start: Date.now() });
-  for (let i = 0; i < 40 && ruWanted; i++) { await btrFrei(); try { await ruAttach(); addEntry({ typ: "Ruuvi", name: "Wieder verbunden", start: Date.now() }); ruReconn = false; return; } catch (e) { await wait(5000); } }
+  for (let i = 0; i < 40 && ruWanted; i++) { await btrFrei(); try { await ruAttach(); addEntry({ typ: "Ruuvi", name: "Wieder verbunden", start: Date.now() }); ruReconn = false; return; } catch (e) { if (!(await btFrisch("Ruuvi", ruDev, i + 1, d => { ruDev = d; ruListened = d; d.addEventListener("gattserverdisconnected", onRuLost); }, "Ruuvi"))) await wait(5000); } }
   ruReconn = false; ruStatus("Ruuvi: Neu verbinden fehlgeschlagen.");
 }
 function ruBind() {
@@ -2808,7 +2829,8 @@ $("master").addEventListener("click", () => {
   vsGrantTap();
   if (anyActive()) {
     if (!endArm) { endArm = Date.now(); addEntry({ typ: "Aufzeichnung", name: "Ende-Ablauf begonnen", start: endArm }); if (hrWanted && vWanted) syncOpen("Ende", true); calPlan("Ende"); masterShow(); return; }
-    endArm = 0; masterArm = 0; stopAll().then(() => { masterShow(); vsPhaseReport("Alles beenden"); });
+    endArm = 0; masterArm = 0; LAUF.halte = Date.now() + 120000; /* 4.5.0 (A2): Ton und Bildschirm bleiben bis zum Bericht wach */
+    stopAll().then(() => { masterShow(); return vsPhaseReport("Alles beenden"); }).catch(e => { try { addEntry({ typ: "Fehler", name: "Alles beenden: " + ((e && e.message) || e), start: Date.now() }); } catch (x) {} }).finally(() => { LAUF.halte = 0; laufFrei(); });
   } else if (knownDevices()) { $("master").disabled = true; $("master").textContent = "Starte …"; startAll().then(masterShow); }
 });
 setInterval(masterShow, 1000);
@@ -2833,6 +2855,7 @@ function updateMeta() {
 setInterval(updateMeta, 5000);
 let recWasActive = false;
 function recStopped() {
+  if (laufAktiv()) { LAUF.stopSoll = true; try { if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: "Abschluss läuft", artist: "Bericht wird geschrieben", album: "Vitalspur bitte offen lassen" }); } catch (e) {} return; } /* 4.5.0 (A2): erst nach dem Abschluss */
   try { keepPause(); keep.currentTime = 0; } catch (e) {}
   try { if (!running) audio.pause(); } catch (e) {}
   try { bCancel(); if (ctx && ctx.state === "running") ctx.suspend().catch(() => {}); } catch (e) {}
@@ -2863,7 +2886,10 @@ function crashCheck() {
     if (!a) return;
     const list = [a.hr && "Gurt", a.v && "Sense", a.m && "Mikrofon", a.tp && "Thermometer", a.mu && "Musik"].filter(Boolean).join(", ") || "Aufzeichnung";
     const when = stamp(new Date(a.t)).slice(0, 8);
-    addEntry({ typ: "Abbruch", name: `Seite wurde neu geladen, offen war: ${list}. Zuletzt aktiv ${when}`, start: Date.now() }); flush();
+    /* 4.5.0 (A6): sagt der Browser, dass er die Seite selbst verworfen hat (Speicher knapp)? Dazu die Art des Ladens */
+    let wie = ""; try { const nav = (performance.getEntriesByType("navigation")[0] || {}).type, art = ({ navigate: "neu geöffnet", reload: "neu geladen", back_forward: "über Zurück oder Vor", prerender: "vorgeladen" })[nav] || nav || "unbekannt";
+      wie = `. Vom Browser verworfen: ${document.wasDiscarded === true ? "ja" : document.wasDiscarded === false ? "nein" : "nicht gemeldet"}; Art des Ladens: ${art}`; } catch (e) {}
+    addEntry({ typ: "Abbruch", name: `Seite wurde neu geladen, offen war: ${list}. Zuletzt aktiv ${when}${wie}`, start: Date.now() }); flush();
     $("crash").style.display = "block"; $("crash").textContent = `Die Aufzeichnung wurde um ${when} unterbrochen (Seite neu geladen). Bitte neu verbinden: ${list}.`;
   } catch (e) {}
 }
@@ -3665,13 +3691,20 @@ function liesmichText() { return [
   "qnr | QNR | Schläge je Minute | RMSSD · 60000 / mittlerer Abstand²",
   "spo2, pi | SpO2, Perfusionsindex | % | vom Oxymeter; PI 0 = kein Wert",
   "Atemgurt (Dateien), Knopf Atem | Atemgurt Vernier GDX-RB | N | Knopf in der Anzeige heißt seit 3.1.1 „Atem“",
+  "", "Neu in 4.5.0: Dateien mit Kandidaten. Sie werden nur mitgeschrieben. Kein Bericht, kein Ausschluss und keine Ansage hängt davon ab. Leere Felder heißen: nicht vorhanden oder nicht bestimmbar.",
+  "Regungen.csv | Bewegung zusammen mit einem Anstieg des Pulses, Raster 15 s | | Ruhe = Werte 20 bis 12 min davor; Ruhe nach Bewegung = erste volle Minute unter den Schwellen der Bewegung",
+  "Wachzeit_geschaetzt.csv | geschätzte Wachzeiten | min | getrennt von Wachzeiten.csv (belegt). Ruhiges Wachliegen ist nicht erkennbar.",
+  "Atemhub_klein.csv | Hub des Atemgurts unter 20 % des Bezugs | N | Zeiten sind das Ende des 10-s-Fensters. Unter 3 s: unter der Mindestdauer, kein Kandidat. Kein Nachweis einer Atempause.",
+  "Sense_Abschnitte.csv | Pegel der Pulswelle über 25 % neben dem Ruheniveau, mit Rucken | | der Sense wandert oder liegt nicht an",
+  "Toilette.csv, Toilette_Verlauf.csv | Toilettenliste | | Kandidaten ohne Marker sind unvollständig und kein Maß für die Zahl der Gänge. Haltung: ab 25 Grad neben der Gehlage wahrscheinlich sitzend, sonst unklar. RMSSD hier aus wenigen Schlägen.",
+  "Autofahren_Kandidaten.csv | Blöcke ab 8 min aus dem Zittern der Brust | mg | nur für die Toilettenliste. Radfahren und Bahn sind nicht geprüft und können hier erscheinen.",
   "", "Zeiten: Epoch_ms = Millisekunden seit 1.1.1970 (UTC); Uhrzeiten in den Tabellen in Ortszeit." ].join("\r\n"); }
-async function makeZip8(files) {
+async function makeZip8(files, L) {
   try { if (!files.some(f => /LIESMICH\.txt$/.test(f.name))) { const m = (files[0] && /^(.*\/)?(\d+_\d{8}-\d{4}_)/.exec(files[0].name)) || null; files = files.concat([{ name: (m ? (m[1] || "") + m[2] : "") + "LIESMICH.txt", data: new TextEncoder().encode(liesmichText()) }]); } } catch (e) {}
   const enc = new TextEncoder(), parts = [], central = []; let off = 0;
   const d = new Date(), time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
   /* 3.0.0: gleichzeitig verdichten; eine vorab begonnene Verdichtung (f.comp) wird übernommen; das Ergebnis ist dasselbe wie vorher */
-  const comps = await Promise.all(files.map(f => f.comp || deflateRaw(f.data)));
+  const comps = await Promise.all(files.map(f => Promise.resolve(f.comp || deflateRaw(f.data)).then(x => { laufTick(L); return x; })));
   for (let fi = 0; fi < files.length; fi++) { const f = files[fi];
     const name = enc.encode(f.name), data = f.data, crc = crc32(data), comp = comps[fi];
     const meth = comp && comp.length < data.length ? 8 : 0, body = meth ? comp : data;
@@ -3826,7 +3859,7 @@ function nightJson(NE, A, F, G, E, R, T0) {
 }
 /* ================= Sparmodus: alles auf Herzschläge umbrechen ================= */
 async function buildSpar(D, stamp8) {
-  const say2 = t => { $("savestatus").textContent = t; };
+  const say2 = t => { laufOk(D.lauf, t.replace(/ …$/, "")); $("savestatus").textContent = t; };
   let { L, BT, AC, EC, SY, AT, TP, FT, FA, GY, offs, nacht } = D;
   say2("Rechne: Zeitreihen …"); await wait(20);
   const A = AC.length ? expand(AC, offs, "a", 3) : null;
@@ -4640,8 +4673,8 @@ function recTime(k, d) { return k === "log" ? d.start : k === "beat" ? d[0] : d.
 
 /* ===== 4.2.0: O2Ring und CO2 im Paket. Minuten.csv bekommt fünf Spalten am Ende (O2Ring_SpO2_Median, O2Ring_SpO2_Min, O2Ring_Puls_Median, O2Ring_PI_Median, CO2_ppm),
    dazu O2Ring.csv (ein Wert je Sekunde), CO2.csv und je ein Abschnitt in Paket.json. Die Pulswelle des O2Ring bleibt auf der Karte (Roh). Ohne O2Ring und CO2 ändert sich nichts. */
-async function vsO2Co2(out, P, A0, B0) {
-  const R = await readKinds(["o2", "co2"], A0, B0), O = R.o2 || [], C = R.co2 || [];
+async function vsO2Co2(out, P, A0, B0, LF) {
+  const R = await readKinds(["o2", "co2"], A0, B0, LF), O = R.o2 || [], C = R.co2 || [];
   if (!O.length && !C.length) return;
   O.sort((a, b) => a.t - b.t); C.sort((a, b) => a.t - b.t);
   const enc = new TextEncoder(), dec = new TextDecoder(), med = a => { if (!a.length) return NaN; const b = a.slice().sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
@@ -4677,6 +4710,7 @@ async function vsO2Co2(out, P, A0, B0) {
     pk.dateien = (pk.dateien || []).concat(O.length ? [P + "O2Ring.csv"] : [], C.length ? [P + "CO2.csv"] : []);
     out[pi2] = { name: out[pi2].name, data: enc.encode(JSON.stringify(pk, null, 1)) }; }
   addEntry({ typ: "Daten", name: `O2Ring und CO₂ im Paket: ${O.length} Antworten des O2Ring, ${C.length} CO₂-Werte`, start: Date.now() });
+  return O;
 }
 /* ================= 2.9.8: Zusatzschicht im Paket (Paket.json, Wachzeiten.csv, Minuten.csv, Ergänzung der Kerndatei) =================
    Reine Rechnung auf der fertigen Fenster-Datei J, ohne Zugriff auf die Aufnahme. Schlägt sie fehl, bleibt das Paket wie bisher.
@@ -4717,6 +4751,7 @@ function vsZusatz(J, kern, belt, meta) {
     if (p.typ === "Wecker") { if (/^(Wecker still|Wecker aus|Gestellt auf|Wecker abgestellt)/.test(p.name || "")) bel.push({ a: p.t, b: p.t, art: "Wecker" }); return; } /* 3.0.0: nur was von Hand ausgelöst ist; der Ton allein belegt kein Wachsein */
     if (p.typ === "Marker" || p.typ === "Notiz" || p.typ === "Störung" || p.typ === "Gefühl" || p.typ === "Gewicht") bel.push({ a: p.t, b: e, art: p.typ === "Störung" ? "Störung" : p.typ });
     else if (p.typ === "Atemphase" || p.typ === "Atemhilfe") bel.push({ a: p.t, b: e, art: "Atemhilfe" });
+    else if (p.typ === "Kalibrierung" && /^Kalibrierung übernommen/.test(p.name || "")) return; /* 4.5.0 (A8): von Vitalspur selbst geschrieben, kein Beleg */
     else if (p.typ === "Kalibrierung") bel.push({ a: p.t, b: e, art: "Kalibrierung" });
     else if (p.typ === "Schalter") bel.push({ a: p.t, b: p.t, art: "Schalter" });
     else if (p.typ === "Ansage" && /Abgleich erkannt|Kalibrierung fertig|Fünf tiefe Atemzüge/.test(p.name || "")) bel.push({ a: p.t, b: p.t, art: "Abgleich oder Kalibrierung" });
@@ -4833,8 +4868,32 @@ function vsZusatz(J, kern, belt, meta) {
 }
 /* 3.0.0: Dauer der Schritte beim Abschluss, als eine Zeile im Protokoll */
 const VSD = { lesen: [], schritte: [], cur: null };
+/* ===== 4.5.0 (A1, A2): Ein Abschluss ist ein „Lauf“ mit eigener Nummer. =====
+   Fortschritt ist: neuer Schritt, Datei gelesen oder geschrieben, Block von Datensätzen gelesen, Rechenabschnitt fertig (laufOk, laufTick).
+   Frist: 10 Minuten ohne jeden Fortschritt. Die Gesamtdauer ist nicht begrenzt (ein Tagesabschluss dauerte schon 578 s).
+   Gemessen wird alle 10 s, jede Messung zählt höchstens 20 s; so gilt eine von Android angehaltene Seite nicht als Stillstand.
+   Nach der Frist endet der Lauf für die App (laufRun wirft). Was von ihm noch im Hintergrund hängt, scheitert an der nächsten Prüfung (laufOk) und schreibt nichts mehr. */
+const LAUF = { nr: 0, akt: null, FRIST: 600000, TAKT: 10000, MAX: 20000, halte: 0, stopSoll: false };
+const LAUF_DIR = new WeakMap(); /* Ordner, die ein Lauf geöffnet hat: Schreiben dorthin prüft den Lauf */
+function laufTick(L, was) { if (!L) return; L.n++; if (was) L.schritt = was; }
+function laufOk(L, was) { if (!L) return; if (L.ab) { const e = new Error("Lauf " + L.nr + " ist abgebrochen, es wird nichts mehr geschrieben"); e.laufAb = true; throw e; } laufTick(L, was); }
+function laufMessen(L, now) { const d = Math.max(0, Math.min(LAUF.MAX, now - L.tM)); L.tM = now; if (L.n !== L.nM) { L.nM = L.n; L.still = 0; } else L.still += d;
+  if (L.still >= LAUF.FRIST && !L.ab) { L.ab = true; const e = new Error(`${Math.round(L.still / 60000)} Minuten ohne Fortschritt, letzter Schritt: ${L.schritt}`); e.stillstand = true; L.rej(e); return true; } return false; }
+async function laufRun(was, fn, folge) {
+  const L = { nr: ++LAUF.nr, was, t0: Date.now(), schritt: "Beginn", n: 0, nM: 0, still: 0, tM: Date.now(), ab: false, rej: null, vor: LAUF.akt }; LAUF.akt = L;
+  const halt = new Promise((_, rej) => { L.rej = rej; }), iv = setInterval(() => laufMessen(L, Date.now()), LAUF.TAKT); try { keepAwake(); } catch (e) {}
+  try { return await Promise.race([Promise.resolve().then(() => fn(L)), halt]); }
+  catch (e) { if (e && e.stillstand) { try { VSPUT.neu = false; VSPUT.eigen = false; vsStep(null); } catch (x) {}
+      try { addEntry({ typ: "Fehler", name: `Abschluss abgebrochen (${was}): ${e.message}. ${folge || "Der Bericht bleibt vorgemerkt."}`, start: Date.now() }); $("savestatus").textContent = `Abschluss abgebrochen, Fehler: ${was}, ${e.message}. ${folge || "Der Bericht bleibt vorgemerkt."}`; } catch (x) {} }
+    throw e; }
+  finally { clearInterval(iv); L.ab = true; if (LAUF.akt === L) LAUF.akt = L.vor && !L.vor.ab ? L.vor : null; try { laufFrei(); } catch (e) {} }
+}
+/* läuft ein Abschluss (auch der kurze Weg zwischen „Alles beenden“ und dem Bericht)? Dann bleiben Ton und Bildschirm wach. */
+function laufAktiv() { try { return !!LAUF.akt || Date.now() < LAUF.halte || vsRepBusy || vsSw; } catch (e) { return false; } }
+/* nach dem Abschluss: „Aufzeichnung gestoppt“ nachholen, Ton und Bildschirm freigeben */
+function laufFrei() { setTimeout(() => { try { if (laufAktiv()) return; if (LAUF.stopSoll) { LAUF.stopSoll = false; if (!anyActive()) recStopped(); } keepTone(); wlFrei(); wlShow(); } catch (e) {} }, 300); }
 function vsStepReset() { VSD.lesen = []; VSD.schritte = []; VSD.cur = null; try { ZT.m = {}; } catch (e) {} }
-function vsStep(name) { const now = performance.now(); if (VSD.cur) { const e = VSD.schritte.find(x => x.n === VSD.cur.n); if (e) e.ms += now - VSD.cur.t; else VSD.schritte.push({ n: VSD.cur.n, ms: now - VSD.cur.t }); } VSD.cur = name ? { n: name, t: now } : null; }
+function vsStep(name, L) { laufOk(L, name); const now = performance.now(); if (VSD.cur) { const e = VSD.schritte.find(x => x.n === VSD.cur.n); if (e) e.ms += now - VSD.cur.t; else VSD.schritte.push({ n: VSD.cur.n, ms: now - VSD.cur.t }); } VSD.cur = name ? { n: name, t: now } : null; }
 function vsStepLine(was) { const sek = ms => (ms < 9500 ? (Math.round(ms / 100) / 10).toFixed(1).replace(".", ",") : String(Math.round(ms / 1000))) + " s", ges = VSD.schritte.reduce((s, x) => s + x.ms, 0);
   let sp = 0, spMs = 0, kn = 0, kMs = 0; VSD.lesen.forEach(x => { sp += x.spiegel || 0; spMs += x.spMs || 0; kn += x.karteN || 0; kMs += x.karteMs || 0; });
   return `Dauer des Abschlusses (${was}): zusammen ${sek(ges)}; ` + VSD.schritte.map(x => `${x.n} ${sek(x.ms)}`).join(", ") + `; gelesen ${sp} Dateien aus dem Spiegel in ${sek(spMs)}, ${kn} von der Karte in ${sek(kMs)}; ${KS.lstN || 0} Ordner der Karte aufgelistet in ${sek(KS.lstMs || 0)}` + (SP.aus ? " (Spiegel aus)" : "") + (VSD.lesen.some(x => x.ohneFreigabe) ? "; ohne Ordnerfreigabe aus Spiegel und Gerätespeicher gelesen" : "") + (VSD.lesen.some(x => x.quelle === "Browser" && x.ms > 5000) ? "; ein Teil ganz aus dem Gerätespeicher (langsam)" : "") + ((KS.lstN = 0, KS.lstMs = 0), "") + ztLine(); }
@@ -4871,14 +4930,197 @@ async function blkVerify(a, b, nr) {
     addEntry({ typ: "Daten", name: `Zwischenspeicher geprüft (Bericht ${nr} von 5): ${st} Stunden, ${nAll} Datensätze, alles gleich dem Gerätespeicher`, start: Date.now() }); }
   flush();
 }
+/* ================= 4.5.0: Gruppe B, nur mitschreiben (Regungen, Atemhub klein, Sense wandert, Toilettenliste, Autofahren) =================
+   Reine Rechnung ohne Zugriff auf Aufnahme oder Anzeige. Alle Zeiten sind Epoch ms. Nichts davon ändert Zahlen, Ausschlüsse oder Ansagen.
+   KD.ppgFenster(PP) Fensterwerte der Pulswelle (30 s), vor dem Freigeben der Pakete rechnen
+   KD.rechne(I) I = { J (Fenster-Objekt), A ({ t, c } Brust in mg oder null), gurt ({ t, f } oder null), belt (Atemzüge oder null), ppg (aus KD.ppgFenster), o2 ([{ t, pi }]), nacht }
+   Rückgabe { files: [{ name, text }], info, fehler: [...], R: Ergebnisse als Objekte } */
+const KD = (() => {
+  const lb = (a, x) => { let lo = 0, hi = a.length; while (lo < hi) { const m = (lo + hi) >> 1; if (a[m] < x) lo = m + 1; else hi = m; } return lo; };
+  /* Quantil mit linearer Zwischenrechnung; b ist aufsteigend sortiert, n = Zahl der gültigen Werte */
+  const qS = (b, q, n) => { n = n === undefined ? b.length : n; if (!n) return NaN; const p = q * (n - 1), i = Math.floor(p), f = p - i; return i + 1 < n ? b[i] + f * (b[i + 1] - b[i]) : b[i]; };
+  const qu = (a, q) => { const b = Float64Array.from(a.filter(Number.isFinite)).sort(); return qS(b, q); };
+  const med = a => qu(a, 0.5);
+  const e1 = v => { const l = Math.hypot(v[0], v[1], v[2]); return l > 0 ? [v[0] / l, v[1] / l, v[2] / l] : null; };
+  const wink = (a, b) => { const p = a && e1(a), q = b && e1(b); return p && q ? Math.acos(Math.max(-1, Math.min(1, p[0] * q[0] + p[1] * q[1] + p[2] * q[2]))) * 180 / Math.PI : NaN; };
+  /* Butterworth 2. Ordnung als Bandpass, vorwärts und rückwärts (Randfortsetzung 15 Werte, Anfangszustand eingeschwungen) */
+  const SOS = {
+    gurt10: [[0.03935753038622245, 0.0787150607724449, 0.03935753038622245, -1.3883762169276654, 0.5555192971286901, 0.9025308287103496, -0.48387962883280033], [1, -2, 1, -1.9395324609977156, 0.941712595746856, -0.9418883590965719, 0.9418883590965719]], /* 0,07 bis 0,8 Hz bei 10 Werten je s */
+    brust50: [[0.010993221439015153, 0.021986442878030307, 0.010993221439015153, -1.7063671794735042, 0.8085429800217873, 0.4193717526556218, -0.3369753572124619], [1, -2, 1, -1.8712882720129356, 0.8982157887286819, -0.430364974094637, 0.430364974094637]] /* 1,2 bis 3 Hz bei 50 Werten je s */ };
+  const bandpass = (x, S) => { const e = 15, n = x.length; if (n <= e) return new Float64Array(n);
+    const y = new Float64Array(n + 2 * e); for (let i = 0; i < e; i++) { y[i] = 2 * x[0] - x[e - i]; y[n + e + i] = 2 * x[n - 1] - x[n - 2 - i]; } for (let i = 0; i < n; i++) y[e + i] = x[i];
+    const lauf = () => { const x0 = y[0]; for (const [b0, b1, b2, a1, a2, z1, z2] of S) { let u = z1 * x0, w = z2 * x0; for (let i = 0; i < y.length; i++) { const v = y[i], o = b0 * v + u; u = b1 * v - a1 * o + w; w = b2 * v - a2 * o; y[i] = o; } } };
+    lauf(); y.reverse(); lauf(); y.reverse(); return y.slice(e, e + n); };
+  /* gleitendes Fenster, das sortiert gehalten wird; NaN zählt nicht */
+  const gleit = (x, w, minN, fn) => { const n = x.length, o = new Float64Array(n).fill(NaN), b = new Float64Array(w + 1); let m = 0;
+    for (let i = 0; i < n; i++) {
+      if (i >= w) { const v = x[i - w]; if (v === v) { let lo = 0, hi = m; while (lo < hi) { const k = (lo + hi) >> 1; if (b[k] < v) lo = k + 1; else hi = k; } b.copyWithin(lo, lo + 1, m); m--; } }
+      const v = x[i]; if (v === v) { let lo = 0, hi = m; while (lo < hi) { const k = (lo + hi) >> 1; if (b[k] < v) lo = k + 1; else hi = k; } b.copyWithin(lo + 1, lo, m); b[lo] = v; m++; }
+      if (m >= minN) o[i] = fn(b, m); }
+    return o; };
+  const strecken = (n, ja) => { const o = []; for (let i = 0; i < n; i++) if (ja(i)) { let j = i; while (j + 1 < n && ja(j + 1)) j++; o.push([i, j]); i = j; } return o; };
+
+  /* ---- 10-Hz-Strom der Fenster-Datei: Brust (Lage, md), Sense (aus) ---- */
+  const strom = J => { const T0 = J.t0_epoch_ms, S = J.strom || {};
+    const B = (S.brust || []).map(a => { const X = ["x", "y", "z"].map(k => { let s = 0; return Float64Array.from({ length: a.n }, (_, i) => s += Number(a[k][i]) || 0); }); return { a: T0 + a.start_ms, n: a.n, X, md: Float64Array.from({ length: a.n }, (_, i) => Number(a.md[i]) || 0) }; });
+    const F = (S.fuss || []).map(a => ({ a: T0 + a.start_ms, n: a.n, aus: Float64Array.from({ length: a.n }, (_, i) => Number(a.aus[i]) || 0) }));
+    const hol = (seg, f, u, v) => { const o = []; for (const s of seg) { const i0 = Math.max(0, Math.ceil((u - s.a) / 100)), i1 = Math.min(s.n, Math.ceil((v - s.a) / 100)), w = f(s); for (let i = i0; i < i1; i++) o.push(w[i]); } return o; };
+    return { B, F, md: (u, v) => hol(B, s => s.md, u, v), aus: (u, v) => hol(F, s => s.aus, u, v),
+      lage: (u, v, min) => { const x = [0, 1, 2].map(c => hol(B, s => s.X[c], u, v)); return x[0].length >= (min || 20) ? x.map(med) : null; },
+      von: B.length ? B[0].a : NaN, bis: B.length ? B[B.length - 1].a + B[B.length - 1].n * 100 : NaN }; };
+
+  /* ---- Schritte aus der Brust: Betrag, 50 Hz, Bandpass 1,2 bis 3 Hz, Spitzen ab 40 mg, Folgen ab 4 ---- */
+  const schritteBrust = (A, mg) => { mg = mg || 40; const out = [], T = A.t, N = T.length;
+    const teil = (a, b) => { if (b - a < 200) return; let t = T.subarray ? T.subarray(a, b) : T.slice(a, b), m = new Float64Array(b - a); for (let i = a; i < b; i++) m[i - a] = Math.hypot(A.c[0][i], A.c[1][i], A.c[2][i]);
+      const dt = (t[t.length - 1] - t[0]) / (t.length - 1);
+      if (Math.abs(dt - 20) > 1) { const n = Math.floor((t[t.length - 1] - t[0]) / 20) + 1, g = new Float64Array(n), y = new Float64Array(n); let k = 0; for (let i = 0; i < n; i++) { const x = g[i] = t[0] + 20 * i; while (k + 2 < t.length && t[k + 1] < x) k++; const d = t[k + 1] - t[k]; y[i] = d > 0 ? m[k] + (m[k + 1] - m[k]) * Math.min(1, (x - t[k]) / d) : m[k]; } t = g; m = y; if (n < 200) return; }
+      const f = bandpass(m, SOS.brust50), n = f.length, pk = [];
+      for (let i = 1; i < n - 1; i++) if (f[i - 1] < f[i]) { let j = i; while (j + 1 < n && f[j + 1] === f[i]) j++; if (j + 1 < n && f[j + 1] < f[i] && f[i] >= mg) pk.push((i + j) >> 1); i = j; }
+      const weg = new Uint8Array(pk.length), ord = pk.map((_, i) => i).sort((p, q) => f[pk[q]] - f[pk[p]] || q - p);
+      for (const i of ord) { if (weg[i]) continue; for (let k = i - 1; k >= 0 && pk[i] - pk[k] < 15; k--) weg[k] = 1; for (let k = i + 1; k < pk.length && pk[k] - pk[i] < 15; k++) weg[k] = 1; }
+      let z = []; const zu = () => { if (z.length >= 4) for (const q of z) out.push(q); };
+      pk.forEach((p, i) => { if (weg[i]) return; const x = t[p], L = z.length, d = L ? x - z[L - 1] : 0, v = L > 1 ? z[L - 1] - z[L - 2] : 0;
+        if (L && !(d >= 330 && d <= 850 && (L < 2 || Math.abs(d - v) <= 0.25 * v))) { zu(); z = []; } z.push(x); }); zu(); };
+    let a = 0; for (let i = 1; i <= N; i++) if (i === N || T[i] - T[i - 1] > 500) { teil(a, i); a = i; }
+    return Float64Array.from(out).sort(); };
+
+  /* ---- Autofahren (Kandidat): Merkmale je Minute aus der Brust wie in minuteFeatures ---- */
+  const fahrten = (A, st) => { const T = A.t, N = T.length; if (!N) return { min: [], bl: [] };
+    const mg = new Float64Array(N); for (let i = 0; i < N; i++) mg[i] = Math.hypot(A.c[0][i], A.c[1][i], A.c[2][i]);
+    const hp = new Float64Array(N); { let s = 0, l = 0, r = 0; for (let i = 0; i < N; i++) { while (r < N && r <= i + 5) s += mg[r++]; while (l < i - 5) s -= mg[l++]; hp[i] = mg[i] - s / (r - l); } }
+    const M = []; for (let m = Math.floor(T[0] / 60000) * 60000; m < T[N - 1]; m += 60000) { const vib = [], g = [], f = { t: m, vib: NaN, ang: NaN, steps: NaN };
+      for (let e = 0; e < 12; e++) { const a = lb(T, m + e * 5000), b = lb(T, m + (e + 1) * 5000); if (b - a < 20) continue; let q = 0, qq = 0, x = 0, y = 0, z = 0; for (let k = a; k < b; k++) { q += hp[k]; qq += hp[k] * hp[k]; x += A.c[0][k]; y += A.c[1][k]; z += A.c[2][k]; } q /= b - a; vib.push(Math.sqrt(Math.max(0, qq / (b - a) - q * q))); g.push([x, y, z]); }
+      if (vib.length >= 6) { f.vib = vib.sort((p, q) => p - q)[vib.length >> 1]; f.ang = 0; for (let i = 1; i < g.length; i++) f.ang += wink(g[i], g[i - 1]) || 0; f.steps = lb(st, m + 60000) - lb(st, m); }
+      M.push(f); }
+    const n = M.length, ro = k => M.map((_, i) => { const w = []; for (let j = Math.max(0, i - 2); j <= Math.min(n - 1, i + 2); j++) if (Number.isFinite(M[j][k])) w.push(M[j][k]); return w.length >= 3 ? med(w) : NaN; });
+    const v = ro("vib"), a = ro("ang"), s = ro("steps"), x = M.map((_, i) => v[i] >= 15 && v[i] <= 90 && a[i] < 65 && s[i] < 20 ? 1 : 0);
+    const bl = strecken(n, i => (x[i - 1] || 0) + x[i] + (x[i + 1] || 0) >= 2).filter(([p, q]) => q - p + 1 >= 8).map(([p, q]) => ({ a: M[p].t, b: M[q].t + 60000, vib: med(M.slice(p, q + 1).map(f => f.vib)), ang: med(M.slice(p, q + 1).map(f => f.ang)) }));
+    return { min: M, bl }; };
+
+  /* ---- B2 Atemhub klein ---- */
+  const atemhub = G => { const o = Array.from(G.t.keys ? G.t.keys() : G.t, (_, i) => i).sort((p, q) => G.t[p] - G.t[q]), t = Float64Array.from(o, i => G.t[i]), v = Float64Array.from(o, i => G.f[i]); if (t.length < 100) return [];
+    const n = Math.max(0, Math.ceil((t[t.length - 1] - t[0]) / 100)), y = new Float64Array(n), lue = new Uint8Array(n); let k = 1;
+    for (let i = 0; i < n; i++) { const g = t[0] + i * 100; while (k < t.length - 1 && t[k] < g) k++; const d = t[k] - t[k - 1]; y[i] = d > 0 ? v[k - 1] + (v[k] - v[k - 1]) * Math.max(0, Math.min(1, (g - t[k - 1]) / d)) : v[k]; if (d > 2000) lue[i] = 1; }
+    const tr = [];
+    for (const weg of ["mit Bandpass", "ohne Filter"]) { const z = weg === "mit Bandpass" ? bandpass(y, SOS.gurt10) : y.slice(); for (let i = 0; i < n; i++) if (lue[i]) z[i] = NaN;
+      const hub = gleit(z, 100, 100, (b, m) => qS(b, 0.975, m) - qS(b, 0.025, m)), bz = gleit(hub, 1200, 900, (b, m) => qS(b, 0.5, m));
+      for (const [i, j] of strecken(n, q => q >= 100 && hub[q] < 0.2 * bz[q - 100])) { const d = (j - i + 1) / 10; if (d < 2) continue; let mn = Infinity; for (let q = i; q <= j; q++) if (hub[q] < mn) mn = hub[q]; tr.push({ weg, a: t[0] + i * 100, b: t[0] + j * 100, d, hub: mn, bezug: bz[i - 100] }); } }
+    tr.sort((p, q) => p.a - q.a); const Z = [];
+    for (const x of tr) { const l = Z[Z.length - 1]; if (l && x.a <= l.b) { l.b = Math.max(l.b, x.b); l.tr.push(x); } else Z.push({ a: x.a, b: x.b, tr: [x] }); }
+    return Z.map(z => { const w = z.tr.filter(x => x.d >= 3), q = w.length ? w : z.tr, W = [...new Set(q.map(x => x.weg))]; return Object.assign(z, { art: w.length ? "Kandidat" : "unter der Mindestdauer", weg: W.length > 1 ? "beide" : W[0], bp: q.find(x => x.weg === "mit Bandpass") || null, of: q.find(x => x.weg === "ohne Filter") || null }); }); };
+
+  /* ---- B3 Sense wandert oder liegt nicht an ---- */
+  const ppgFenster = PP => { const o = []; let K = null, v = [], km = [], P = null;
+    const zu = () => { if (P && km.length >= 0.38 * 30 * P.r) { const d = new Float64Array(km.length - 1); for (let i = 1; i < km.length; i++) d[i - 1] = Math.abs(km[i] - km[i - 1]); d.sort(); o.push({ t: K, p: qS(Float64Array.from(v).sort(), 0.5), ruck: qS(d, 0.99), s: String(P.s), o: String(P.o || "") }); } v = []; km = []; };
+    for (const p of PP) { const ch = p.ch || 4, c = Math.min(3, ch), n = Math.floor(p.v.length / ch), r = p.r || 176;
+      for (let i = 0; i < n; i++) { const k = Math.floor((p.t - (n - 1 - i) * 1000 / r) / 30000) * 30000; if (K === null || k > K || (P && (P.s !== p.s || P.o !== p.o))) { zu(); K = k; } P = p; let s = 0; for (let j = 0; j < c; j++) { const x = p.v[i * ch + j]; s += x; v.push(x); } km.push(s / c); } }
+    zu(); return o; };
+  const sense = W => { const out = []; let i0 = 0;
+    for (let q = 1; q <= W.length; q++) { if (q < W.length && W[q].s === W[i0].s && W[q].o === W[i0].o) continue;
+      const w = W.slice(i0, q), n = w.length, ab = new Uint8Array(n), bz = new Float64Array(n).fill(NaN); let bezug = []; i0 = q;
+      for (let i = 0; i < n; i++) { if (bezug.length >= 20) { bz[i] = med(bezug.slice(-60)); if (Math.abs(w[i].p - bz[i]) > 0.25 * Math.abs(bz[i])) ab[i] = 1; }
+        if (!ab[i] && w[i].ruck < 300) bezug.push(w[i].p);
+        if (i >= 19 && ab.subarray(i - 19, i + 1).every(x => x)) { const x = w.slice(i - 19, i + 1), m = med(x.map(f => f.p)); if (x.filter(f => Math.abs(f.p - m) <= 0.05 * Math.abs(m) && f.ruck < 300).length >= 18) { bezug = x.map(f => f.p); ab.fill(0, i - 19, i + 1); } } }
+      const L = []; for (const [a, b] of strecken(n, i => ab[i]).filter(([a, b]) => b - a + 1 >= 4)) { const l = L[L.length - 1]; if (l && a - l[1] - 1 < 20) l[1] = b; else L.push([a, b]); }
+      for (const [a, b] of L) { const x = w.slice(a, b + 1), rk = Math.max(...x.map(f => f.ruck)); if (rk < 300) continue; out.push({ a: x[0].t, b: x[x.length - 1].t + 30000, davor: bz[a], waehrend: med(x.map(f => f.p)), danach: med(w.slice(b + 1, b + 21).filter(f => f.ruck < 300).map(f => f.p)), ruck: rk, ruckMed: med(x.map(f => f.ruck)) }); } }
+    return out; };
+
+  /* ---- Gehlage: Minuten mit mindestens 60 Schritten, sonst über 20, sonst Senkrechte des H10 ---- */
+  const gehlage = (S, st) => { const c = new Map(); for (const t of st) { const k = Math.floor(t / 60000); c.set(k, (c.get(k) || 0) + 1); }
+    for (const [ja, txt] of [[v => v >= 60, "mindestens 60 Schritten"], [v => v > 20, "über 20 Schritten"]]) { const L = [...c].filter(x => ja(x[1])).map(x => S.lage(x[0] * 60000, x[0] * 60000 + 60000)).map(v => v && e1(v)).filter(Boolean);
+      if (L.length) { const v = e1([0, 1, 2].map(k => L.reduce((s, x) => s + x[k], 0))); if (v) return { v, quelle: `${L.length} Minuten mit ${txt}` }; } }
+    return { v: [-1, 0, 0], quelle: "Senkrechte des H10" }; };
+
+  /* ---- B1 Regungen und geschätzte Wachzeit ---- */
+  const regungen = (S, B, st, geh, PR, T0, Te) => { const W = 15000, k0 = Math.ceil(T0 / W) * W, n = Math.max(0, Math.floor((Te - k0) / W)), K = i => k0 + i * W;
+    const pl = Array.from({ length: n }, () => []); B.forEach(b => { if (b.ok && b.rr > 300 && b.rr < 2500) { const i = Math.floor((b.t - k0) / W); if (i >= 0 && i < n) pl[i].push(60000 / b.rr); } });
+    const hr = pl.map(med), br = [], fu = [], auf = [], lg = []; for (let i = 0; i < n; i++) { br.push(qu(S.md(K(i), K(i + 1)), 0.95)); fu.push(qu(S.aus(K(i), K(i + 1)), 0.95)); lg.push(S.lage(K(i), K(i + 1), 21)); auf.push(lg[i] ? wink(lg[i], geh.v) < 50 : false); }
+    const ruheN = i => [hr, br, fu].map(z => { const x = z.slice(i - 80, i - 48).filter(Number.isFinite); return x.length >= 16 ? med(x) : NaN; });
+    const bew = (i, a) => (br[i] > 3 * a[1] && br[i] > 15) || (fu[i] > 3 * a[2] && fu[i] > 30), max2 = (z, i) => { const x = [z[i], z[i + 1]].filter(Number.isFinite); return x.length ? Math.max(...x) : NaN; };
+    const R = []; let i = 80;
+    while (i < n - 1) { const a = ruheN(i), p = max2(hr, i), b = max2(br, i), f = max2(fu, i);
+      if (!(p > a[0] + 6 && ((b > 3 * a[1] && b > 15) || (f > 3 * a[2] && f > 30)))) { i++; continue; }
+      let r1 = null, r2 = null; for (let k = i + 1; k < n - 3 && r2 === null; k++) { let still = true, puls = true; for (let q = k; q < k + 4; q++) { if (bew(q, a)) still = false; if (!(hr[q] <= a[0] + 6)) puls = false; } if (still) { if (r1 === null) r1 = k; if (puls) r2 = k; } }
+      const v = S.lage(K(Math.max(0, i - 4)), K(i)), w = r1 !== null ? S.lage(K(r1), K(r1 + 4)) : null;
+      R.push({ i, t: K(i), a, p, b, f, r1, r2, ruheBew: r1 !== null ? K(r1) : null, ruheBewPuls: r2 !== null ? K(r2) : null, dreh: wink(v, w), im: R.some(x => x.i < i - 48 && (x.r1 === null ? n : x.r1) > i - 80) }); i = r1 !== null ? r1 : n; }
+    const mk = PR.filter(p => p.typ === "Marker").map(p => p.t); R.forEach(r => { let d = NaN; mk.forEach(t => { if (!(Math.abs(t - r.t) >= Math.abs(d))) d = t - r.t; }); r.marker = d; });
+    /* Wachzeit */
+    const Z = [], wk = PR.filter(p => p.typ === "Wecker" && /^Wecker (wieder )?an \(/.test(p.name || "")).map(p => p.t).sort((p, q) => p - q);
+    const sch = PR.filter(p => p.typ === "Schalter" && /^Tag/.test(p.name || "")).map(p => p.t).filter(t => t > T0 + 3600000), ende = sch.length ? sch[sch.length - 1] : Te;
+    const erste = t => { const u = Math.max(0, Math.floor((t - k0) / W)); for (let q = u; q < Math.min(n, u + 20); q++) { const a = q >= 80 ? ruheN(q) : null; if (a && bew(q, a)) return Math.max(t, K(q)); } return null; };
+    const wT = wk.map(t => ({ t, bew: erste(t) })), offen = R.filter(r => r.r1 === null).pop() || null, w1 = wT.find(x => x.bew !== null);
+    let morgen = null;
+    if (w1) morgen = { art: "morgens", a: w1.bew, b: ende, grund: "erste Bewegung am Wecker", vorher: offen && offen.t < wT[0].t ? offen.t : null };
+    else if (offen && offen.t < ende) morgen = { art: "morgens", a: offen.t, b: ende, grund: "letzte Regung, nach der keine Ruhe mehr folgt", vorher: null };
+    const stR = new Int32Array(n); for (const t of st) { const q = Math.floor((t - k0) / W); if (q >= 0 && q < n) stR[q]++; }
+    for (let q = 0; q < n; q++) { const hoch = auf[q] && !auf.slice(Math.max(0, q - 8), q).some(Boolean), geht = auf[q] && stR[q] >= 5; if (!hoch && !geht) continue; /* Schritte im Liegen sind Drehen im Bett */ if (morgen && K(q) >= morgen.a) break;
+      const v = R.filter(r => r.i <= q && (r.r1 === null || r.r1 >= q - 3)).pop(), a = v ? v.t : K(q), r = ruheN(Math.max(80, v ? v.i : q)); let e = n; for (let k = q + 1; k < n - 3; k++) { let ok = true; for (let y = k; y < k + 4; y++) if (auf[y] || stR[y] >= 5 || bew(y, r) || !lg[y]) ok = false; if (ok) { e = k; break; } }
+      const l = Z[Z.length - 1], x = { art: "nachts", a, b: K(e), grund: hoch ? "Aufrichten" : "Gehen", vorher: null, zensiert: e === n }; if (l && x.a <= l.b) l.b = Math.max(l.b, x.b); else Z.push(x); q = e; }
+    if (morgen) { Z.forEach(z => { if (z.b > morgen.a) z.b = morgen.a; }); Z.push(morgen); }
+    return { R, Z, wecker: wT }; };
+
+  /* ---- B4 Toilettenliste ---- */
+  const toilette = (I, S, st, quelle, geh, fahr, B) => { const W = 5000, PR = I.PR, mind = quelle === "Sense" ? 20 : 15, a0 = Math.ceil(S.von / W) * W, n = Math.max(0, Math.floor((S.bis - W - a0) / W) + (((S.bis - W - a0) % W) ? 1 : 0)), K = i => a0 + i * W;
+    const c = (u, v) => lb(st, v) - lb(st, u), arm = I.nacht && quelle === "Sense" && /arm|gelenk/i.test(I.trageort || "");
+    const wecker = PR.filter(p => p.typ === "Wecker" && /^Wecker still/.test(p.name || "")).map(p => p.t);
+    const klo = PR.filter(p => p.typ === "Marker" && /^Klo/.test(p.name || "")).sort((p, q) => p.t - q.t), einz = PR.filter(p => p.typ === "Marker" && /^Marker( \(Uhr\))?$/.test((p.name || "").trim()) && !wecker.some(w => Math.abs(w - p.t) < 15000)).map(p => p.t).sort((p, q) => p - q);
+    const wi = [], ok = []; for (let i = 0; i < n; i++) { const u = K(i), md = S.md(u, u + W), l = md.length >= 20 ? S.lage(u, u + W) : null, w = l ? wink(l, geh.v) : NaN; wi.push(w);
+      const lageOk = w <= 15 && c(u, u + W) === 0, ruhig = l && qu(md, 0.95) < 12 && (!arm || !(qu(S.aus(u, u + W), 0.95) >= 30)), taste = einz.some(t => t >= u - W && t < u + 2 * W && Math.abs(t - u - W / 2) <= W); ok.push(lageOk && (ruhig || taste) ? 1 : 0); }
+    const still = strecken(n, i => ok[i]).map(([p, q]) => { const a = K(p), b = K(q) + W, v = c(a - 60000, a), d = c(b, b + 60000); return { a, b, davor: v, danach: d, regel: v >= mind && d >= mind }; });
+    const Z = [], benutzt = new Set();
+    klo.forEach((m, mi) => { const zu = Math.min(m.t + 600000, mi + 1 < klo.length ? klo[mi + 1].t : Infinity), nah = still.filter(s => s.b > m.t - 120000 && s.a < Math.min(zu, m.t + 300000)), mitM = nah.filter(s => einz.some(t => t >= s.a && t < s.b)), reg = nah.filter(s => s.regel && s.b > m.t);
+      const frei = einz.find(t => t > m.t && t < Math.min(zu, m.t + 300000)); /* einzelner Marker, aber nicht im Stillstehen: dann gilt keine Stelle, die Haltung kommt aus der Zeit danach */
+      const s = mitM[0] || (frei ? null : reg[0] || nah.filter(x => x.regel).pop() || nah.filter(x => x.b > m.t).sort((p, q) => (q.b - q.a) - (p.b - p.a))[0]) || null; if (s) benutzt.add(s);
+      const e = (s && einz.filter(t => t >= s.a && t < s.b).length ? einz.filter(t => t >= s.a) : einz.filter(t => t > m.t)).filter(t => t < Math.min(zu, m.t + 300000 + (s ? s.b - s.a : 0)));
+      let w = []; if (s) for (let i = 0; i < n; i++) if (K(i) >= s.a && K(i) < s.b) w.push(wi[i]); if (!s) { const i0 = Math.max(0, Math.floor(((frei || m.t) - a0) / W)); for (let i = i0; i < Math.min(n, i0 + 60); i++) { if (c(K(i), K(i) + W)) { if (w.length >= 3) break; w = []; continue; } w.push(wi[i]); } }
+      Z.push({ art: "Marker", name: m.name, t: m.t, s, beginn: e.length ? e[0] : null, ende: e.length > 1 ? e[1] : null, winkel: med(w), davor: s ? s.davor : c(m.t - 60000, m.t), danach: s ? s.danach : c(m.t, m.t + 180000) }); });
+    still.filter(s => s.regel && !benutzt.has(s)).forEach(s => { const e = einz.filter(t => t >= s.a && t < s.b), w = []; for (let i = 0; i < n; i++) if (K(i) >= s.a && K(i) < s.b) w.push(wi[i]); let d = NaN; klo.forEach(m => { if (!(Math.abs(m.t - s.a) >= Math.abs(d))) d = m.t - s.a; });
+      Z.push({ art: "Kandidat ohne Marker", name: "", t: s.a, s, beginn: e.length ? e[0] : null, ende: e.length > 1 ? e[1] : null, winkel: med(w), davor: s.davor, danach: s.danach, kloAbstand: d }); });
+    Z.sort((p, q) => p.t - q.t);
+    const Bt = B.map(b => b.t), rms = (u, v) => { let s = 0, k = 0; for (let i = Math.max(1, lb(Bt, u)); i < B.length && Bt[i] < v; i++) { const p = B[i - 1], q = B[i]; if (p.ok && q.ok && p.rr > 300 && q.rr > 300 && p.rr < 2000 && q.rr < 2000 && Bt[i] - Bt[i - 1] < 2500 && Math.abs(q.rr / p.rr - 1) < 0.5) { s += (q.rr - p.rr) ** 2; k++; } } return k >= 5 ? Math.sqrt(s / k) : NaN; };
+    const o2 = I.o2 || [], o2t = o2.map(o => o.t), az = (I.belt || []).filter(x => x.dauer > 0), azt = az.map(x => x.t);
+    Z.forEach((z, zi) => { z.nr = zi + 1; const a = z.s ? z.s.a : z.t, b = z.s ? z.s.b : (z.ende || z.beginn || z.t), wa = z.beginn, we = z.ende || (z.s && wa && wa < b ? b : null);
+      z.rmssd = [rms(a - 300000, a), rms(a, wa || b), wa && we ? rms(wa, we) : NaN, rms(we || b, (we || b) + 300000)];
+      z.haltung = z.winkel >= 25 ? "wahrscheinlich sitzend" : "unklar"; z.auto = fahr.some(f => z.t >= f.a && z.t < f.b);
+      z.verlauf = []; const u0 = Math.floor((a - 300000) / W) * W; for (let u = u0; u < a + 600000; u += W) { const h = [], pa = [], pi = []; for (let i = lb(Bt, u); i < B.length && Bt[i] < u + W; i++) { const q = B[i]; if (!q.ok) continue; if (q.rr > 300 && q.rr < 2000) h.push(60000 / q.rr); if (Number.isFinite(q.pa)) pa.push(q.pa); if (q.pi > 0) pi.push(q.pi); }
+        if (!pi.length) for (let i = lb(o2t, u); i < o2.length && o2t[i] < u + W; i++) if (o2[i].pi > 0) pi.push(o2[i].pi);
+        let j = lb(azt, u + W) - 1; const zug = j >= 0 && azt[j] + az[j].dauer * 1000 >= u ? az[j] : null;
+        z.verlauf.push({ t: u, s: Math.round((u - a) / 1000), puls: med(h), pa: med(pa), pi: med(pi), af: zug ? 60 / zug.dauer : NaN, at: zug && Number.isFinite(zug.tiefe) ? zug.tiefe : NaN, schritte: c(u, u + W) }); } });
+    return { Z, still, mind, arm }; };
+
+  const rechne = I => { const J = I.J, T0 = J.t0_epoch_ms, F = [], R = {}, files = [], info = [];
+    const p2 = n => String(n).padStart(2, "0"), dS = e => { const d = new Date(e); return `${p2(d.getDate())}.${p2(d.getMonth() + 1)}.${d.getFullYear()}`; }, tS = e => { if (e === null || !Number.isFinite(e)) return ""; const d = new Date(e); return `${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`; };
+    const nm = (v, d) => v === null || v === undefined || !Number.isFinite(v) ? "" : v.toFixed(d || 0).replace(".", ","), datei = (name, kopf, Z) => files.push({ name, text: [kopf].concat(Z.map(z => z.join(";"))).join("\n") });
+    const teil = (name, fn) => { try { fn(); } catch (e) { F.push(`${name}: ${(e && e.message) || e}`); } if (I.tick) I.tick(); }; /* I.tick wirft nur beim Abbruch des Laufs */
+    const PR = I.PR = (J.protokoll || []).filter(p => Number.isFinite(p.t)).map(p => ({ t: T0 + p.t, typ: p.typ, name: p.name })), s = J.schlaege || { t: [], rr: [], ok: [] }, pi = s.pi || [], pa = s.pulsankunft_ms || [];
+    const B = s.t.map((t, i) => ({ t: T0 + t, rr: s.rr[i], ok: !!s.ok[i] || (!!s.ekg_da && !s.ekg_da[i]) /* lief kein EKG, gilt der Schlag des Gurts, wie im Bericht */, pi: pi[i], pa: pa[i] === null ? NaN : pa[i] })).sort((p, q) => p.t - q.t);
+    const S = strom(J), sp = Float64Array.from((J.schritte || []).map(q => T0 + q.t)).sort(); let te = B.length ? B[B.length - 1].t : 0; te = Math.max(te, S.bis || 0);
+    { const o = PR.filter(p => p.typ === "Trageort Sense").pop(); I.trageort = o ? o.name : ""; }
+    let sb = new Float64Array(0); R.bl = [];
+    if (I.A && I.A.t.length) { teil("Schritte aus der Brust", () => { sb = schritteBrust(I.A); }); teil("Autofahren", () => { R.bl = fahrten(I.A, sb).bl; if (R.bl.length) datei("Autofahren_Kandidaten.csv", "Datum;Beginn;Ende;Epoch_Beginn_ms;Epoch_Ende_ms;Dauer_min;Zittern_mg;Lagewechsel_Grad_pro_min", R.bl.map(f => [dS(f.a), tS(f.a), tS(f.b), f.a, f.b, nm((f.b - f.a) / 60000), nm(f.vib, 1), nm(f.ang)])); info.push(`${R.bl.length} Fahrten`); }); }
+    const quelle = I.nacht && S.F.length && sp.length ? "Sense" : "Brust", st = quelle === "Sense" ? sp : sb; R.quelle = quelle; R.schritte = st;
+    const geh = S.B.length ? gehlage(S, st) : null; R.geh = geh;
+    if (I.nacht && S.B.length) teil("Regungen", () => { const Q = regungen(S, B, st, geh, PR, T0, Math.min(te, I.ende || Infinity)); R.reg = Q;
+      datei("Regungen.csv", "Datum;Beginn;Epoch_ms;Ruhe_Puls;Ruhe_Brust_mg;Ruhe_Sense_mg;Puls_max;Brust_max_mg;Sense_max_mg;Ruhe_nach_Bewegung;Ruhe_nach_Bewegung_und_Puls;Minuten_bis_Ruhe_Bewegung;Minuten_bis_Ruhe_Bewegung_und_Puls;andere_Regung_im_Ruheniveau;Drehung_Brust_Grad;Abstand_naechster_Marker_s", Q.R.map(r => [dS(r.t), tS(r.t), r.t, nm(r.a[0], 1), nm(r.a[1], 1), nm(r.a[2], 1), nm(r.p, 1), nm(r.b, 1), nm(r.f, 1), tS(r.ruheBew), tS(r.ruheBewPuls), r.ruheBew ? nm((r.ruheBew - r.t) / 60000, 2) : "", r.ruheBewPuls ? nm((r.ruheBewPuls - r.t) / 60000, 2) : "", r.im ? "ja" : "nein", nm(r.dreh), nm(r.marker / 1000)]));
+      datei("Wachzeit_geschaetzt.csv", "Art;Datum;Beginn;Ende;Epoch_Beginn_ms;Epoch_Ende_ms;Dauer_min;Grund;Regung_ohne_Ruhe_schon_vor_dem_Wecker;Bewegung_an_Weckern", Q.Z.map(z => [z.art, dS(z.a), tS(z.a), tS(z.b), z.a, Math.round(z.b), nm((z.b - z.a) / 60000, 1), z.grund, tS(z.vorher), z.art === "morgens" && Q.wecker.length ? `${Q.wecker.filter(w => w.bew !== null).length} von ${Q.wecker.length}` : ""]));
+      info.push(`${Q.R.length} Regungen, ${Q.Z.length} geschätzte Wachzeiten`); });
+    if (I.gurt && I.gurt.t.length) teil("Atemhub klein", () => { const Z = R.hub = atemhub(I.gurt); datei("Atemhub_klein.csv", "Art;Weg;Datum;Beginn;Ende;Epoch_Beginn_ms;Epoch_Ende_ms;Bandpass_Beginn;Bandpass_Dauer_s;Bandpass_Hub_N;Bandpass_Bezug_N;ohne_Filter_Beginn;ohne_Filter_Dauer_s;ohne_Filter_Hub_N;ohne_Filter_Bezug_N", Z.map(z => [z.art, z.weg, dS(z.a), tS(z.a), tS(z.b), Math.round(z.a), Math.round(z.b)].concat([z.bp, z.of].flatMap(x => x ? [tS(x.a), nm(x.d, 1), nm(x.hub, 3), nm(x.bezug, 3)] : ["", "", "", ""])))); info.push(`${Z.filter(z => z.art === "Kandidat").length}-mal Atemhub klein`); });
+    if (I.ppg && I.ppg.length) teil("Sense wandert", () => { const Z = R.sense = sense(I.ppg); datei("Sense_Abschnitte.csv", "Datum;Beginn;Ende;Epoch_Beginn_ms;Epoch_Ende_ms;Dauer_min;Pegel_davor;Pegel_waehrend;Pegel_danach;Ruck_max;Ruck_Median", Z.map(z => [dS(z.a), tS(z.a), tS(z.b), z.a, z.b, nm((z.b - z.a) / 60000, 1), nm(z.davor), nm(z.waehrend), nm(z.danach), nm(z.ruck), nm(z.ruckMed)])); info.push(`${Z.length} Abschnitte des Sense`); });
+    if (S.B.length) teil("Toilettenliste", () => { const Q = R.toi = toilette(I, S, st, quelle, geh, R.bl, B), Z = Q.Z;
+      datei("Toilette.csv", "Nr;Art;Marker;Datum;Marker_Zeit;Stillstehen_Beginn;Stillstehen_Ende;Stillstehen_s;Beginn_Wasserlassen;Ende_Wasserlassen;Epoch_Bezug_ms;Winkel_zur_Gehlage_Grad;Haltung;Schritte_Minute_davor;Schritte_Minute_danach;Schritte_aus;Gehlage_aus;RMSSD_davor_ms;RMSSD_Stillstehen_ms;RMSSD_Wasserlassen_ms;RMSSD_danach_ms;im_Auto_Kandidat;Abstand_Klo_Marker_s", Z.map(z => [z.nr, z.art, z.name, dS(z.t), z.art === "Marker" ? tS(z.t) : "", z.s ? tS(z.s.a) : "", z.s ? tS(z.s.b) : "", z.s ? nm((z.s.b - z.s.a) / 1000) : "", tS(z.beginn), tS(z.ende), Math.round(z.s ? z.s.a : z.t), nm(z.winkel), z.haltung, z.davor, z.danach, quelle, geh.quelle, ...z.rmssd.map(x => nm(x, 1)), z.auto ? "ja" : "nein", nm(z.kloAbstand / 1000)]));
+      if (Z.length) datei("Toilette_Verlauf.csv", "Nr;Datum;Zeit;Epoch_ms;Sekunden_ab_Bezug;Puls;Pulsankunft_ms;PI_Prozent;Atemzuege_pro_min;Atemtiefe_N;Schritte", Z.flatMap(z => z.verlauf.map(v => [z.nr, dS(v.t), tS(v.t), v.t, v.s, nm(v.puls, 1), nm(v.pa), nm(v.pi, 1), nm(v.af, 1), nm(v.at, 2), v.schritte])));
+      info.push(`Toilettenliste ${Z.filter(z => z.art === "Marker").length} mit Marker, ${Z.filter(z => z.art !== "Marker").length} Kandidaten`); });
+    return { files, info: info.join(", "), fehler: F, R }; };
+  return { ppgFenster, rechne, schritteBrust, fahrten, atemhub, sense, bandpass };
+})();
 async function buildZip(opts) {
-  opts = opts || {};
+  opts = opts || {}; const LF = opts.lauf || null; /* 4.5.0: der Lauf, zu dem dieser Bericht gehört */
   const A0 = Number.isFinite(opts.a) ? opts.a : -Infinity, B0 = Number.isFinite(opts.b) ? opts.b : Infinity;
-  $("savestatus").textContent = "Stelle Daten zusammen …"; vsStep("Puffer sichern");
-  await flush(); vsStep("Lesen");
+  $("savestatus").textContent = "Stelle Daten zusammen …"; vsStep("Puffer sichern", LF);
+  await flush(); vsStep("Lesen", LF);
   const KINDS = ["log", "beat", "snd", "evt", "acc", "ecg", "sync", "atem", "temp", "foot", "ppg", "vhr", "gyro", "ruuvi", "bat", "rb", "ox", "oxw"];
-  let RM = await readKinds(KINDS.filter(k => k !== "log"), A0, B0); let ALL = await Promise.all(KINDS.map(k => k === "log" ? (Number.isFinite(A0) ? readKinds(["log"], A0 - 36 * 3600000, (Number.isFinite(B0) ? B0 : Date.now()) + 3600000).then(o => o.log) : readKind(k)) : RM[k])); /* 4.0.0: Protokoll von der Karte ab 36 h vor Beginn */ /* 2.7: ein Durchlauf über den Zeitbereich */
-  vsStep("Aufbereiten");
+  let RM = await readKinds(KINDS.filter(k => k !== "log"), A0, B0, LF); let ALL = await Promise.all(KINDS.map(k => k === "log" ? (Number.isFinite(A0) ? readKinds(["log"], A0 - 36 * 3600000, (Number.isFinite(B0) ? B0 : Date.now()) + 3600000, LF).then(o => o.log) : readKind(k)) : RM[k])); /* 4.0.0: Protokoll von der Karte ab 36 h vor Beginn */ /* 2.7: ein Durchlauf über den Zeitbereich */
+  vsStep("Aufbereiten", LF);
   let W = ALL.map((arr, i) => arr.filter(d => { const t = recTime(KINDS[i], d); return t >= A0 && t < B0; }));
   /* Trageorte gelten weiter: letzter Eintrag vor dem Fenster wird an den Anfang gelegt */
   if (Number.isFinite(A0)) ["Trageort", "Trageort Ruuvi", "Trageort Sense", "Proband"].forEach(typ => { const r = ALL[0].filter(x => x.typ === typ && x.start < A0).pop(); if (r && !W[0].some(x => x.typ === typ && x.start < A0 + 60000)) W[0].unshift(Object.assign({}, r, { start: A0 })); });
@@ -4941,13 +5183,16 @@ async function buildZip(opts) {
   const out = files.map(f => ({ name: P + f.name, data: enc.encode("﻿" + f.text) }));
   /* 2.9.7: Rohwelle des Oxymeters auch im Sessionpaket (gleicher Aufbau wie PW_*.bin im Pulswelle-Paket) */
   if (OXW && OXW.length && !opts.noRaw) try { const d = oxwBin(OXW); if (d) out.push({ name: P + "Pulswelle.bin", data: d }); } catch (e) { addEntry({ typ: "Fehler", name: "Pulswelle im Paket: " + (e.message || e), start: Date.now() }); }
+  const mitKand = opts.kind !== "Session"; let ppgW = null, o2L = []; /* 4.5.0: Gruppe B nur im Nacht- und Tagespaket */
   let sp = null, kern = null, JoZ = null, kernObj = null; window.lastKern = null; window.lastStrom = null;
   const beltCsv = () => { if (belt && belt.list.length && !opts.noRaw) { const s = ["Datum;Zeit;Epoch_ms;Einatmen_s;Ausatmen_s;Dauer_s;Atemzuege_pro_min;Tiefe_N;Tiefe_Prozent"]; belt.list.forEach(c => s.push([...tcols(c.t), num(c.ein, 2), num(c.aus, 2), num(c.dauer, 2), num(60 / c.dauer), num(c.tiefe, 2), Number.isFinite(c.prozent) ? num(c.prozent) : ""].join(";"))); out.push({ name: P + "Atemzuege_Gurt.csv", data: enc.encode("\ufeff" + s.join("\n")) }); } };
   const nacht = opts.nacht !== undefined ? !!opts.nacht : $("nacht").checked;
   try {
-    vsStep("Rechnen");
+    vsStep("Rechnen", LF);
     { /* 3.1.3 (Umbau 106, Stufe A): Die Pakete von Brust, Fuß und Drehrate gehören ab hier nur noch der Rechnung; sie werden dort nach dem Aufbereiten freigegeben. Vorher hielt der Abschluss sie bis zum Ende, und lange Aufnahmen mit 220 Hz beendeten die Seite. */
-      const D = { L, BT, AC, EC, SY, AT, TP, FT: nacht ? FT0 : FT0.filter(c => (c.w || "Fuß") === "Fuß") /* 4.4.0 (Todo 132): nachts zählt die Bewegung des Sense auch am Arm oder Handgelenk (52 Hz neben der Pulswelle) */, FA: FT0, GY, RU, BA, offs, nacht, belt, rbF: RB.length ? rbFlat(RB) : null, OX: OX || [], OXW: OXW || [] };
+      const D = { lauf: LF, L, BT, AC, EC, SY, AT, TP, FT: nacht ? FT0 : FT0.filter(c => (c.w || "Fuß") === "Fuß") /* 4.4.0 (Todo 132): nachts zählt die Bewegung des Sense auch am Arm oder Handgelenk (52 Hz neben der Pulswelle) */, FA: FT0, GY, RU, BA, offs, nacht, belt, rbF: RB.length ? rbFlat(RB) : null, OX: OX || [], OXW: OXW || [] };
+      /* 4.5.0 (B3): Fensterwerte der Pulswelle vor dem Freigeben der Pakete */
+      if (mitKand && PP && PP.length) try { vsStep("Pulswelle in Fenstern", LF); ppgW = KD.ppgFenster(PP.slice().sort((p, q) => p.t - q.t)); laufOk(LF); } catch (e) { if (e && e.laufAb) throw e; addEntry({ typ: "Fehler", name: "Kandidaten, Sense wandert: " + (e.message || e), start: Date.now() }); }
       RM = null; ALL = null; W = null; AC = null; FT0 = null; GY = null; PP = null; EC = null;
       sp = await buildSpar(D, id); }
     if (sp && sp.raw && belt) sp.raw.belt = belt;
@@ -4967,7 +5212,7 @@ async function buildZip(opts) {
     addEntry({ typ: "Daten", name: "Auswertung " + (opts.kind || "Speicher") + ": " + sp.info, start: Date.now() });
     if (nacht && sp.raw && sp.raw.NE) {
       try {
-        $("savestatus").textContent = "Rechne die Nachtauswertung …"; vsStep("Nachtauswertung"); await wait(20);
+        $("savestatus").textContent = "Rechne die Nachtauswertung …"; vsStep("Nachtauswertung", LF); await wait(20);
         const raw = sp.raw, nachtTxt = dstamp(new Date(raw.T0));
         const rep = nightReport(raw, pid, nachtTxt);
         { const Lg = L; const last = typ => { const r = Lg.filter(x => x.typ === typ); return r.length ? r[r.length - 1].name : null; };
@@ -4982,14 +5227,15 @@ async function buildZip(opts) {
         out.unshift({ name: P + "Zuckungen.xlsx", data: xl }, { name: P + "Nachtbericht.pdf", data: pdf });
         try { const ks = nightKern(rep, raw, pid, nachtTxt, pulseMin, L); try { kernObj = JSON.parse(ks); } catch (e4) {} const kj = enc.encode(ks); kern = { name: P + "Nachtkern.json", data: kj }; window.lastKern = kern; out.push(kern); } catch (e3) { out.push({ name: P + "Fehler_Kerndatei.txt", data: enc.encode(String(e3 && e3.stack || e3)) }); }
         addEntry({ typ: "Daten", name: `Nachtauswertung: ${rep.zu.length} Zuckungen, ${rep.valid.length} gültig`, start: Date.now() });
-      } catch (e2) { out.push({ name: P + "Fehler_Nachtauswertung.txt", data: enc.encode(String(e2 && e2.stack || e2)) }); }
+      } catch (e2) { if (e2 && e2.laufAb) throw e2; out.push({ name: P + "Fehler_Nachtauswertung.txt", data: enc.encode(String(e2 && e2.stack || e2)) }); }
     }
   } catch (e) {
+    if (e && e.laufAb) throw e;
     out.push({ name: P + "Fehler_Auswertung.txt", data: enc.encode(String(e && e.stack || e)) });
     addEntry({ typ: "Fehler", name: "Auswertung fehlgeschlagen: " + (e.message || e), start: Date.now() });
   }
   /* 2.9.8: Zusatzschicht (Paket.json, Wachzeiten.csv, Minuten.csv, Ergänzung der Kerndatei); ein Fehler hier lässt das Paket unberührt */
-  try { if (sp && sp.json) { $("savestatus").textContent = "Schreibe die Zusatztabellen …"; vsStep("Zusatztabellen"); await wait(20);
+  try { if (sp && sp.json) { $("savestatus").textContent = "Schreibe die Zusatztabellen …"; vsStep("Zusatztabellen", LF); await wait(20);
       if (!JoZ) JoZ = JSON.parse(sp.json);
       const zz = vsZusatz(JoZ, kernObj, belt && belt.list ? belt.list : null, { P, version: VS_VERSION, kind: opts.kind || (nacht ? "Nacht" : "Messung"), nacht, pid,
         phaseP: (typeof VS !== "undefined" && VS && VS.phaseStart) ? `${pid || "ohneID"}_${st12(VS.phaseStart)}_` : null,
@@ -4997,13 +5243,21 @@ async function buildZip(opts) {
       zz.files.forEach(f => out.push({ name: P + f.name, data: enc.encode((/\.csv$/.test(f.name) ? "\ufeff" : "") + f.text) }));
       if (kern && zz.kern) kern.data = enc.encode(JSON.stringify(zz.kern));
       addEntry({ typ: "Daten", name: "Zusatztabellen: " + zz.info, start: Date.now() }); } }
-  catch (e) { out.push({ name: P + "Fehler_Zusatz.txt", data: enc.encode(String(e && e.stack || e)) }); addEntry({ typ: "Fehler", name: "Zusatztabellen: " + (e.message || e), start: Date.now() }); }
-  try { if (Number.isFinite(A0) && Number.isFinite(B0)) await vsO2Co2(out, P, A0, B0); } catch (e) { addEntry({ typ: "Fehler", name: "O2Ring und CO₂ im Paket: " + (e.message || e), start: Date.now() }); }
-  JoZ = null; kernObj = null;
-  $("savestatus").textContent = "Packe ZIP …"; vsStep("Packen");
-  if (opts.zipLater) { const zipP = makeZip8(out); zipP.catch(() => {}); vsStep(null); /* 3.0.0: das ZIP entsteht im Hintergrund, während die Dateien geschrieben werden */
+  catch (e) { if (e && e.laufAb) throw e; out.push({ name: P + "Fehler_Zusatz.txt", data: enc.encode(String(e && e.stack || e)) }); addEntry({ typ: "Fehler", name: "Zusatztabellen: " + (e.message || e), start: Date.now() }); }
+  try { if (Number.isFinite(A0) && Number.isFinite(B0)) o2L = (await vsO2Co2(out, P, A0, B0, LF)) || []; } catch (e) { if (e && e.laufAb) throw e; addEntry({ typ: "Fehler", name: "O2Ring und CO₂ im Paket: " + (e.message || e), start: Date.now() }); }
+  /* 4.5.0 (Gruppe B): nur mitschreiben. Ein Fehler hier ergibt eine Zeile im Protokoll, der Bericht bleibt unberührt */
+  if (mitKand && JoZ) try { vsStep("Kandidaten", LF); $("savestatus").textContent = "Schreibe die Kandidaten …"; await wait(20);
+      const g = sp && sp.raw && sp.raw.rbRaw, KE = KD.rechne({ J: JoZ, A: (sp && sp.raw && sp.raw.A) || null, gurt: g && g.t.length ? g : null, belt: belt && belt.list ? belt.list : null, ppg: ppgW, o2: o2L, nacht, ende: Number.isFinite(B0) ? B0 : null, tick: () => laufOk(LF) });
+      KE.files.forEach(f => out.push({ name: P + f.name, data: enc.encode("\ufeff" + f.text) }));
+      const pj = out.findIndex(f => f.name === P + "Paket.json"); if (pj >= 0) { const pk = JSON.parse(new TextDecoder().decode(out[pj].data)); pk.dateien = (pk.dateien || []).concat(KE.files.map(f => P + f.name)); out[pj] = { name: out[pj].name, data: enc.encode(JSON.stringify(pk, null, 1)) }; }
+      addEntry({ typ: "Daten", name: "Kandidaten (nur mitgeschrieben): " + (KE.info || "keine Daten"), start: Date.now() });
+      KE.fehler.forEach(x => addEntry({ typ: "Fehler", name: "Kandidaten, " + x, start: Date.now() })); }
+    catch (e) { if (e && e.laufAb) throw e; addEntry({ typ: "Fehler", name: "Kandidaten: " + (e.message || e), start: Date.now() }); }
+  ppgW = null; o2L = null; JoZ = null; kernObj = null;
+  $("savestatus").textContent = "Packe ZIP …"; vsStep("Packen", LF);
+  if (opts.zipLater) { const zipP = makeZip8(out, LF); zipP.catch(() => {}); vsStep(null); /* 3.0.0: das ZIP entsteht im Hintergrund, während die Dateien geschrieben werden */
     return { blob: null, zipP, name: P + (opts.kind || "Messung") + ".zip", list: out.map(f => f.name).join(", "), kern, out, sp, raw: { EC: null, OXW } }; }
-  const blob = await makeZip8(out); vsStep(null);
+  const blob = await makeZip8(out, LF); vsStep(null);
   return { blob, name: P + (opts.kind || "Messung") + ".zip", list: out.map(f => f.name).join(", "), kern, out, sp, raw: { EC: null, OXW } };
 }
 /* Ordner merken: Handle in eigener IndexedDB, je Player ein Ordner (Tagesdaten oder Nachtdaten) */
@@ -5072,7 +5326,7 @@ function ekgUhrFit(uhrMin) { const out = {};
   return out; }
 async function rohEkgExport(say, opt) {
   /* 2.8: Zeitbereich, 16 Bit; 2.9: abgeschlossene Stunden aus dem Stundenzwischenspeicher */
-  opt = opt || {}; await flush();
+  opt = opt || {}; const LF = opt.lauf || null; laufOk(LF); await flush();
   const now = Date.now(); let a0, b0;
   if (Number.isFinite(opt.a)) { a0 = opt.a; b0 = Number.isFinite(opt.b) ? opt.b : now; }
   else { const fl = await vsFirstLast(); if (fl.f == null) throw new Error("Gerätespeicher ist leer");
@@ -5081,10 +5335,10 @@ async function rohEkgExport(say, opt) {
   const uhrMin = new Map(); /* 2.9.8: je Sitzung und Minute das Paket mit der kleinsten Verspätung (Gerätezeit, Ankunft minus Gerätezeit) */
   const cdir = opt.ecg ? null : await ekgCacheDir(); /* 3.0.0: liegen die Pakete des Berichts schon vor, wird nichts noch einmal gelesen */
   for (let a = Math.floor(a0 / H) * H; a < b0; a += H) {
-    say(`Lese EKG ${pad(new Date(a).getHours())}:00 …`);
+    laufOk(LF); say(`Lese EKG ${pad(new Date(a).getHours())}:00 …`);
     const whole = a >= a0 && a + H <= b0 && a + H < now - 120000; let E = null;
     if (whole && cdir) { E = await ekgCacheGet(cdir, a); if (E) ausC++; }
-    if (!E) { const pk = (opt.ecg ? opt.ecg : ((await readKinds(["ecg"], Math.max(a, a0), Math.min(a + H, b0))).ecg || [])).filter(p => p && p.v && p.v.length && p.t >= Math.max(a, a0) && p.t < Math.min(a + H, b0)).sort((p, q) => p.t - q.t);
+    if (!E) { const pk = (opt.ecg ? opt.ecg : ((await readKinds(["ecg"], Math.max(a, a0), Math.min(a + H, b0), LF)).ecg || [])).filter(p => p && p.v && p.v.length && p.t >= Math.max(a, a0) && p.t < Math.min(a + H, b0)).sort((p, q) => p.t - q.t);
       if (!pk.length) continue; E = ekgHourEnc(pk); if (whole && cdir) { try { await ekgCachePut(cdir, a, E); } catch (e) {} } }
     for (const k in E.offs) if (offs[k] === undefined || E.offs[k] < offs[k]) offs[k] = E.offs[k];
     try { for (let i = 0; i < E.n; i++) { const sn = String(E.sess[E.meta[4 * i + 2]]), x = E.meta[4 * i + 1] / 1000, o = E.meta[4 * i] - x; let m = uhrMin.get(sn); if (!m) uhrMin.set(sn, m = new Map()); const b = Math.floor(x / 60000), e = m.get(b); if (!e || o < e[1]) m.set(b, [x, o]); } } catch (e) {}
@@ -5101,9 +5355,9 @@ async function rohEkgExport(say, opt) {
     dateien: liste };
   files.unshift({ name: "info.json", data: new TextEncoder().encode(JSON.stringify(info, null, 1)) });
   say("Packe ZIP …");
-  const blob = await makeZip8(files), name = opt.name || `RohEKG_${idstamp(new Date(tA))}_bis_${idstamp(new Date(tB))}.zip`, parts = opt.parts || [...vsDayParts(vsDayOf(tA)), "RohEKG"];
+  laufOk(LF); const blob = await makeZip8(files, LF), name = opt.name || `RohEKG_${idstamp(new Date(tA))}_bis_${idstamp(new Date(tB))}.zip`, parts = opt.parts || [...vsDayParts(vsDayOf(tA)), "RohEKG"];
   let ort = "Downloads"; const h = await vsRoot(false);
-  if (h) { const dir = await vsSub(h, parts); await vsPut(dir, name, blob); ort = parts.join("/"); }
+  if (h) { const dir = await vsSub(h, parts, LF); await vsPut(dir, name, blob); ort = parts.join("/"); }
   else if (opt.parts) throw new Error("kein Speicherordner"); else vsDownload(blob, name);
   addEntry({ typ: "Daten", name: `Roh-EKG gespeichert: ${name}, ${nAll} Werte, ${(blob.size / 1e6).toFixed(1).replace(".", ",")} MB, ${ort}, ${ausC} Stunden vorab`, start: Date.now() });
   return `${(blob.size / 1e6).toFixed(1).replace(".", ",")} MB, ${files.length - 1} Stunden, in ${ort}`;
@@ -5141,63 +5395,90 @@ async function rohBewExport(say) {
   return `${(blob.size / 1e6).toFixed(1).replace(".", ",")} MB, ${liste.length} Dateien, in ${ort}`; }
 /* ===== 3.1.2.2: alle Rohdaten aus dem Gerätespeicher exportieren, Stunde für Stunde, ohne alles im Speicher zu halten ===== */
 const ROH_BIN = ["foot", "gyro", "acc"], ROH_BIG = ["ecg", "oxw", "snd", "ppg"];
-async function rohAllExport(say) {
-  await flush(); const now = Date.now(), fl = await vsFirstLast(); if (fl.f == null) throw new Error("Gerätespeicher ist leer");
-  const first = await vsRecAt(fl.f); let a0 = first && Number.isFinite(recTime(first.k || "", first) ) ? recTime(first.k || "", first) : (first && Number.isFinite(first.t) ? first.t : now - 40 * 3600000);
+/* 4.5.0 (A9): fester Platz je Stunde: <Kalendertag>/RohAlles/<Art>/<Art>_JJJJMMTT-HH. Fertige Dateien werden weder gelesen noch geschrieben.
+   Fertig: der Export, der sie schrieb, lief mindestens 3 Stunden nach dem Ende der Stunde, und die Größe stimmt noch. log, evt und beat immer neu. */
+const ROH_ALL = ["acc", "atem", "bat", "beat", "co2", "ecg", "evt", "foot", "gyro", "log", "o2", "ox", "oxw", "ppg", "rb", "ruuvi", "snd", "sync", "temp", "vhr"], ROH_IMMER = ["log", "evt", "beat"], ROH_WARTE = 3 * 3600000;
+const ROH_TEXT = { format: "Vitalspur-RohAlles", version: 2,
+  aufbau: "Je Art ein Ordner, je Stunde eine Datei. foot, gyro, acc als <art>_JJJJMMTT-HH.bin im Format VSR1 (wie RohBewegung: Uint32 'VSR1', n, m, 0; Float64[4n] t_ms, us, Index in sitzungen, Rate; Uint32[n] Werte je Paket; Float32[m] Werte, je drei ein Zeitpunkt). Alle anderen Arten als <art>_JJJJMMTT-HH.jsonl, je Zeile ein Datensatz so, wie er im Gerätespeicher liegt (beat: [t, rr, Sitzung, Ankunft …]; log: {typ, name, start, end …}; ecg: {t, us, r, s, v}; ox, oxw, rb, temp, bat, sync usw.).",
+  zeit: "Zeitpunkt eines Datensatzes: log start, beat [0], sonst t (Epoch ms, Handyuhr).", fertig: "fertig = der Export lief mindestens 3 Stunden nach dem Ende der Stunde. saetze = Datensätze (bei .bin Pakete), bytes = Größe der Datei. leer = zu dieser Stunde lag nichts vor." };
+/* eine Stunde einer Art in eine Datei fassen; null, wenn nichts da ist */
+function rohDatei(k, hs, L) {
+  L = (L || []).filter(d => d && Number.isFinite(recTime(k, d))); if (!L.length) return null;
+  L.sort((p, q) => recTime(k, p) - recTime(k, q)); const t0 = recTime(k, L[0]), t1 = recTime(k, L[L.length - 1]);
+  if (ROH_BIN.includes(k)) {
+    const pk = L.filter(p => p.v && p.v.length); if (!pk.length) return null;
+    const n = pk.length; let m = 0; pk.forEach(p => m += p.v.length);
+    const meta = new Float64Array(4 * n), cnt = new Uint32Array(n), val = new Float32Array(m), sl = []; let j = 0;
+    pk.forEach((p, i) => { let si = sl.indexOf(String(p.s)); if (si < 0) { sl.push(String(p.s)); si = sl.length - 1; }
+      meta[4 * i] = p.t; meta[4 * i + 1] = Number.isFinite(p.us) ? p.us : NaN; meta[4 * i + 2] = si; meta[4 * i + 3] = p.r || 0; cnt[i] = p.v.length; for (const x of p.v) val[j++] = x; });
+    return { name: `${k}_${hs}.bin`, blob: new Blob([new Uint32Array([0x31525356, n, m, 0]), meta, cnt, val]), saetze: n, t0, t1, info: { art: k, format: "VSR1", sitzungen: sl, pakete: n, werte: m, von: stamp(new Date(pk[0].t)), bis: stamp(new Date(pk[n - 1].t)),
+      ort: k === "foot" ? (pk.find(p => p.w) || {}).w || null : null, faktor_drehrate: k === "gyro" ? (pk.find(p => p.fo) || {}).fo || null : null } }; }
+  return { name: `${k}_${hs}.jsonl`, blob: new Blob(L.map(d => JSON.stringify(d) + "\n")), saetze: L.length, t0, t1, info: { art: k, format: "JSON je Zeile", von: stamp(new Date(t0)), bis: stamp(new Date(t1)) } };
+}
+const rohName = (k, hs) => `${k}_${hs}.${ROH_BIN.includes(k) ? "bin" : "jsonl"}`;
+async function rohVorhanden(dir, name) { try { return await (await dir.getFileHandle(name)).getFile(); } catch (e) { if (e && e.name === "NotFoundError") return null; throw e; } }
+/* Zahl der Datensätze einer vorhandenen Datei ohne passenden Eintrag in info.json */
+async function rohZaehle(f, k) { if (!f || !f.size) return 0; if (ROH_BIN.includes(k)) { const h = new Uint32Array(await f.slice(0, 16).arrayBuffer()); return h.length === 4 && h[0] === 0x31525356 ? h[1] : 0; }
+  const b = new Uint8Array(await f.arrayBuffer()); let n = 0; for (let i = 0; i < b.length; i++) if (b[i] === 10) n++; return n; }
+/* Bereich der letzten Nacht aus den Schaltern Nacht und Tag */
+async function rohNacht(now) { const L = (await readKinds(["log"], now - 48 * 3600000, now + 1000)).log.filter(r => r.typ === "Schalter").sort((p, q) => p.start - q.start), n = L.filter(r => /^Nacht/.test(r.name || "")).pop(); if (!n) throw new Error("In den letzten 48 Stunden steht kein Schalter auf Nacht");
+  const t = L.find(r => r.start > n.start && /^Tag/.test(r.name || "")); return [n.start, t ? t.start : now]; }
+async function rohAllExport(say, opt) {
+  opt = opt || {}; await flush(); const now = Date.now(), fl = await vsFirstLast(); if (fl.f == null) throw new Error("Gerätespeicher ist leer");
+  const first = await vsRecAt(fl.f); let a0 = first && Number.isFinite(recTime(first.k || "", first)) ? recTime(first.k || "", first) : (first && Number.isFinite(first.t) ? first.t : now - 40 * 3600000), b0 = now;
   if (!Number.isFinite(a0) || a0 < now - 48 * 3600000) a0 = now - 48 * 3600000;
-  const H = 3600000, h = await vsRoot(false), stampNow = idstamp(new Date(now)), sub = "RohAlles_" + stampNow;
-  const parts = [...vsDayParts(vsDayOf(now)), "RohAlles", sub]; const dir = h ? await vsSub(h, parts) : null;
-  const liste = [], ALL = ["acc", "atem", "bat", "beat", "co2", "ecg", "evt", "foot", "gyro", "log", "o2", "ox", "oxw", "ppg", "rb", "ruuvi", "snd", "sync", "temp", "vhr"];
-  const SMALL = ALL.filter(k => !ROH_BIN.includes(k) && !ROH_BIG.includes(k));
-  let nAll = 0, bytes = 0, tA = null, tB = null;
-  const out = async (name, blob) => { bytes += blob.size; if (dir) await vsPut(dir, name, blob); else hourFiles.push({ name, data: new Uint8Array(await blob.arrayBuffer()) }); };
-  let hourFiles = [];
-  for (let a = Math.floor(a0 / H) * H; a < now; a += H) {
-    const b = Math.min(a + H, now), hs = idstamp(new Date(a)).slice(0, 11); hourFiles = [];
-    for (const grp of [...ROH_BIN.map(k => [k]), ...ROH_BIG.map(k => [k]), SMALL]) {
-      say(`Lese ${grp.length > 1 ? "Übriges" : grp[0]} ${pad(new Date(a).getHours())}:00 …`);
+  if (opt.nur === "heute") a0 = Math.max(a0, new Date(now).setHours(0, 0, 0, 0)); else if (opt.nur === "nacht") { const [x, y] = await rohNacht(now); a0 = Math.max(a0, x); b0 = y; }
+  const H = 3600000, h = await vsRoot(false), stampNow = idstamp(new Date(now)), eigen = opt.neu ? [...vsDayParts(vsDayOf(now)), "RohAlles", "Neu_" + stampNow] : null;
+  let nNeu = 0, bytes = 0, stNeu = 0, stAlt = 0, behalten = 0, daten = false; const immer = [];
+  let gem = {}; if (!h && !opt.neu) try { gem = JSON.parse(localStorage.getItem("vs_roh_fertig") || "{}") || {}; } catch (e) { gem = {}; }
+  const Tage = new Map(), tag = async a => { const d = vsDayOf(a); let T = Tage.get(d); if (T) return T; const teile = eigen || [...vsDayParts(d), "RohAlles"], dir = await vsSub(h, teile); let alt = null;
+    const f = await rohVorhanden(dir, "info.json"); if (f) try { alt = JSON.parse(await f.text()); } catch (e) { alt = null; } /* unlesbar: die Dateien selbst werden gezählt */
+    T = { dir, sub: {}, E: new Map(((alt && alt.version === 2 && alt.dateien) || []).map(x => [x.datei, x])) }; if (eigen) for (const x of Tage.values()) if (x) T = x; Tage.set(d, T); return T; };
+  const sub = async (T, k) => T.sub[k] || (T.sub[k] = await vsSub(T.dir, [k]));
+  const info = async T => { const E = [...T.E.values()].sort((p, q) => p.datei < q.datei ? -1 : 1); await vsPut(T.dir, "info.json", new Blob([JSON.stringify(Object.assign({}, ROH_TEXT, { player: "Vitalspur " + VS_VERSION, erstellt: new Date().toISOString(), dateien: E }), null, 1)])); };
+  for (let a = Math.floor(a0 / H) * H; a < b0; a += H) {
+    const b = Math.min(a + H, now), hs = idstamp(new Date(a)).slice(0, 11), fertig = now >= a + H + ROH_WARTE, uhr = `${pad(new Date(a).getHours())}:00`; let neu = 0, da = 0; const hourFiles = [];
+    const T = h ? await tag(a) : null, holen = [];
+    if (!h && gem[a]) { if (gem[a] === 1) da++; /* 2: zu dieser Stunde lag nichts vor */ for (const k of ROH_IMMER) holen.push(k); }
+    else for (const k of ROH_ALL) { if (!opt.neu && h && !ROH_IMMER.includes(k)) { const e = T.E.get(rohName(k, hs)); if (e && e.fertig) { if (e.leer) continue; const f = await rohVorhanden(await sub(T, k), e.datei); if (f && f.size === e.bytes) { da++; continue; } } } holen.push(k); }
+    const klein = holen.filter(k => !ROH_BIN.includes(k) && !ROH_BIG.includes(k));
+    for (const grp of [...holen.filter(k => ROH_BIN.includes(k) || ROH_BIG.includes(k)).map(k => [k]), klein]) {
+      if (!grp.length) continue; say(`Lese ${grp.length > 1 ? "Übriges" : grp[0]} ${uhr} …`);
       const Rr = await readKinds(grp, a, b);
-      for (const k of grp) {
-        const L = (Rr[k] || []).filter(d => d && Number.isFinite(recTime(k, d))); if (!L.length) continue;
-        L.sort((p, q) => recTime(k, p) - recTime(k, q)); const t0 = recTime(k, L[0]), t1 = recTime(k, L[L.length - 1]);
-        if (tA === null || t0 < tA) tA = t0; if (tB === null || t1 > tB) tB = t1;
-        if (ROH_BIN.includes(k)) {
-          const pk = L.filter(p => p.v && p.v.length); if (!pk.length) continue;
-          const n = pk.length; let m = 0; pk.forEach(p => m += p.v.length);
-          const meta = new Float64Array(4 * n), cnt = new Uint32Array(n), val = new Float32Array(m), sl = []; let j = 0;
-          pk.forEach((p, i) => { let si = sl.indexOf(String(p.s)); if (si < 0) { sl.push(String(p.s)); si = sl.length - 1; }
-            meta[4 * i] = p.t; meta[4 * i + 1] = Number.isFinite(p.us) ? p.us : NaN; meta[4 * i + 2] = si; meta[4 * i + 3] = p.r || 0; cnt[i] = p.v.length; for (const x of p.v) val[j++] = x; });
-          const name = `${k}_${hs}.bin`; await out(name, new Blob([new Uint32Array([0x31525356, n, m, 0]), meta, cnt, val]));
-          liste.push({ datei: name, art: k, format: "VSR1", sitzungen: sl, pakete: n, werte: m, von: stamp(new Date(pk[0].t)), bis: stamp(new Date(pk[n - 1].t)),
-            ort: k === "foot" ? (pk.find(p => p.w) || {}).w || null : null, faktor_drehrate: k === "gyro" ? (pk.find(p => p.fo) || {}).fo || null : null }); nAll += m;
-        } else {
-          const lines = L.map(d => JSON.stringify(d) + "\n"), name = `${k}_${hs}.jsonl`; await out(name, new Blob(lines));
-          liste.push({ datei: name, art: k, format: "JSON je Zeile", saetze: L.length, von: stamp(new Date(t0)), bis: stamp(new Date(t1)) }); nAll += L.length; }
-      }
+      for (const k of grp) { const D = rohDatei(k, hs, Rr[k]), nm = rohName(k, hs), alwaysNew = ROH_IMMER.includes(k); if (D) daten = true;
+        if (!h) { if (!D) continue; const x = { name: nm, data: new Uint8Array(await D.blob.arrayBuffer()) }; bytes += D.blob.size; nNeu++; if (alwaysNew) immer.push(x); else { hourFiles.push(x); neu++; } continue; }
+        const e = T.E.get(nm); let dir = null, f = null; if (D || e && !e.leer) { dir = await sub(T, k); f = await rohVorhanden(dir, nm); }
+        if (!D) { if (!f && !alwaysNew) T.E.set(nm, { datei: nm, art: k, leer: true, fertig, exportiert: new Date(now).toISOString() }); else if (f) { behalten++; if (!alwaysNew) da++; } continue; }
+        const nAlt = f ? (e && !e.leer && e.bytes === f.size ? e.saetze : await rohZaehle(f, k)) : 0;
+        if (nAlt > D.saetze) { behalten++; if (!alwaysNew) da++; T.E.set(nm, Object.assign({}, e && !e.leer ? e : D.info, { datei: nm, art: k, saetze: nAlt, bytes: f.size, fertig })); continue; } /* nie durch weniger Datensätze ersetzen */
+        await vsPut(dir, nm, D.blob); bytes += D.blob.size; nNeu++; if (!alwaysNew) neu++;
+        T.E.set(nm, Object.assign({ datei: nm }, D.info, { saetze: D.saetze, bytes: D.blob.size, fertig, exportiert: new Date(now).toISOString() })); }
       await new Promise(r => setTimeout(r, 0));
     }
-    if (!dir && hourFiles.length) { say(`Packe ${pad(new Date(a).getHours())}:00 …`); vsDownload(await makeZip8(hourFiles), `RohAlles_${hs}.zip`); await new Promise(r => setTimeout(r, 800)); }
-    hourFiles = [];
+    if (h) await info(T);
+    else { if (hourFiles.length) { say(`Packe ${uhr} …`); vsDownload(await makeZip8(hourFiles), `RohAlles_${hs}.zip`); await new Promise(r => setTimeout(r, 800)); }
+      if (fertig && !opt.neu && !gem[a]) { gem[a] = hourFiles.length ? 1 : 2; for (const x in gem) if (+x < now - 72 * H) delete gem[x]; try { localStorage.setItem("vs_roh_fertig", JSON.stringify(gem)); } catch (e) {} } }
+    if (neu) stNeu++; else if (da) stAlt++;
   }
-  if (!liste.length) throw new Error("keine Daten im Gerätespeicher");
-  const info = { format: "Vitalspur-RohAlles", version: 1, player: "Vitalspur " + VS_VERSION, erstellt: new Date().toISOString(), von_epoch_ms: Math.round(tA), bis_epoch_ms: Math.round(tB), phase: VS ? { phase: VS.phase, beginn: VS.phaseStart, nacht: vsNight() } : null,
-    aufbau: "Je Art und Stunde eine Datei. foot, gyro, acc als <art>_JJJJMMTT-HH.bin im Format VSR1 (wie RohBewegung: Uint32 'VSR1', n, m, 0; Float64[4n] t_ms, us, Index in sitzungen, Rate; Uint32[n] Werte je Paket; Float32[m] Werte, je drei ein Zeitpunkt). Alle anderen Arten als <art>_JJJJMMTT-HH.jsonl, je Zeile ein Datensatz so, wie er im Gerätespeicher liegt (beat: [t, rr, Sitzung, Ankunft …]; log: {typ, name, start, end …}; ecg: {t, us, r, s, v}; ox, oxw, rb, temp, bat, sync usw.).",
-    zeit: "Zeitpunkt eines Datensatzes: log start, beat [0], sonst t (Epoch ms, Handyuhr).", dateien: liste };
-  const ib = new Blob([JSON.stringify(info, null, 1)]);
-  if (dir) await vsPut(dir, "info.json", ib); else vsDownload(ib, `RohAlles_${stampNow}_info.json`);
-  const ort = dir ? parts.join("/") : "Downloads";
-  addEntry({ typ: "Daten", name: `Alle Rohdaten gespeichert: ${liste.length} Dateien, ${(bytes / 1e6).toFixed(1).replace(".", ",")} MB, ${ort}`, start: Date.now() });
-  return `${liste.length} Dateien, ${(bytes / 1e6).toFixed(1).replace(".", ",")} MB, in ${ort}`;
+  if (!h && immer.length) { say("Packe Marker und Herzschläge …"); vsDownload(await makeZip8(immer), `RohAlles_Protokoll_${stampNow}.zip`); }
+  if (!daten && !stAlt) throw new Error("keine Daten im gewählten Zeitraum");
+  const ort = h ? (eigen ? eigen.join("/") : [...Tage.keys()].map(d => [...vsDayParts(d), "RohAlles"].join("/")).join(" und ")) : "Downloads", txt = `${stNeu} Stunden neu, ${stAlt} schon vorhanden`;
+  addEntry({ typ: "Daten", name: `Alle Rohdaten gespeichert${opt.neu ? " (neu exportiert, " + ({ heute: "nur heute", nacht: "nur letzte Nacht" }[opt.nur] || "alles") + ")" : ""}: ${txt}, ${nNeu} Dateien geschrieben, ${(bytes / 1e6).toFixed(1).replace(".", ",")} MB${behalten ? `, ${behalten} vorhandene Dateien mit mehr Datensätzen behalten` : ""}, ${ort}`, start: Date.now() });
+  return `${txt}, ${(bytes / 1e6).toFixed(1).replace(".", ",")} MB, in ${ort}`;
 }
-$("rohall").addEventListener("click", async () => {
-  const btn = $("rohall"), lab = btn.textContent; if (btn.disabled) return; btn.disabled = true; btn.style.opacity = "0.6";
+async function rohKlick(btn, opt) {
+  const andere = [$("rohall"), $("rohneu")], lab = btn.textContent; if (andere.some(b => b.disabled)) return; andere.forEach(b => { b.disabled = true; }); btn.style.opacity = "0.6";
   try { await vsRoot(true); } catch (e) {}
   const t1 = Date.now(), say = m => { btn.textContent = m + ` (${Math.round((Date.now() - t1) / 1000)} s)`; $("savestatus").textContent = "Alle Rohdaten: " + m; };
-  try { const r = await rohAllExport(say); btn.textContent = "Gespeichert: " + r; $("savestatus").textContent = "Alle Rohdaten gespeichert: " + r; }
+  try { const r = await rohAllExport(say, opt); btn.textContent = "Gespeichert: " + r; $("savestatus").textContent = "Alle Rohdaten gespeichert: " + r; }
   catch (e) { btn.textContent = "Fehler: " + (e.message || e); $("savestatus").textContent = "Alle Rohdaten fehlgeschlagen: " + (e.message || e); addEntry({ typ: "Fehler", name: "Alle Rohdaten fehlgeschlagen: " + (e.message || e), start: Date.now() }); }
-  finally { btn.disabled = false; btn.style.opacity = ""; setTimeout(() => { if (!btn.disabled) btn.textContent = lab; }, 30000); }
-});
-$("catchgo").addEventListener("click", async () => { try { await vsRoot(true); } catch (e) {} vsCatchMark(false); $("savestatus").textContent = "Bericht wird nachgeholt …"; await vsCatchUp(true); });
+  finally { andere.forEach(b => { b.disabled = false; }); btn.style.opacity = ""; setTimeout(() => { if (!btn.disabled) btn.textContent = lab; }, 30000); }
+}
+$("rohall").addEventListener("click", () => rohKlick($("rohall"), {}));
+$("rohneu").addEventListener("click", () => rohKlick($("rohneu"), { neu: true, nur: $("rohneuw").value }));
+$("catchgo").addEventListener("click", async () => { try { await vsRoot(true); } catch (e) {} vsCatchMark(false);
+  if (vsRepBusy || vsSw) { $("savestatus").textContent = "Gerade läuft schon ein Abschluss. Danach bitte noch einmal tippen."; return; }
+  const n = vsPends().length; $("savestatus").textContent = "Bericht wird nachgeholt …"; await vsCatchUp(true); if ($("savestatus").textContent === "Bericht wird nachgeholt …") $("savestatus").textContent = n || vsPends().length ? "Nachholen beendet." : "Es fehlt kein Bericht."; });
 $("rohbew").addEventListener("click", async () => {
   const btn = $("rohbew"), lab = btn.textContent; if (btn.disabled) return; btn.disabled = true; btn.style.opacity = "0.6";
   try { await vsRoot(true); } catch (e) {}
@@ -5302,7 +5583,7 @@ async function vsDiagnose() {
 $("diagbtn").addEventListener("click", vsDiagnose);
 
 /* ===== 2.9: Leiste unten festhalten (Ecosia blendet die Adressleiste unten ein) ===== */
-const VS_VERSION = "4.4.0";
+const VS_VERSION = "4.5.0";
 function barPin() { try { const b = $("vsbar"), vv = window.visualViewport; if (!b || !vv) return;
   const off = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); const tr = off > 0 ? `translateY(${-off}px)` : "";
   if (b.style.transform !== tr) b.style.transform = tr; } catch (e) {} }
@@ -5426,7 +5707,8 @@ async function oxLost() { if (!oxWanted || oxReconn) return; oxReconn = true; co
     try { try { oxDev.gatt.disconnect(); } catch (x) {} await wait(300); if (oxGen !== gen) return;
       await withTO(oxAttach(), 20000, "Oxymeter"); if (oxGen !== gen) return; addEntry({ typ: "Oxymeter", name: `Wieder verbunden (Versuch ${i + 1}, von selbst)`, start: Date.now() }); oxReconn = false; return; }
     catch (e) { try { oxDev.gatt.disconnect(); } catch (x) {} if (i === 0 || i % 10 === 9) addEntry({ typ: i ? "Fehler" : "Oxymeter", name: `Oxymeter: Neuverbinden ${i + 1} fehlgeschlagen: ${errTxt(e)}, versuche weiter` + (i ? "" : " (ohne Finger schaltet es sich ab)"), start: Date.now() });
-      oxStatus(`Nicht verbunden seit ${i + 1} Versuchen, versuche weiter. „Pulsoxymeter verbinden“ verbindet sofort.`); } }
+      oxStatus(`Nicht verbunden seit ${i + 1} Versuchen, versuche weiter. „Pulsoxymeter verbinden“ verbindet sofort.`);
+      if (oxGen === gen && !btrOn()) await btFrisch("Oxymeter", oxDev, i + 1, d => { if (oxGen !== gen) return; oxDev = d; d.addEventListener("gattserverdisconnected", oxLost); }, "Oxymeter"); } }
   oxReconn = false; }
 async function oxConnect() {
   if (!navigator.bluetooth) { oxStatus("Bluetooth ist in diesem Browser nicht verfügbar."); return; }
@@ -5509,10 +5791,10 @@ function oxBeats(B, OX, OXW) {
 function oxwBin(RECS) { const ft = [], n = [], v = []; [...RECS].sort((p, q) => p.t - q.t).forEach(r => { r.ft.forEach((x, i) => { ft.push(x); n.push(r.n[i]); }); r.v.forEach(x => v.push(x)); }); if (!ft.length) return null;
   const buf = new ArrayBuffer(16 + 8 * ft.length + n.length + v.length), dv = new DataView(buf); dv.setUint32(0, 0x31505356, true); dv.setUint32(4, ft.length, true); dv.setUint32(8, v.length, true); dv.setUint32(12, 0, true);
   ft.forEach((x, i) => dv.setFloat64(16 + 8 * i, x, true)); const u = new Uint8Array(buf); u.set(n, 16 + 8 * ft.length); u.set(v, 16 + 8 * ft.length + n.length); return u; }
-async function oxwExport(a, b, parts, name, recs) {
+async function oxwExport(a, b, parts, name, recs, LF) {
   const H = 3600000, files = [], liste = []; let m0 = 0;
   for (let h = Math.floor(a / H) * H; h < b; h += H) {
-    const R = (recs ? recs : ((await readKinds(["oxw"], Math.max(a, h), Math.min(b, h + H))).oxw || [])).filter(r => r.t >= Math.max(a, h) && r.t < Math.min(b, h + H)).sort((p, q) => p.t - q.t); if (!R.length) continue;
+    const R = (recs ? recs : ((await readKinds(["oxw"], Math.max(a, h), Math.min(b, h + H), LF)).oxw || [])).filter(r => r.t >= Math.max(a, h) && r.t < Math.min(b, h + H)).sort((p, q) => p.t - q.t); if (!R.length) continue;
     const ft = [], n = [], v = []; R.forEach(r => { r.ft.forEach((x, i) => { ft.push(x); n.push(r.n[i]); }); r.v.forEach(x => v.push(x)); });
     const nm = `PW_${idstamp(new Date(h)).slice(0, 11)}.bin`;
     files.push({ name: nm, data: new Uint8Array(await new Blob([new Uint32Array([0x31505356, ft.length, v.length, 0]), Float64Array.from(ft), Uint8Array.from(n), Uint8Array.from(v)]).arrayBuffer()) });
@@ -5520,7 +5802,7 @@ async function oxwExport(a, b, parts, name, recs) {
   if (!files.length) return null;
   files.unshift({ name: "info.json", data: new TextEncoder().encode(JSON.stringify({ format: "Vitalspur-Pulswelle", version: 1, player: "Vitalspur " + VS_VERSION, werte: m0,
     aufbau: "Je Stunde PW_JJJJMMTT-HH.bin, little endian: Uint32 'VSP1', n Rahmen, m Werte, 0; Float64[n] Ankunft am Handy (Epoch ms); Uint8[n] Werte je Rahmen; Uint8[m] Werte 0 bis 127, Bit 7 = Pulsmarkierung des Geräts. Zeit eines Werts: Ankunft des Rahmens minus (Anzahl−1−Index)·20 ms.", dateien: liste }, null, 1)) });
-  const blob = await makeZip8(files), h = await vsRoot(false); if (!h) return null; await vsPut(await vsSub(h, parts), name, blob);
+  const blob = await makeZip8(files, LF), h = await vsRoot(false); if (!h) return null; await vsPut(await vsSub(h, parts, LF), name, blob);
   return `${m0} Werte, ${(blob.size / 1e6).toFixed(1).replace(".", ",")} MB`; }
 
 $("oxconnect").addEventListener("click", () => oxConnect()); $("oxstop").addEventListener("click", oxStop);
@@ -6189,11 +6471,11 @@ function ausCl(s) { return String(s === null || s === undefined ? "" : s).replac
 function ausRow(e) { return [e.id, e.aktion, Math.round(e.a), Math.round(e.b), ausDT(e.a), ausDT(e.b), ausCl(e.grund), ausCl(e.quelle), e.betrifft || "alle", ausCl(e.notiz)].join(";"); }
 function ausQ() { try { return JSON.parse(localStorage.getItem("vs_ausq") || "[]"); } catch (e) { return []; } }
 /* schreibt Zeilen an Langzeit/Ausschluss_<Gerät>.csv; ohne Ordner warten sie im Browser und gehen beim nächsten Mal mit */
-async function ausWrite(list, gesture) {
+async function ausWrite(list, gesture, L) { laufOk(L);
   const q = ausQ().concat(list || []); if (!q.length) return true;
   let h = null; try { h = await vsRoot(!!gesture); } catch (e) {}
   if (!h) { try { localStorage.setItem("vs_ausq", JSON.stringify(q)); } catch (e) {} return false; }
-  try { await vsAppend(await vsSub(h, ["Langzeit"]), `Ausschluss_${devName()}.csv`, AUS_HEAD, q.map(ausRow)); localStorage.removeItem("vs_ausq"); AUS_CACHE = null; return true; }
+  try { await vsAppend(await vsSub(h, ["Langzeit"], L), `Ausschluss_${devName()}.csv`, AUS_HEAD, q.map(ausRow)); localStorage.removeItem("vs_ausq"); AUS_CACHE = null; return true; }
   catch (e) { try { localStorage.setItem("vs_ausq", JSON.stringify(q)); } catch (x) {} return false; }
 }
 function ausParse(txt, map, src) {
@@ -6381,11 +6663,11 @@ function pruefFenster(an, raw) {
     return { art: w.art.join(", "), t_ms: Math.round(w.t), start_ms: Math.round(w.a), ende_ms: Math.round(w.b), ekg: { t: et, uV: ev }, r_zacken_ms: R.filter(x => x >= a && x < b).map(x => Math.round((x - T0) * 10) / 10) }; }).filter(w => w.ekg.t.length);
 }
 /* automatische Ausschlüsse der technischen Auffälligkeiten schreiben, nur neue IDs */
-async function ausAuto(an, T0, gesture) {
+async function ausAuto(an, T0, gesture, L) {
   const map = await ausReadAll(true), neu = an.filter(x => x.aus && x.b > x.a && x.code !== "EIN" && x.code !== "STOE" && !map.has(x.id)).map(x => ({ id: x.id, aktion: "setzen", a: T0 + x.a, b: T0 + x.b, grund: x.art, quelle: "automatisch", betrifft: x.betrifft, notiz: x.text }));
   /* 2.9.6: ein früher automatisch geschriebener Ende-Ausschluss (alte Regel bis Dateiende) wird auf die neue Länge gesetzt, solange niemand ihn bewertet hat */
   an.filter(x => x.code === "ENDE" && x.aus && map.has(x.id)).forEach(x => { const e = map.get(x.id); if (e && e.quelle === "automatisch" && e.aktion === "setzen" && Math.abs(e.b - (T0 + x.b)) > 1000) neu.push({ id: x.id, aktion: "setzen", a: T0 + x.a, b: T0 + x.b, grund: x.art, quelle: "automatisch", betrifft: x.betrifft, notiz: x.text + " (Regel 2.9.6)" }); });
-  if (neu.length) await ausWrite(neu, gesture); return neu.length;
+  laufOk(L); if (neu.length) await ausWrite(neu, gesture, L); return neu.length;
 }
 /* 2.0: Warnung „Gurt locker“ ohne Ton: nur Anzeige und Protokoll */
 var GL = { on: false, low: 0, high: 0, v: null };
@@ -6412,9 +6694,17 @@ async function einstClick() {
 try { EINST = JSON.parse(localStorage.getItem("vs_einst") || "null"); } catch (e) {}
 /* 2.0: Störung von der Markeruhr (Doppeldruck) */
 var STOE = (() => { try { return JSON.parse(localStorage.getItem("vs_stoe") || "{}"); } catch (e) { return {}; } })();
+/* 4.5.0 (A7): Eine offene Störung ohne Ende wird zum einzelnen Zeitpunkt, wenn eine neue beginnt oder sie von Hand beendet wird. Es entsteht kein Ausschluss, denn das Ende ist nicht bekannt.
+   Hinweis: der Eintrag „Beginn“ bleibt im Protokoll stehen und gilt ohne Ende überall als einzelner Zeitpunkt. */
+const STOE_MAX = 2 * 3600000;
+function stoeOffen() { return Object.values(STOE).map(Number).filter(Number.isFinite).sort((a, b) => a - b); }
+function stoeOffenWeg(why, ausser) { let n = 0; for (const k of Object.keys(STOE)) { if (k === ausser) continue; const a = +STOE[k]; delete STOE[k]; n++;
+    addEntry({ typ: "Hinweis", name: `Offene Störung von ${hhmm(a)} Uhr gilt als einzelner Zeitpunkt (${why})`, start: Date.now() }); }
+  try { localStorage.setItem("vs_stoe", JSON.stringify(STOE)); } catch (e) {} return n; }
+function stoeEnde() { const n = stoeOffenWeg("von Hand beendet", null); try { vmFlash(n ? "Offene Störung beendet" : "Keine offene Störung"); } catch (e) {} flush(); return n; }
 function stoeMsg(o, t) {
   const sid = String(o.sid || o.id), off = t - o.t, a = Number.isFinite(o.st) ? o.st + off : t;
-  if (/Beginn/.test(o.n)) { STOE[sid] = Math.round(t); addEntry({ typ: "Störung", name: "Störung gemeldet (Uhr), Beginn", start: Math.round(t) }); }
+  if (/Beginn/.test(o.n)) { stoeOffenWeg("ein neuer Beginn kam", sid); STOE[sid] = Math.round(t); addEntry({ typ: "Störung", name: "Störung gemeldet (Uhr), Beginn", start: Math.round(t) }); }
   else { const a2 = STOE[sid] || Math.round(a); delete STOE[sid];
     addEntry({ typ: "Störung", name: `Störung gemeldet (Uhr), ${Math.round((t - a2) / 1000)} s`, start: a2, end: Math.round(t) });
     ausWrite([{ id: `U-${devName()}-${sid}`, aktion: "setzen", a: a2, b: Math.round(t), grund: "Störung gemeldet", quelle: "Uhr", betrifft: "alle", notiz: "" }], false); }
@@ -6432,21 +6722,23 @@ async function vsRoot0(gesture) {
   const h = await ordGet(); if (h && await tryH(h)) { vsDir = h; vsDirName = h.name; return h; }
   vsDirName = ""; return null;
 }
-async function vsSub(h, parts) { let d = h; for (const p of parts) d = await d.getDirectoryHandle(p, { create: true }); return d; }
+async function vsSub(h, parts, L) { if (!L) L = LAUF_DIR.get(h); laufOk(L); let d = h; for (const p of parts) { d = await d.getDirectoryHandle(p, { create: true }); laufOk(L); } if (L && d !== h) LAUF_DIR.set(d, L); return d; }
 async function vsAppend(dir, name, head, rows) {
-  if (!rows || !rows.length) return;
+  if (!rows || !rows.length) return; const L = LAUF_DIR.get(dir); laufOk(L);
   const fh = await dir.getFileHandle(name, { create: true }), f = await fh.getFile(), w = await fh.createWritable({ keepExistingData: true });
+  if (L && L.ab) { try { await w.abort(); } catch (e) {} laufOk(L); }
   let txt = f.size === 0 ? "﻿" + head + "\n" : ""; txt += rows.join("\n") + "\n";
-  await w.seek(f.size); await w.write(txt); await w.close();
+  await w.seek(f.size); await w.write(txt); if (L && L.ab) { try { await w.abort(); } catch (e) {} laufOk(L); } await w.close(); laufTick(L);
 }
 const VSPUT = { neu: false, eigen: false };
-async function vsPut(dir, name, data) {
+async function vsPut(dir, name, data) { const L = LAUF_DIR.get(dir); laufOk(L);
   if (VSPUT.neu && !VSPUT.eigen) { let f = null; try { f = await (await dir.getFileHandle(name)).getFile(); } catch (e) {}
     if (f && f.size > 0) { /* 4.1.0: nie überschreiben. Die vorhandene Datei bleibt als Kopie im Unterordner Ersetzt erhalten; scheitert die Kopie, wird nicht geschrieben */
       const ers = await dir.getDirectoryHandle("Ersetzt", { create: true }), nn = name.replace(/(\.[^.]+)?$/, "_bis_" + idstamp(new Date(f.lastModified)) + "$1"), w0 = await (await ers.getFileHandle(nn, { create: true })).createWritable();
       await w0.write(f); await w0.close(); const chk = await (await ers.getFileHandle(nn)).getFile(); if (chk.size !== f.size) throw new Error("Sicherung von " + name + " unvollständig, nicht überschrieben");
       try { addEntry({ typ: "Daten", name: `Vorhandene Datei nicht überschrieben, sondern gesichert: Ersetzt/${nn}`, start: Date.now() }); } catch (e) {} } }
-  const fh = await dir.getFileHandle(name, { create: true }), w = await fh.createWritable(); await w.write(data); await w.close(); }
+  const fh = await dir.getFileHandle(name, { create: true }), w = await fh.createWritable(); await w.write(data);
+  if (L && L.ab) { try { await w.abort(); } catch (e) {} laufOk(L); } await w.close(); laufTick(L); }
 function readAfter(key, limit) {
   return new Promise(res => { const out = [], r = db.transaction("rec").objectStore("rec").openCursor(IDBKeyRange.lowerBound(key, true));
     r.onsuccess = () => { const c = r.result; if (c && out.length < limit) { out.push({ key: c.primaryKey, k: c.value.k, d: c.value.d }); c.continue(); } else res(out); };
@@ -6454,8 +6746,8 @@ function readAfter(key, limit) {
 }
 
 /* ---------- alle 5 Minuten anhängen ---------- */
-async function vsFlush(why) {
-  if (vsBusy || !VS || !db) return; vsBusy = true;
+async function vsFlush(why, L) {
+  if (vsBusy || !VS || !db) return; vsBusy = true; laufTick(L);
   try {
     await flush();
     const h = await vsRoot(false);
@@ -6466,7 +6758,7 @@ async function vsFlush(why) {
     const pid = pidVal() || "ohneID", pre = `${pid}_${st12(VS.dayStart)}_`, big = false; /* 4.1.0: keine stündlichen CSV-Rohdaten mehr, die Karte (Roh/…vsk) hält alles */
     let total = 0;
     for (let round = 0; round < 50; round++) {
-      const recs = await readAfter(VS.lastKey, 30000); if (!recs.length) break;
+      const recs = await readAfter(VS.lastKey, 30000); laufTick(L); if (!recs.length) break;
       const G = {}; recs.forEach(r => { (G[r.k] = G[r.k] || []).push(r.d); });
       const dayDir = await vsSub(h, vsDayParts()), lz = await vsSub(h, ["Langzeit"]);
       for (const [k, name, fn] of VS_LIVE) if (G[k]) await vsAppend(dayDir, pre + name + ".csv", VS_HEAD[name], G[k].map(fn));
@@ -6482,7 +6774,7 @@ async function vsFlush(why) {
         for (const [kind, arr, file] of parts) { if (!arr || !arr.length) continue; const { byHour } = vsRawRows(kind, arr, VS.offs, true);
           for (const [hk, rows] of byHour) await vsAppend(roh, `${pid}_${st12(hk)}_${file}.csv`, RAWDEF[kind].head, rows); }
       }
-      VS.lastKey = recs[recs.length - 1].key; vsSave(); total += recs.length;
+      VS.lastKey = recs[recs.length - 1].key; vsSave(); total += recs.length; laufTick(L);
       if (recs.length < 30000) break;
     }
     vsLastMsg = `zuletzt geschrieben ${stamp(new Date()).slice(0, 5)} (${total} Einträge${why ? ", " + why : ""})`;
@@ -6521,63 +6813,71 @@ function vsDerived(sp) {
   T.Zuckungen = R.NE ? R.NE.ev.map(e => [...tcols(e.t), e.aus ? `${e.form || e.art} (nicht gezählt: ${e.aus})` : (e.form || e.art), r1(e.fuss), r1(e.brust), r1(e.dreh), r1(e.base), r1(e.pv), r1(e.tv), e.fenster ?? ""].join(";")) : [];
   return T;
 }
-async function vsWriteDerived(h, dayDir, sp, pid, dayPre, from) {
+async function vsWriteDerived(h, dayDir, sp, pid, dayPre, from, a, b, L) {
   /* 1.9: nur Zeilen ab dem letzten Bericht derselben Phase anhängen (Spalte 3 ist Epoch_ms) */
-  const T = vsDerived(sp), lz = await vsSub(h, ["Langzeit"]), keep = r => !(from > -Infinity) || +String(r).split(";")[2] >= from;
-  for (const name of Object.keys(T)) { const rows = T[name].filter(keep); await vsAppend(dayDir, dayPre + name + ".csv", VS_HEAD[name], rows); await vsAppend(lz, `${pid}_${name}.csv`, VS_HEAD[name], rows); }
+  /* 4.5.0 (A1): je Tabelle wird vermerkt, bis wohin sie geschrieben ist (VS.tab). Bricht ein Abschluss hier ab, hängt der nächste Versuch keine Zeile doppelt an. */
+  if (VS && (!VS.tab || VS.tab.a !== a)) VS.tab = { a, t: {} };
+  const ab = k => Math.max(from, VS && VS.tab && VS.tab.a === a && Number.isFinite(VS.tab.t[k]) ? VS.tab.t[k] : -Infinity), fertig = k => { if (VS && VS.tab && VS.tab.a === a) { VS.tab.t[k] = b; vsSave(); } };
+  const T = vsDerived(sp), lz = await vsSub(h, ["Langzeit"], L), keep = f0 => r => !(f0 > -Infinity) || +String(r).split(";")[2] >= f0;
+  for (const name of Object.keys(T)) { await vsAppend(dayDir, dayPre + name + ".csv", VS_HEAD[name], T[name].filter(keep(ab("d" + name)))); fertig("d" + name);
+    await vsAppend(lz, `${pid}_${name}.csv`, VS_HEAD[name], T[name].filter(keep(ab("l" + name)))); fertig("l" + name); }
   /* 1.7: Kippen der Brust nur in den Tagesordner, nicht in Langzeit */
-  try { const K = kippenRows(window.lastStrom).filter(keep); if (K.length) await vsAppend(dayDir, dayPre + "Kippen_Brust.csv", KIPPEN_HEAD, K); } catch (e) {}
+  try { const K = kippenRows(window.lastStrom).filter(keep(ab("Kippen"))); if (K.length) await vsAppend(dayDir, dayPre + "Kippen_Brust.csv", KIPPEN_HEAD, K); fertig("Kippen"); } catch (e) { if (e && e.laufAb) throw e; }
 }
-async function vsVersuche(h) {
+async function vsVersuche(h, L) {
   if (!window.lastVersuche || !window.lastVersuche.length) return;
   try {
     const head = "Datum;Beginn;Ort;Reihenfolge;Durchgang;Stueck;Minuten;Puls;RMSSD_ms;Schritte_pro_min;Hoehe_hinauf_m;Hoehe_hinunter_m;Anteil_Atemband_Prozent;staerkste_Schwingung_pro_min";
     /* 1.9: Zeilen, die schon in der Tabelle stehen, nicht noch einmal anhängen */
-    const vd = await vsSub(h, ["Versuche"]); let have = new Set(); try { have = new Set((await (await vd.getFileHandle("Versuche.csv")).getFile().then(f => f.text())).split(/\r?\n/)); } catch (e) {}
+    const vd = await vsSub(h, ["Versuche"], L); let have = new Set(); try { have = new Set((await (await vd.getFileHandle("Versuche.csv")).getFile().then(f => f.text())).split(/\r?\n/)); } catch (e) {}
     const neu = window.lastVersuche.filter(r => !have.has(r)); if (!neu.length) return;
     await vsAppend(vd, "Versuche.csv", head, neu);
     addEntry({ typ: "Daten", name: `Sammeltabelle Versuche um ${neu.length} Zeilen ergänzt`, start: Date.now() });
-  } catch (e) { addEntry({ typ: "Fehler", name: "Sammeltabelle nicht geschrieben: " + (e.message || e), start: Date.now() }); }
+  } catch (e) { if (e && e.laufAb) throw e; addEntry({ typ: "Fehler", name: "Sammeltabelle nicht geschrieben: " + (e.message || e), start: Date.now() }); }
 }
 
 /* ---------- Bericht beim Umlegen des Schalters ---------- */
-async function vsReport(a, b, night, dayParts, dayStart) { const t = Date.now(); VSPUT.neu = true; VSPUT.eigen = !!(VS && VS.rep && VS.rep.a === a); try { return await vsReport0(a, b, night, dayParts, dayStart); } finally { VSPUT.neu = false; VSPUT.eigen = false; diagT((night ? "Nachtbericht " : "Tagesbericht ") + Math.round((b - a) / 60000) + " min", Date.now() - t); } }
-async function vsReport0(a, b, night, dayParts, dayStart) {
+async function vsReport(a, b, night, dayParts, dayStart, L) { const t = Date.now(), was = `${night ? "Nachtbericht" : "Tagesbericht"} ${dstamp(new Date(a)).slice(0, 6)} ${hhmm(a)} bis ${hhmm(b)} Uhr`;
+  if (!L) return laufRun(was, X => vsReport(a, b, night, dayParts, dayStart, X)); L.was = was; /* 4.5.0 (A1): jeder Bericht ist ein Lauf mit Nummer und Stillstandsfrist */
+  VSPUT.neu = true; VSPUT.eigen = !!(VS && VS.rep && VS.rep.a === a); try { const ok = await vsReport0(a, b, night, dayParts, dayStart, L); laufOk(L); if (ok) vsPendWeg(a, b); return ok; }
+  finally { if (!L.ab) { VSPUT.neu = false; VSPUT.eigen = false; diagT((night ? "Nachtbericht " : "Tagesbericht ") + Math.round((b - a) / 60000) + " min", Date.now() - t); } } }
+async function vsReport0(a, b, night, dayParts, dayStart, L) {
   try { dayParts = vsDayParts(vsTagOf(night, a)); } catch (e) {} /* 2.9.9: Ordner aus derselben Regel wie die Bezeichnung im Paket */
   const pid = pidVal() || "ohneID", P = `${pid}_${st12(a)}_`, kind = night ? "Nacht" : "Tag";
   if (b - a < 60000) return false;
   vsStepReset();
-  const z = await buildZip({ a, b, nacht: night, kind, prefix: P, noRaw: true, zipLater: true });
-  if (z.sp && z.sp.raw && Array.isArray(z.sp.raw.B) && z.sp.raw.B.length === 0) { vsStep(null); addEntry({ typ: "Daten", name: `${kind === "Nacht" ? "Nachtbericht" : "Tagesbericht"} nicht geschrieben: keine Herzschläge von ${hhmm(a)} bis ${hhmm(b)} Uhr`, start: Date.now() }); return true; }
-  vsStep("Schreiben");
-  const h = await vsRoot(false);
+  const z = await buildZip({ a, b, nacht: night, kind, prefix: P, noRaw: true, zipLater: true, lauf: L }); laufOk(L);
+  if (z.sp && z.sp.raw && Array.isArray(z.sp.raw.B) && z.sp.raw.B.length === 0) { vsStep(null); const Q = KS.last || {}, sicher = Date.now() - b < 36 * 3600000 || (/Karte/.test(Q.quelle || "") && !Q.defekt); /* 4.5.0: bei älteren Daten nur dann erledigt, wenn die Karte wirklich gelesen wurde */
+    addEntry({ typ: "Daten", name: `${kind === "Nacht" ? "Nachtbericht" : "Tagesbericht"} nicht geschrieben: keine Herzschläge von ${hhmm(a)} bis ${hhmm(b)} Uhr` + (sicher ? "" : " gefunden, Rohdaten nicht vollständig lesbar, der Bericht bleibt vorgemerkt"), start: Date.now() }); return sicher; }
+  vsStep("Schreiben", L);
+  const h = await vsRoot(false); laufOk(L);
   if (!h) { vsDownload(await z.zipP, z.name); addEntry({ typ: "Fehler", name: `${kind}esbericht nicht in den Ordner geschrieben (nicht freigegeben), ZIP in den Downloads`, start: Date.now() }); return false; }
   /* 1.9: Berichtsdateien gelten für die ganze Phase und werden neu geschrieben; Tabellen nur ab dem letzten Bericht derselben Phase */
   const from = VS && VS.rep && VS.rep.a === a && Number.isFinite(VS.rep.to) ? VS.rep.to : -Infinity;
-  const dd = await vsSub(h, dayParts), ber = await vsSub(dd, ["Berichte"]);
+  const dd = await vsSub(h, dayParts, L), ber = await vsSub(dd, ["Berichte"], L);
   for (const f of z.out) if (!/\.csv$/.test(f.name)) await vsPut(ber, f.name, f.data);
-  if (z.kern) await vsPut(await vsSub(h, ["Kern"]), z.kern.name, z.kern.data);
+  if (z.kern) await vsPut(await vsSub(h, ["Kern"], L), z.kern.name, z.kern.data);
   /* 2.7: auch der Tag als ZIP; ab 3.0.0 wird es zuletzt geschrieben (siehe unten) */ /* 1.9.4: Nacht auch als ZIP, damit sie nach dem Schalter auf Tag noch zu teilen ist */
-  if (window.lastAnom) { try { const LA = window.lastAnom, k = await ausAuto(LA.an, LA.T0, false), ap = LA.an.filter(x => x.code === "APNO").length;
-      addEntry({ typ: "Daten", name: `Prüfliste: ${LA.an.length} Auffälligkeiten, ${k} neu vorläufig ausgeschlossen` + (ap ? `, ${ap}-mal möglicher Atemstillstand (bei Wiederholung ärztlich abklären)` : ""), start: Date.now() }); } catch (e) {} }
-  if (z.sp) await vsWriteDerived(h, dd, z.sp, pid, `${pid}_${st12(dayStart)}_`, from);
-  await vsVersuche(h);
-  if (VS) { VS.rep = { a, to: b }; vsSave(); }
+  if (window.lastAnom) { try { const LA = window.lastAnom, k = await ausAuto(LA.an, LA.T0, false, L), ap = LA.an.filter(x => x.code === "APNO").length;
+      addEntry({ typ: "Daten", name: `Prüfliste: ${LA.an.length} Auffälligkeiten, ${k} neu vorläufig ausgeschlossen` + (ap ? `, ${ap}-mal möglicher Atemstillstand (bei Wiederholung ärztlich abklären)` : ""), start: Date.now() }); } catch (e) { if (e && e.laufAb) throw e; } }
+  if (z.sp) await vsWriteDerived(h, dd, z.sp, pid, `${pid}_${st12(dayStart)}_`, from, a, b, L);
+  await vsVersuche(h, L); laufOk(L);
+  if (VS) { if (!(VS.rep && VS.rep.a === VS.phaseStart && a !== VS.phaseStart)) VS.rep = { a, to: b }; delete VS.tab; vsSave(); } /* 4.5.0: ein nachgeholter älterer Bericht überschreibt den Stand der laufenden Phase nicht */
   addEntry({ typ: "Daten", name: `${night ? "Nachtbericht" : "Tagesbericht"} geschrieben: ${dayParts.join("/")}/Berichte` + (from > -Infinity ? `, Tabellen ab ${hhmm(from)} Uhr ergänzt` : ""), start: Date.now() });
   $("savestatus").textContent = `${night ? "Nachtbericht" : "Tagesbericht"} gespeichert in ${dayParts.join("/")}/Berichte.`;
   /* 2.8: volles EKG der Nacht kompakt in RohEKG/ des Tagesordners (wächst mit, solange die Nacht weiterläuft) */
   /* 2.9: volles EKG auch am Tag; fertige Stunden kommen aus dem Stundenzwischenspeicher */
   { const t1 = Date.now(), wo = night ? "der Nacht" : "des Tages", wer = night ? "Nachtbericht" : "Tagesbericht";
-    vsStep("EKG-Paket");
-    try { const r = await rohEkgExport(m => { $("savestatus").textContent = `${wer} gespeichert. Volles EKG ${wo}: ` + m; }, { a, b, parts: [...dayParts, "RohEKG"], name: `${P}EKG.zip`, ecg: z.raw && z.raw.EC });
+    vsStep("EKG-Paket", L);
+    try { const r = await rohEkgExport(m => { $("savestatus").textContent = `${wer} gespeichert. Volles EKG ${wo}: ` + m; }, { a, b, parts: [...dayParts, "RohEKG"], name: `${P}EKG.zip`, ecg: z.raw && z.raw.EC, lauf: L });
       $("savestatus").textContent = `${wer} gespeichert in ${dayParts.join("/")}/Berichte, volles EKG: ${r}.`; diagT("Volles EKG " + wo, Date.now() - t1); }
-    catch (e) { if (!/kein EKG/.test(e.message || "")) addEntry({ typ: "Fehler", name: `Volles EKG ${wo} nicht gespeichert: ` + (e.message || e), start: Date.now() }); } }
+    catch (e) { if (e && e.laufAb) throw e; if (!/kein EKG/.test(e.message || "")) addEntry({ typ: "Fehler", name: `Volles EKG ${wo} nicht gespeichert: ` + (e.message || e), start: Date.now() }); } }
   /* 2.9.3: Pulswelle des Oxymeters daneben */
-  vsStep("Pulswelle-Paket");
-  try { const r = await oxwExport(a, b, [...dayParts, "RohEKG"], `${P}Pulswelle.zip`, z.raw && z.raw.OXW); if (r) addEntry({ typ: "Daten", name: `Pulswelle gespeichert: ${P}Pulswelle.zip, ${r}`, start: Date.now() }); }
-  catch (e) { addEntry({ typ: "Fehler", name: "Pulswelle nicht gespeichert: " + (e.message || e), start: Date.now() }); }
-  vsStep("ZIP"); { const txt0 = $("savestatus").textContent; $("savestatus").textContent = txt0 + " Schreibe noch das ZIP …";
-    try { await vsPut(ber, z.name, await z.zipP); $("savestatus").textContent = txt0 + " ZIP, EKG und Pulswelle sind fertig."; } catch (e) { addEntry({ typ: "Fehler", name: "ZIP des Berichts nicht geschrieben: " + ((e && e.message) || e), start: Date.now() }); $("savestatus").textContent = txt0; } }
+  vsStep("Pulswelle-Paket", L);
+  try { const r = await oxwExport(a, b, [...dayParts, "RohEKG"], `${P}Pulswelle.zip`, z.raw && z.raw.OXW, L); if (r) addEntry({ typ: "Daten", name: `Pulswelle gespeichert: ${P}Pulswelle.zip, ${r}`, start: Date.now() }); }
+  catch (e) { if (e && e.laufAb) throw e; addEntry({ typ: "Fehler", name: "Pulswelle nicht gespeichert: " + (e.message || e), start: Date.now() }); }
+  vsStep("ZIP", L); { const txt0 = $("savestatus").textContent; $("savestatus").textContent = txt0 + " Schreibe noch das ZIP …";
+    try { await vsPut(ber, z.name, await z.zipP); $("savestatus").textContent = txt0 + " ZIP, EKG und Pulswelle sind fertig."; } catch (e) { if (e && e.laufAb) throw e; addEntry({ typ: "Fehler", name: "ZIP des Berichts nicht geschrieben: " + ((e && e.message) || e), start: Date.now() }); $("savestatus").textContent = txt0; } }
   vsStep(null); try { addEntry({ typ: "Daten", name: vsStepLine(night ? "Nacht" : "Tag"), start: Date.now() }); flush(); } catch (e) {}
   try { blkVerifyPlan(a, b); } catch (e) {}
   try { spPruef(a, b); } catch (e) {}
@@ -6784,15 +7084,17 @@ function trail20(t, f, w = 20000) { const n = t.length, o = new Float32Array(n);
 /* 1.9: Bericht der laufenden Phase beim Beenden der Aufnahme (nachts Nachtbericht, am Tag Tagesbericht) */
 var vsRepBusy = false, vsCatchWait = false;
 async function vsPhaseReport(why) {
-  if (!VS || !VS.phaseStart || vsSw || vsRepBusy || anyActive()) return;
-  vsRepBusy = true;
-  try { const a = VS.phaseStart, b = Date.now(), night = vsNight();
-    $("savestatus").textContent = `Schreibe den ${night ? "Nachtbericht" : "Tagesbericht"} …`;
-    await vsFlush(why); await vsReport(a, b, night, vsDayParts(), VS.dayStart); }
-  catch (e) { addEntry({ typ: "Fehler", name: "Bericht beim Beenden: " + (e.message || e), start: Date.now() }); $("savestatus").textContent = "Fehler beim Bericht: " + (e.message || e); }
-  finally { vsRepBusy = false; }
+  if (!VS || !VS.phaseStart || vsSw || vsRepBusy || anyActive()) { LAUF.halte = 0; laufFrei(); return; }
+  vsRepBusy = true; LAUF.halte = 0;
+  const a = VS.phaseStart, b = Date.now(), night = vsNight(), dayParts = vsDayParts(), dayStart = VS.dayStart, wer = night ? "Nachtbericht" : "Tagesbericht"; let ok = false;
+  vsPendNeu({ a, b, night, dayParts, dayStart }); /* 4.5.0 (A1): vor dem Rechnen vormerken, nach Erfolg nimmt vsReport die Vormerkung wieder weg */
+  try { $("savestatus").textContent = `Schreibe den ${wer} …`;
+    ok = await laufRun(wer, async L => { laufOk(L, "Daten sichern"); await vsFlush(why, L); laufOk(L); return vsReport(a, b, night, dayParts, dayStart, L); });
+    if (b - a < 60000) vsPendWeg(a, b); /* unter einer Minute gibt es keinen Bericht */ }
+  catch (e) { if (!(e && e.stillstand)) { addEntry({ typ: "Fehler", name: "Bericht beim Beenden: " + (e.message || e), start: Date.now() }); $("savestatus").textContent = "Fehler beim Bericht: " + (e.message || e); } }
+  finally { vsRepBusy = false; laufFrei(); }
+  return ok;
 }
-/* 1.9: jüngster Messwert im Gerätespeicher (Herzschlag, Atemgurt, Fuß, Brust) */
 async function vsLastData() {
   if (!db) return 0; let m = 0;
   for (const k of ["beat", "rb", "foot", "acc"]) m = Math.max(m, await new Promise(res => { try { const r = db.transaction("rec").objectStore("rec").index("k").openCursor(IDBKeyRange.only(k), "prev");
@@ -6803,39 +7105,56 @@ async function vsLastData() {
 /* 3.1.2.2: Schutz gegen eine Absturzschleife. Beendet das Nachholen die Seite (Speicher), startete es bisher bei jedem Laden neu.
    Vor dem Rechnen steht ein Vermerk in localStorage, danach wird er gelöscht. Steht er beim nächsten Laden noch da, oder steht im Protokoll
    seit Beginn der Phase ein „Bericht nachgeholt“ ohne spätere „Dauer des Abschlusses“, holt die Seite nicht mehr von selbst nach. */
+/* 4.5.0 (A1): Vormerkungen sind eine Liste (VS.pends). Sie verfallen nicht; ältere Daten kommen von der Karte.
+   Von selbst wird nur nachgeholt, wenn weder eine Aufnahme noch eine Session läuft. Sonst bleibt der Bericht vorgemerkt, und Vitalspur versucht es, sobald beide enden. */
 var vsCatchBlocked = null;
-function vsCatchKey() { return VS ? (VS.pend ? "p" + VS.pend.a : "l" + VS.phaseStart) : ""; }
-async function vsCatchCrashed() {
-  try { const m = JSON.parse(localStorage.getItem("vs_catch_try") || "null"); if (m && m.k === vsCatchKey()) return "Vermerk"; } catch (e) {}
-  try { const a = VS.pend ? VS.pend.a : VS.phaseStart, L = (await readKind("log", a - 60000, Date.now() + 60000)).sort((x, y) => x.start - y.start);
-    let off = false; for (const r of L) { const n = String(r.name || ""); if (/^Bericht nachgeholt/.test(n)) off = true; else if (/^Dauer des Abschlusses/.test(n)) off = false; }
+function vsPends() { if (!VS) return []; if (!Array.isArray(VS.pends)) VS.pends = []; if (VS.pend) { const p = VS.pend; delete VS.pend; if (!VS.pends.some(q => q.a === p.a && q.b === p.b)) VS.pends.push(p); vsSave(); } return VS.pends; }
+/* dieselbe Phase nur einmal vormerken; das spätere Ende gilt */
+function vsPendNeu(p) { const L = vsPends(), q = L.find(x => x.a === p.a); if (q) { if (p.b >= q.b) Object.assign(q, p); } else { L.push(p); L.sort((x, y) => x.a - y.a); } vsSave(); }
+function vsPendWeg(a, b) { if (!VS) return; const L = vsPends(), n = L.length; VS.pends = L.filter(p => !(p.a === a && p.b <= b)); if (VS.pends.length !== n) vsSave(); const B = vsCatchBad(); if (B["p" + a]) { delete B["p" + a]; vsCatchBadSet(B); } }
+function vsPendTxt(p) { return `${p.night ? "Nacht" : "Tag"} ${dstamp(new Date(p.a)).slice(0, 6)} ab ${hhmm(p.a)} Uhr`; }
+function vsCatchKey(p) { return VS ? (p ? "p" + p.a : "l" + VS.phaseStart) : ""; }
+/* Schutz gegen die Absturzschleife, je Bericht: Steht der Vermerk vom Beginn des Nachholens beim nächsten Laden noch da, hat dieser Bericht die Seite beendet. Er startet dann nicht mehr von selbst. */
+function vsCatchBad() { try { return JSON.parse(localStorage.getItem("vs_catch_bad") || "{}") || {}; } catch (e) { return {}; } }
+function vsCatchBadSet(B) { try { localStorage.setItem("vs_catch_bad", JSON.stringify(B)); } catch (e) {} }
+function vsCatchAlt() { try { const m = JSON.parse(localStorage.getItem("vs_catch_try") || "null"); if (m && m.k && !vsRepBusy) { const B = vsCatchBad(); B[m.k] = Date.now(); for (const k of Object.keys(B)) if (Date.now() - B[k] > 30 * 86400000) delete B[k]; vsCatchBadSet(B); localStorage.removeItem("vs_catch_try"); } } catch (e) {} }
+async function vsCatchCrashed(p) {
+  if (vsCatchBad()[vsCatchKey(p)]) return "Vermerk";
+  try { const a = p ? p.a : VS.phaseStart, ich = p ? new RegExp("^Bericht nachgeholt: (Nacht|Tag) (\\d\\d\\.\\d\\d\\. )?ab " + hhmm(p.a) + " Uhr") : /^Bericht nachgeholt.*Aufnahme ohne Bericht beendet/;
+    const L = (await readKind("log", a - 60000, Date.now() + 60000)).sort((x, y) => x.start - y.start);
+    let off = false, dran = false; for (const r of L) { const n = String(r.name || ""); if (/^Bericht nachgeholt/.test(n)) { dran = ich.test(n); if (dran) off = true; } else if (dran && /^(Dauer des Abschlusses|Abschluss abgebrochen|Bericht nachholen:|Nachtbericht nicht|Tagesbericht nicht)/.test(n)) { off = false; dran = false; } }
     if (off) return "Protokoll"; } catch (e) {}
   return null;
 }
-function vsCatchMark(on) { try { if (on) localStorage.setItem("vs_catch_try", JSON.stringify({ k: vsCatchKey(), t: Date.now() })); else localStorage.removeItem("vs_catch_try"); } catch (e) {} }
-let vsCatchIn = false;
+function vsCatchMark(on, p) { try { if (on) localStorage.setItem("vs_catch_try", JSON.stringify({ k: vsCatchKey(p), t: Date.now() })); else localStorage.removeItem("vs_catch_try"); } catch (e) {} }
+function vsCatchFrei() { return !!VS && !anyActive() && !VS.ses && !vsSw && !vsRepBusy && !LAUF.akt; }
+let vsCatchIn = false, vsCatchWarten = false, vsCatchFreiT = 0;
+/* sobald Aufnahme und Session enden und 20 s Ruhe war: neuer Versuch, wenn einer aufgeschoben wurde */
+setInterval(() => { try { if (!vsCatchFrei()) { vsCatchFreiT = 0; return; } if (!vsCatchFreiT) vsCatchFreiT = Date.now(); if (vsCatchWarten && Date.now() - vsCatchFreiT >= 20000 && !vsCatchIn) { vsCatchWarten = false; vsCatchUp(); } } catch (e) {} }, 5000);
+function vsCatchSpaeter(warum) { const n = vsPends().length; if (!vsCatchWarten) addEntry({ typ: "Daten", name: `Nachholen verschoben (${warum})` + (n ? `, vorgemerkt: ${vsPends().map(vsPendTxt).join(", ")}` : "") + ". Neuer Versuch, sobald Aufnahme und Session beendet sind.", start: Date.now() }); vsCatchWarten = true; }
 async function vsCatchUp(force) { /* 4.4.0: Sperre sofort setzen, nicht erst nach dem Warten auf Ordner und Absturzprüfung */
-  if (vsCatchIn) return; vsCatchIn = true; try { return await vsCatchUp0(force); } finally { vsCatchIn = false; } }
+  if (vsCatchIn) return; vsCatchIn = true; try { return await vsCatchUp0(force === true); } finally { vsCatchIn = false; } }
 async function vsCatchUp0(force) {
-  if (!VS || !db || vsSw || vsRepBusy) return;
+  if (!VS || !db) return; if (vsSw || vsRepBusy) { vsCatchWarten = true; return; } vsCatchAlt();
+  const grund = () => force ? "" : anyActive() ? "Aufnahme läuft" : VS.ses ? "Session läuft" : "";
+  if (grund()) { vsCatchSpaeter(grund()); return; }
   const h = await vsRoot(false); if (!h) { vsCatchWait = true; return; } vsCatchWait = false;
-  if (!force) { const why = await vsCatchCrashed();
-    if (why) { if (vsCatchBlocked !== vsCatchKey()) { vsCatchBlocked = vsCatchKey(); addEntry({ typ: "Daten", name: `Bericht nachholen nicht von selbst gestartet: ein früherer Versuch hat die Seite beendet (${why}). Rohdaten bleiben im Gerätespeicher; ☰ „Alle Rohdaten exportieren“ oder „Bericht nachholen“.`, start: Date.now() }); }
-      try { $("savestatus").textContent = "Bericht fehlt: Das Nachholen hat beim letzten Mal die Seite beendet und startet nicht mehr von selbst. Unter ☰ bei „Daten als ZIP“: „Alle Rohdaten exportieren“ (für die Rechnung am Rechner) oder „Bericht nachholen“."; } catch (e) {}
-      return; } }
-  vsRepBusy = true; vsCatchMark(true);
-  try {
-    if (VS.pend) { const p = VS.pend;
-      if (Date.now() - p.b < 36 * 3600000) { addEntry({ typ: "Daten", name: `Bericht nachgeholt: ${p.night ? "Nacht" : "Tag"} ab ${hhmm(p.a)} Uhr (beim Schalter nicht fertig geworden)`, start: Date.now() });
-        if (await vsReport(p.a, p.b, p.night, p.dayParts, p.dayStart)) { delete VS.pend; vsSave(); } }
-      else { delete VS.pend; vsSave(); } }
-    if (!anyActive()) {
-      const last = await vsLastData(), to = VS.rep && VS.rep.a === VS.phaseStart ? VS.rep.to : VS.phaseStart;
-      if (last > to + 60000 && last > VS.phaseStart + 60000 && Date.now() - last < 36 * 3600000) {
-        addEntry({ typ: "Daten", name: `Bericht nachgeholt: ${VS.phase} bis ${hhmm(last)} Uhr (Aufnahme ohne Bericht beendet)`, start: Date.now() });
-        await vsFlush("Nachholen"); await vsReport(VS.phaseStart, last + 1000, vsNight(), vsDayParts(), VS.dayStart); } }
-  } catch (e) { addEntry({ typ: "Fehler", name: "Bericht nachholen: " + (e.message || e), start: Date.now() }); }
-  finally { vsRepBusy = false; vsCatchMark(false); }
+  const gesperrt = [], eins = async (p, name, fn) => { /* ein Bericht; false heißt: aufhören */
+    if (!force) { const why = await vsCatchCrashed(p); if (why) { gesperrt.push([p, why]); return true; } }
+    if (grund()) { vsCatchSpaeter(grund()); return false; } if (vsSw || vsRepBusy) { vsCatchWarten = true; return false; } /* zweite Prüfung, unmittelbar vor dem Rechnen */
+    vsRepBusy = true; vsCatchMark(true, p);
+    try { addEntry({ typ: "Daten", name, start: Date.now() }); await flush(); await fn(); const B = vsCatchBad(), k = vsCatchKey(p); if (B[k]) { delete B[k]; vsCatchBadSet(B); } }
+    catch (e) { if (!(e && e.stillstand)) addEntry({ typ: "Fehler", name: "Bericht nachholen: " + ((e && e.message) || e), start: Date.now() }); if (e && e.stillstand) return false; }
+    finally { vsRepBusy = false; vsCatchMark(false); laufFrei(); } return true; };
+  for (const p of vsPends().slice()) { if (!(await eins(p, `Bericht nachgeholt: ${vsPendTxt(p)} (beim Abschluss nicht fertig geworden)`, () => vsReport(p.a, p.b, p.night, p.dayParts, p.dayStart)))) return; }
+  if (!anyActive()) {
+    const last = await vsLastData(), to = VS.rep && VS.rep.a === VS.phaseStart ? VS.rep.to : VS.phaseStart, a = VS.phaseStart;
+    if (last > to + 60000 && last > a + 60000 && Date.now() - last < 36 * 3600000 && !vsPends().some(p => p.a === a && p.b >= last)) {
+      const nacht = vsNight(), teile = vsDayParts(), ds = VS.dayStart;
+      await eins(null, `Bericht nachgeholt: ${VS.phase} bis ${hhmm(last)} Uhr (Aufnahme ohne Bericht beendet)`, () => laufRun("Bericht nachholen", async L => { laufOk(L, "Daten sichern"); await vsFlush("Nachholen", L); laufOk(L); return vsReport(a, last + 1000, nacht, teile, ds, L); })); } }
+  if (gesperrt.length) { const k = gesperrt.map(x => vsCatchKey(x[0])).join();
+    if (vsCatchBlocked !== k) { vsCatchBlocked = k; addEntry({ typ: "Daten", name: `Bericht nachholen nicht von selbst gestartet (${gesperrt.map(x => x[0] ? vsPendTxt(x[0]) : "laufende Phase").join(", ")}): ein früherer Versuch hat die Seite beendet (${gesperrt[0][1]}). Rohdaten bleiben erhalten; ☰ „Alle Rohdaten exportieren“ oder „Bericht nachholen“.`, start: Date.now() }); }
+    try { $("savestatus").textContent = "Bericht fehlt: Das Nachholen hat beim letzten Mal die Seite beendet und startet nicht mehr von selbst. Unter ☰ bei „Daten als ZIP“: „Alle Rohdaten exportieren“ (für die Rechnung am Rechner) oder „Bericht nachholen“."; } catch (e) {} }
 }
 
 /* ---------- Schalter Tag/Nacht ---------- */
@@ -6861,7 +7180,7 @@ async function vsSenseRestart() {
 async function vsPhaseFix() {
   if (!VS || !VS.phaseStart) return false; const now = Date.now(), G = 36 * 3600000; if (now - VS.phaseStart <= G) return false;
   let neu = now; try { const h = await ksRoot(); if (h) { const L = await ksList(h, now - G, now); for (const x of L) if (x.nt && x.nt.t0 >= now - G && x.nt.t0 < neu) neu = x.nt.t0; } } catch (e) {}
-  const alt = VS.phaseStart, night = VS.phase === "Nacht"; VS.phaseStart = neu; VS.dayStart = neu; VS.day = night ? vsTagOf(true, neu) : ymd(new Date(neu)); delete VS.rep; if (VS.pend && VS.pend.a < now - G) delete VS.pend; vsSave();
+  const alt = VS.phaseStart, night = VS.phase === "Nacht"; VS.phaseStart = neu; VS.dayStart = neu; VS.day = night ? vsTagOf(true, neu) : ymd(new Date(neu)); delete VS.rep; vsSave(); /* 4.5.0 (A1): Vormerkungen verfallen hier nicht mehr */
   addEntry({ typ: "Daten", name: `Phase berichtigt: Beginn stand auf ${new Date(alt).toLocaleString("de-DE")} (älter als 36 h), jetzt ${new Date(neu).toLocaleString("de-DE")}; Ordner ${VS.day}`, start: now }); try { vsShow(); } catch (e) {} return true;
 }
 async function vsSwitch() {
@@ -6876,16 +7195,17 @@ async function vsSwitch() {
     await vsFlush("Schalter");
     if (wasNight) { VS.day = ymd(new Date(now)); VS.dayStart = now; VS.phase = "Tag"; }
     else { VS.phase = "Nacht"; const nd = vsTagOf(true, now); if (nd !== VS.day) { addEntry({ typ: "Daten", name: `Nacht gehört zum ${nd} (Beginn vor 12 Uhr): Ordner ${nd} statt ${VS.day}`, start: now }); VS.day = nd; VS.dayStart = now; } }
-    VS.phaseStart = now; VS.pend = { a: from, b: now, night: wasNight, dayParts, dayStart }; vsSave(); vsApplyPhase(!wasNight);
+    VS.phaseStart = now; vsPendNeu({ a: from, b: now, night: wasNight, dayParts, dayStart }); vsApplyPhase(!wasNight);
     addEntry({ typ: "Schalter", name: wasNight ? "Tag (aufgestanden)" : "Nacht (hingelegt)", start: now + 1 }); try { addEntry({ typ: "Geräte", name: geraeteStand(), start: now + 2 }); } catch (e) {} flush();
     vsShow();
     await vsSenseRestart();
     if (hrWanted && vWanted) syncOpen(wasNight ? "Schalter auf Tag" : "Schalter auf Nacht", true);
     if (calWanted()) { $("savestatus").textContent = "Erst Abgleich und fünf tiefe Atemzüge, dann der Bericht …"; await new Promise(res => calPlan(wasNight ? "Schalter auf Tag" : "Schalter auf Nacht", res)); }
     $("savestatus").textContent = `Werte ${wasNight ? "die Nacht" : "den Tag"} aus …`;
-    if (await vsReport(from, now, wasNight, dayParts, dayStart)) { delete VS.pend; vsSave(); }
-  } catch (e) { addEntry({ typ: "Fehler", name: "Schalter: " + (e.message || e), start: Date.now() }); $("savestatus").textContent = "Fehler beim Schalter: " + (e.message || e); }
-  vsSw = false; vsShow();
+    while (LAUF.akt) { $("savestatus").textContent = `Warte auf: ${LAUF.akt.was} …`; await wait(1000); } /* 4.5.0: nie zwei Berichte zugleich; der andere endet spätestens mit seiner Frist */
+    await vsReport(from, now, wasNight, dayParts, dayStart); if (now - from < 60000) vsPendWeg(from, now);
+  } catch (e) { if (!(e && e.stillstand)) addEntry({ typ: "Fehler", name: "Schalter: " + (e.message || e), start: Date.now() }); if (!(e && e.stillstand)) $("savestatus").textContent = "Fehler beim Schalter: " + (e.message || e); }
+  vsSw = false; vsShow(); laufFrei();
 }
 
 /* ---------- Sessions ---------- */
@@ -6937,7 +7257,7 @@ function vsStart() {
     if (!vsArm || Date.now() - vsArm > 5000) { vsArm = Date.now(); $("vsphase").textContent = vsNight() ? "Wirklich auf Tag? Nochmal tippen" : "Wirklich auf Nacht? Nochmal tippen"; setTimeout(vsShow, 5100); return; }
     vsArm = 0; await vsSwitch();
   });
-  $("vsord").addEventListener("click", async () => { let h = await vsRoot(true); if (!h) { h = await ordReady(true); if (h) { vsDir = h; vsDirName = h.name; } } vsShow(); vsDirCheck(); if (h) { vsFlush("Ordner"); vsMusikDone = false; vsMusikLaden(); if (vsCatchWait) setTimeout(vsCatchUp, 2000); } });
+  $("vsord").addEventListener("click", async () => { let h = await vsRoot(true); if (!h) { h = await ordReady(true); if (h) { vsDir = h; vsDirName = h.name; } } vsShow(); vsDirCheck(); if (h) { vsFlush("Ordner"); vsMusikDone = false; vsMusikLaden(); if (vsCatchWait) setTimeout(() => vsCatchUp(), 2000); } });
   /* Nacht */
   try { $("nort").value = $("vplace").value; } catch (e) {}
   $("nort").addEventListener("change", () => vOrtSet($("nort").value, true));
@@ -6950,7 +7270,7 @@ function vsStart() {
   if (VS) { $("nacht").checked = vsNight(); if (vsNight()) { $("vrate").value = "208"; $("tpint").value = "10"; } }
   $("nacht").disabled = true;
   v12Start(); v13Start(); v131Start(); vsShowSes(); vsShow(); vsRoot(false).then(h => { vsShow(); if (h) vsMusikLaden(); });
-  setTimeout(vsCatchUp, 5000); /* 1.9 */
+  setTimeout(() => vsCatchUp(), 5000); /* 1.9 */
 }
 
 
@@ -6979,7 +7299,7 @@ async function rbPrep(ble) { const sv = await withTO(ble.gatt.connect(), 15000, 
 /* 2.9.9 (Punkt 56): Das Antippen steht jetzt mit Ergebnis im Protokoll, damit sich klären lässt, warum die Auswahl manchmal erst nach mehreren Versuchen kam.
    Läuft schon ein Verbindungsaufbau, wird das gesagt statt still einen zweiten zu beginnen. Ein in dieser Sitzung schon gewählter Gurt wird ohne Auswahlfenster
    wieder verbunden; scheitert das, zeigt das nächste Antippen wieder die Auswahl. */
-let rbBusy = false, rbBusyT = 0, rbReuseBad = false;
+let rbBusy = false, rbBusyT = 0, rbReuseBad = false, rbFehl = 0;
 async function rbConnect(bleGiven, tries) {
   if (rbBusy && Date.now() - rbBusyT < 60000) { if (!bleGiven) { rbStatus("Atem verbindet schon, bitte warten …"); try { vmFlash("Atem verbindet schon, bitte warten …"); } catch (e) {} addEntry({ typ: "Atemgurt", name: "Verbinden getippt, während ein Verbindungsaufbau läuft", start: Date.now() }); } return; }
   rbBusy = true; rbBusyT = Date.now(); const nTry = tries || 10; let reuse = false;
@@ -7005,7 +7325,8 @@ async function rbConnect(bleGiven, tries) {
         try { if (ble.gatt && ble.gatt.connected) ble.gatt.disconnect(); } catch (x) {}
         const pz = Math.max(3000, Math.min(8000, 2000 * 2 ** Math.min(2, i - 1))) + (/characteristics not found/i.test(em) ? 3000 : 0); /* 2.9.4: mindestens 3 s, damit Android die Verbindung abräumt */
         rbStatus(`Versuch ${i} gescheitert, warte ${Math.round(pz / 1000)} s` + ((hrWanted || vWanted) ? ". Tipp: Atemgurt zuerst verbinden, dann H10 und Sense." : ""));
-        await new Promise(r => setTimeout(r, pz)); } }
+        rbFehl++; if (!(await btFrisch("Atemgurt", ble, rbFehl, n => { ble = n; rbBle = n; }, "Atemgurt"))) await new Promise(r => setTimeout(r, pz)); } }
+    if (d) rbFehl = 0; /* 4.5.0 (A3): Fehlversuche zählen über alle Durchgänge */
     if (!d) { if (reuse) rbReuseBad = true; throw new Error("nach " + nTry + " Versuchen keine Verbindung. Bitte den Gurt aus- und wieder einschalten" + (reuse ? "; das nächste Antippen zeigt wieder die Auswahl" : "") + ". (" + ((lastErr && lastErr.message) || lastErr) + ")"); }
     rbDev = d; rbWanted = true; rbOn = true; rbRec = idstamp(new Date()); rbN = 0; rbT0 = Date.now(); setTimeout(() => { try { rbBatt(); } catch (e) {} }, 5000);
     let sens = (d.sensors || []).filter(s => s.enabled);
@@ -7241,7 +7562,7 @@ async function vsSesFinish() {
   try {
     await flush();
     const pid = pidVal() || "ohneID", P = `${pid}_${st12(s.start)}_${vsClean(s.name) || "Eigene"}_`;
-    const z = await buildZip({ a: s.start, b: end + 1, nacht: vsNight(), kind: "Session", prefix: P });
+    const z = await laufRun("Session " + s.name, L => buildZip({ a: s.start, b: end + 1, nacht: vsNight(), kind: "Session", prefix: P, lauf: L }), "Die Rohdaten bleiben erhalten."); /* 4.5.0: gleiche Stillstandsfrist */
     const h = await vsRoot(false), yr = String(new Date(s.start).getFullYear()), mb = (z.blob.size / 1e6).toFixed(1).replace(".", ",");
     if (h) { const dir = await vsSub(h, [yr, "Sessions"]); VSPUT.neu = true; try { await vsPut(dir, z.name, z.blob); } finally { VSPUT.neu = false; }
       msg = `Session ${s.name} gespeichert: ${yr}/Sessions/${z.name} (${mb} MB, ${z.out.length} Dateien).`;
@@ -7266,7 +7587,7 @@ function v12Start() {
   $("ownact").addEventListener("keydown", e => { if (e.key === "Enter") actsAdd(); });
   $("owndel").addEventListener("click", actsDel);
   $("sesendyes").addEventListener("click", () => { sesEndHide(); if (!anyActive()) return; calCancel("Ende mit der Session"); endArm = 0; masterArm = 0; syncGate.open = false;
-    addEntry({ typ: "Hinweis", name: "Aufzeichnung mit der Session beendet (Klopfen und Kalibrieren schon beim Ende der Session)", start: Date.now() }); flush(); stopAll().then(() => { masterShow(); vsShowSes(); vsPhaseReport("Ende mit der Session"); }); });
+    addEntry({ typ: "Hinweis", name: "Aufzeichnung mit der Session beendet (Klopfen und Kalibrieren schon beim Ende der Session)", start: Date.now() }); flush(); LAUF.halte = Date.now() + 120000; stopAll().then(() => { masterShow(); vsShowSes(); return vsPhaseReport("Ende mit der Session"); }).catch(() => {}).finally(() => { LAUF.halte = 0; laufFrei(); }); });
   $("sesendno").addEventListener("click", () => { sesEndHide(); addEntry({ typ: "Hinweis", name: "Nach der Session weiter aufgezeichnet", start: Date.now() }); flush(); });
   $("acts").addEventListener("click", () => setTimeout(() => { vsShowSes(); }, 0));
   $("recbar").addEventListener("click", () => { if (vsDirOk === false) window.scrollTo({ top: 0, behavior: "smooth" }); else $("master").scrollIntoView({ behavior: "smooth", block: "center" }); });
@@ -7752,7 +8073,7 @@ function lvDraw(force) {
     for (let i = log.length - 1; i >= 0; i--) { const r = log[i]; if (r.start < t0 - 86400000) break; if (r.typ === "Störung") SL.push(r); }
     SL.forEach(r => { const a = r.start;
       if (r.end) { if (r.end < t0 || a > t1) return; hatch(Math.max(L, X(a)), Math.min(L + pw, X(r.end)), "Störung"); }
-      else if (open.has(a)) { if (a > t1) return; hatch(Math.max(L, X(a)), L + pw, "Störung offen"); }
+      else if (open.has(a)) { if (a > t1) return; const ae = Math.min(t1, a + STOE_MAX); if (ae < t0) return; hatch(Math.max(L, X(a)), ae >= t1 ? L + pw : X(ae), "Störung offen"); } /* 4.5.0: höchstens 2 Stunden */
       else if (!SL.some(q => q.end && q.start === a)) { if (a < t0 || a > t1) return; const x = X(a); g.strokeStyle = col + ".8)"; g.lineWidth = 1.5; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(x + 0.5, y0); g.lineTo(x + 0.5, y1); g.stroke(); g.setLineDash([]); g.lineWidth = 1; lvLabel(g, "Störung", x + 3, PB.y + 24, night ? "#c9d1d9" : "#444", C.bg); } }); }
   /* Ereignisse */
   const evs = log.filter(r => r.start >= t0 && r.start <= t1 && /^(Marker|Abgleich|Session|Kalibrierung|Tätigkeit|Atemhilfe|Notiz|Schalter)$/.test(r.typ));
@@ -7833,10 +8154,10 @@ async function btReset(why, hand) {
   const erg = {};
   try {
     const K = btrKern().map(x => x.k), hat = k => K.includes(k);
-    L(`Bluetooth-Hänger (${why})` + (hand ? ", von Hand" : `, Eingriff ${BTR.n}`) + ": trenne alle Geräte und verbinde sie einzeln neu (H10, Atem, Sense, danach die übrigen). Die Aufzeichnung läuft weiter.");
+    L(`Bluetooth-Hänger (${why})` + (hand ? ", von Hand" : `, Eingriff ${BTR.n}`) + ": trenne alle Geräte und verbinde sie einzeln neu (H10, Atem, Sense, Uhr, danach die übrigen). Die Aufzeichnung läuft weiter.");
     zeig("Bluetooth: trenne alle Geräte und verbinde sie einzeln neu …");
     /* 1 laufende Neuverbinden-Schleifen auslaufen lassen (sie sehen btrOn und hören nach dem laufenden Versuch auf) */
-    await warte(() => !reconnecting && !vReconn && !rbBusy, 45000);
+    await warte(() => !reconnecting && !vReconn && !rbBusy && !bgVersuch, 45000);
     /* 2 alle trennen, 10 s Ruhe */
     try { if (hrDev && hrDev.gatt.connected) hrDev.gatt.disconnect(); } catch (e) {}
     try { if (vDev && vDev.gatt.connected) vDev.gatt.disconnect(); } catch (e) {}
@@ -7850,17 +8171,24 @@ async function btReset(why, hand) {
     const eins = {
       hr: async () => { const t0 = Date.now(); reconnecting = true; try { try { hrDev.gatt.disconnect(); } catch (e) {} await wait(300); await withTO(hrAttach(), 30000, "Gurt"); return await warte(() => Math.max(lastArr || 0, pmdLast || 0) > t0, 15000); } finally { reconnecting = false; } },
       rb: async () => { const t0 = Date.now(); BTR.turn = "rb"; try { rbLostWanted = true; if (!rbDev && !rbAutoOn) rbAuto("Bluetooth-Hänger"); return await warte(() => !!rbDev && rbLastT > t0, 45000); } finally { BTR.turn = null; } },
-      v: async () => { const t0 = Date.now(); vReconn = true; try { try { vDev.gatt.disconnect(); } catch (e) {} await wait(300); await withTO(vAttach(), 30000, "Sense"); return await warte(() => vLast > t0, 15000); } finally { vReconn = false; } }
-    }, NAME = { hr: "H10", rb: "Atem", v: "Sense" }, reihe = ["hr", "rb", "v"].filter(hat), noch = [];
+      v: async () => { const t0 = Date.now(); vReconn = true; try { try { vDev.gatt.disconnect(); } catch (e) {} await wait(300); await withTO(vAttach(), 30000, "Sense"); return await warte(() => vLast > t0, 15000); } finally { vReconn = false; } },
+      /* 4.5.0 (A3): die Uhr als vierte Station. Sie sendet sonst nur bei einem Druck; zurück ist sie, wenn die Markeruhr auf MK.hello() antwortet (bgHi) */
+      uhr: async () => { try { bgDev.gatt.disconnect(); } catch (e) {} await wait(300); await withTO(bgAttach(), 20000, "Uhr"); return await warte(() => bgHi, 15000); }
+    }, NAME = { hr: "H10", rb: "Atem", v: "Sense", uhr: "Uhr" }, reihe = ["hr", "rb", "v"].filter(hat), noch = [];
     const versuch = async (k, zweiter) => { const t0 = Date.now(); zeig(`Bluetooth: verbinde ${NAME[k]} …`); let ok = false, err = "";
       try { ok = await eins[k](); } catch (e) { err = errTxt(e); }
-      if (!ok && k !== "rb") { try { (k === "hr" ? hrDev : vDev).gatt.disconnect(); } catch (e) {} }
-      erg[k] = ok; L(`Bluetooth-Hänger: ${NAME[k]} ` + (ok ? `verbunden, Daten kommen (nach ${Math.round((Date.now() - t0) / 1000)} s)` : `nach ${Math.round((Date.now() - t0) / 1000)} s ohne Daten${err ? " (" + err + ")" : ""}, ` + (zweiter ? "übergebe an das gewöhnliche Neuverbinden" : "weiter mit dem nächsten Gerät, am Ende noch einmal")));
+      if (!ok && k !== "rb") { try { (k === "hr" ? hrDev : k === "uhr" ? bgDev : vDev).gatt.disconnect(); } catch (e) {} }
+      erg[k] = ok; L(`Bluetooth-Hänger: ${NAME[k]} ` + (ok ? `${k === "uhr" ? "verbunden, die Markeruhr antwortet" : "verbunden, Daten kommen"} (nach ${Math.round((Date.now() - t0) / 1000)} s)` : `nach ${Math.round((Date.now() - t0) / 1000)} s ohne ${k === "uhr" ? "Antwort" : "Daten"}${err ? " (" + err + ")" : ""}, ` + (zweiter ? "übergebe an das gewöhnliche Neuverbinden" : "weiter mit dem nächsten Gerät, am Ende noch einmal")));
       return ok; };
     for (const k of reihe) { if (!(await versuch(k, false))) noch.push(k); await wait(2000); }
     for (const k of noch) { await versuch(k, true); await wait(2000); }
-    L(`Bluetooth-Hänger: fertig nach ${Math.round((Date.now() - tA) / 1000)} s. ` + (reihe.map(k => `${NAME[k]} ${erg[k] ? "läuft" : "ohne Daten"}`).join(", ") || "kein Hauptgerät gewünscht") + ". Die übrigen Geräte (Oxymeter, O2Ring, Uhr, Thermometer) verbinden sich jetzt von selbst neu.");
-    zeig("Bluetooth: " + (reihe.every(k => erg[k]) ? "alle Hauptgeräte wieder verbunden" : "nicht alle Geräte zurück: " + reihe.filter(k => !erg[k]).map(k => NAME[k]).join(", ")));
+    /* 4.5.0 (A3): Uhr zuletzt, höchstens zwei Versuche; mit ihnen endet die Meldung spätestens 2 Minuten nach den Hauptgeräten */
+    const mitUhr = bgWanted && !!bgDev; if (mitUhr) { const tU = Date.now(); if (!(await versuch("uhr", false)) && Date.now() - tU < 70000) { await wait(2000); await versuch("uhr", true); } }
+    const alle = mitUhr ? [...reihe, "uhr"] : reihe, da = alle.filter(k => erg[k]).map(k => NAME[k]), weg = alle.filter(k => !erg[k]).map(k => NAME[k]), jetzt = Date.now();
+    const rest = [oxWanted && ["Oxymeter", jetzt - oxLastT < 10000], O2.wanted && ["O2Ring", jetzt - O2.last < 10000], (tpDev || tp2Dev) && ["Thermometer", null], ruWanted && ["Ruuvi", jetzt - ruLast < 60000], CO2.wanted && ["CO₂-Gerät", CO2.last && jetzt - CO2.last < 900000]].filter(Boolean);
+    const restTxt = rest.map(x => x[0] + (x[1] === null ? " (meldet sich beim nächsten Abruf)" : x[1] ? " läuft" : " noch nicht zurück")).join(", ");
+    L(`Bluetooth-Hänger: fertig nach ${Math.round((Date.now() - tA) / 1000)} s. ` + (da.length ? "Läuft: " + da.join(", ") + ". " : "") + (weg.length ? "Fehlt: " + weg.join(", ") + ", Vitalspur versucht es weiter. " : "") + (alle.length ? "" : "Kein Hauptgerät gewünscht. ") + (restTxt ? "Übrige: " + restTxt + "." : ""));
+    zeig("Bluetooth: " + (weg.length ? "es fehlt " + weg.join(", ") + (da.length ? "; läuft: " + da.join(", ") : "") : da.length ? "alle zurück: " + da.join(", ") : "fertig") + (restTxt ? ". " + restTxt : ""));
   } catch (e) { L("Bluetooth-Hänger: Eingriff abgebrochen: " + ((e && e.message) || e), "Fehler"); }
   finally { BTR.on = false; BTR.turn = null; BTR.last = Date.now();
     try { hrWd.last = Date.now(); rbWd.last = Date.now(); } catch (e) {}
@@ -7869,6 +8197,7 @@ async function btReset(why, hand) {
     try { if (erg.v === false && vWanted) setTimeout(() => { try { vLast = 0; onVLost(); } catch (e) {} }, 8000); } catch (e) {}
     try { if (rbWanted && rbBle && !rbDev && !rbAutoOn) { rbLostWanted = true; setTimeout(() => { try { rbAuto("Bluetooth-Hänger"); } catch (e) {} }, 15000); } } catch (e) {}
     try { if (O2.wanted && O2.dev && !(O2.dev.gatt && O2.dev.gatt.connected)) o2Retry(); } catch (e) {}
+    try { if (bgWanted && bgDev && !(bgHi && bgDev.gatt.connected) && !bgReconn) setTimeout(() => { try { if (!(bgHi && bgDev.gatt.connected)) onBgLost(); } catch (e) {} }, 3000); } catch (e) {}
     try { if (erg.hr && erg.v && hrWanted && vWanted) syncOpen("Sense neu verbunden", true); } catch (e) {} }
 }
 
@@ -9674,7 +10003,7 @@ function vmSubMenu(keepEl) {
 function vmSaveText() {
   const busy = (typeof vsSw !== "undefined" && vsSw) || (typeof vsRepBusy !== "undefined" && vsRepBusy) || (typeof VSD !== "undefined" && !!VSD.cur) || (typeof sesEnd !== "undefined" && !!sesEnd);
   const st = (($("savestatus") || {}).textContent || "").trim();
-  if (busy) { if (!VMX.busyT) VMX.busyT = Date.now(); return { busy: true, txt: `Speichern läuft: ${st || "…"} · ${Math.round((Date.now() - VMX.busyT) / 1000)} s` }; }
+  if (busy) { if (!VMX.busyT) VMX.busyT = Date.now(); return { busy: true, txt: `Speichern läuft: ${typeof LAUF !== "undefined" && LAUF.akt ? LAUF.akt.was + ", " + LAUF.akt.schritt + ": " : ""}${st || "…"} · ${Math.round((Date.now() - VMX.busyT) / 1000)} s` }; }
   if (VMX.busyT) { VMX.busyT = 0; VMX.saveTxt = st; VMX.saveT = Date.now(); }
   if (st !== VMX.saveTxt && /gespeichert|fertig|fehl|Fehler/i.test(st)) { VMX.saveTxt = st; VMX.saveT = Date.now(); }
   if (VMX.saveT && /gespeichert|fertig|fehl|Fehler/i.test(VMX.saveTxt)) return { err: /fehl|Fehler/i.test(VMX.saveTxt), txt: `${VMX.saveTxt} (${stamp(new Date(VMX.saveT)).slice(0, 8)} Uhr)` };
@@ -9721,6 +10050,7 @@ function vmDevPop(d, name, st, stEl) { const p = document.getElementById("vmPopI
   if (d === "temp") add("Thermometer im Menü trennen", null, () => vmShowMenu(true, stEl));
   else if (d === "h10") add("Trennen", "Der H10 trägt die Aufzeichnung; Trennen beendet sie. Dafür den roten Knopf nehmen.", () => {});
   else add("Trennen", sb && st !== "off" ? null : "nicht verbunden", () => { addEntry({ typ: "Hauptansicht", name: `${name} getrennt von Hand (Gerätemenü)`, start: Date.now() }); const war = sb.disabled; sb.disabled = false; sb.click(); if (war) sb.disabled = true; });
+  if (d === "uhr") add("Offene Störung beenden", stoeOffen().length ? null : "keine Störung offen", stoeEnde); /* 4.5.0 (A7) */
   if (d !== "temp" && d !== "co2") add("Alle Geräte trennen und neu verbinden", null, () => { try { addEntry({ typ: "Hauptansicht", name: `Alle Geräte trennen und neu verbinden (Gerätemenü ${name})`, start: Date.now() }); } catch (e) {} btReset("Gerätemenü", true); }); /* 4.4.0 (Todo 131) */
   add("Einstellungen", null, () => vmShowMenu(true, stEl));
   const z = document.createElement("button"); z.textContent = "Zurück"; z.addEventListener("click", vmPopClose); p.appendChild(z);
