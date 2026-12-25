@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vitalspur 4.5.3</title>
+<title>Vitalspur 4.5.4</title>
 <style>
   body { font-family: system-ui, sans-serif; max-width: 680px; margin: 1.5rem auto; padding: 0 1rem; color: #222; background: #fafaf7; line-height: 1.5; }
   h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.2rem; }
@@ -126,6 +126,7 @@ button.ksTap { outline: 3px solid #888; outline-offset: 1px; filter: brightness(
 #vmDev { display: grid; grid-template-columns: repeat(4, 1fr); gap: .3rem; margin: .35rem 0; }
 #vmDev button { margin: 0; padding: .3rem .2rem; font-size: .85rem; border-width: 2px; white-space: nowrap; overflow: hidden; }
 #vmDev button i { font-style: normal; margin-right: .2rem; }
+#vmBig #vmPhase { position: relative; overflow: visible; } #vmBig #vmPhase.frag::after { content: "?"; position: absolute; left: 50%; top: -1.05rem; transform: translateX(-50%); font-size: 2.1rem; line-height: 1; font-weight: 800; color: #ff9500; text-shadow: 0 0 4px #000, 0 0 4px #000; pointer-events: none; animation: fragBl 1.2s steps(1) infinite; } @keyframes fragBl { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0; } } /* 4.5.4 */
 #vmain.night button { background: #21262d; color: #e6edf3; border-color: #30363d; } #vmain.night button:disabled { opacity: .45; }
 #vmDev button.ok { border-color: #3fb950 !important; } #vmDev button.wait { border-color: #d29922 !important; } #vmDev button.off { border-color: #6e7681 !important; opacity: .8; }
 #vmDev button.ok i { color: #3fb950; } #vmDev button.wait i { color: #d29922; } #vmDev button.off i { color: #8b949e; }
@@ -177,7 +178,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="recbar" class="off">● Aufzeichnung gestoppt</div>
 <div id="dirwarn">Speicherordner nicht freigegeben. Die Daten bleiben im Gerätespeicher, bis der Ordner wieder freigegeben ist.<br><button id="dirbtn">Ordner freigeben</button></div>
 <div id="vmain" class="day">
-  <div id="vmHead"><b id="vmTitle">Vitalspur 4.5.3</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
+  <div id="vmHead"><b id="vmTitle">Vitalspur 4.5.4</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
   <div id="kswarn"><b>Kartenspeicher</b> <span id="kswarnTxt"></span><br><button id="ksbtn">Ordner freigeben und nachschreiben</button></div>
   <div id="ksLine" class="ok">Karte: bereit</div>
   <div id="vmDev"><button data-d="h10"><i>●</i>H10</button><button data-d="sense"><i>●</i>Sense</button><button data-d="gurt"><i>●</i>Atem</button><button data-d="oxy"><i>●</i>Oxy</button><button data-d="uhr"><i>●</i>Uhr</button><button data-d="temp"><i>●</i>Temp</button><button data-d="o2"><i>●</i>O2Ring</button><button data-d="co2"><i>●</i>CO₂</button></div>
@@ -192,7 +193,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="vmPop"><div id="vmPopIn"></div></div>
 <div id="vmenu" style="display:none">
 <button id="vmBack">◀ Zur Hauptansicht</button>
-<h1>Vitalspur 4.5.3</h1>
+<h1>Vitalspur 4.5.4</h1>
 <div id="verbanner"></div>
 <div class="hint">Herz, Atmung, Bewegung, Klang und Musik mit derselben Uhr, für Tag und Nacht. Die App schreibt alle 5 Minuten in den Speicherordner.</div>
 
@@ -207,7 +208,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 </fieldset>
 <fieldset>
   <legend>Atemgurt (Vernier Go Direct)</legend>
-  <div class="hint">Misst die Zugkraft am Brustkorb, 10 Werte pro Sekunde.<br><b>Anlegen:</b> Nach dem Verbinden zeigt die Liveansicht die Grundspannung. Den Gurt nur so fest anlegen, dass er nicht drückt, dann „Kalibrieren: 5 tiefe Atemzüge“ drücken. Automatisch kalibriert die App bei „Alles wieder starten“, beim Beenden, beim Schalter Tag/Nacht sowie bei Beginn und Ende einer Session (wenn H10 und Sense laufen, erst nach dem Klopfabgleich). Das Mittel der fünf tiefsten Züge gilt als 100 %.</div>
+  <div class="hint">Misst die Zugkraft am Brustkorb, 10 Werte pro Sekunde.<br><b>Anlegen:</b> Nach dem Verbinden zeigt die Liveansicht die Grundspannung. Den Gurt nur so fest anlegen, dass er nicht drückt und nicht verrutscht. Kalibrieren ist freiwillig: „Kalibrieren: 5 tiefe Atemzüge“. Von selbst fragt Vitalspur nicht mehr danach. Das Mittel der fünf tiefsten Züge gilt als 100 %.</div>
   <button class="main" id="rbconnect">Atem verbinden</button> <button id="rbstop" disabled>Atem trennen</button>
   <div id="rbstatus" class="stat"></div>
   <button class="main" id="oxconnect">Pulsoxymeter verbinden</button> <button id="oxstop" disabled>Pulsoxymeter trennen</button>
@@ -1053,15 +1054,15 @@ async function o2Attach() {
       if (leer > 40) { addEntry({ typ: "Fehler", name: "O2Ring: 10 s keine gültige Antwort, verbinde neu", start: Date.now() }); try { dev.gatt.disconnect(); } catch (e) {} break; }
       const rest = 250 - (performance.now() - t); if (rest > 0) await wait(rest); } })();
 }
-function o2Hoer(d) { d.addEventListener("gattserverdisconnected", () => { if (!O2.wanted || O2.dev !== d) return; addEntry({ typ: "O2Ring", name: "Verbindung verloren", start: Date.now() }); o2Retry(); }); }
+function o2Hoer(d) { if (d.__vsO2) return; d.__vsO2 = true; /* 4.5.4: je Geräteobjekt nur einmal */ d.addEventListener("gattserverdisconnected", () => { if (!O2.wanted || O2.dev !== d) return; addEntry({ typ: "O2Ring", name: "Verbindung verloren", start: Date.now() }); o2Retry(); }); }
 async function o2Connect() {
-  if (O2.busy) return; O2.busy = true;
+  if (O2.busy) return; O2.busy = true; let w = null; const war = O2.wanted;
   try { addEntry({ typ: "O2Ring", name: "Verbinden getippt", start: Date.now() });
-    O2.dev = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "O2" }], optionalServices: [O2.S] }); O2.wanted = true;
+    w = await gerNehmen("o2", "O2Ring", { alt: O2.dev, vors: "O2", frage: () => navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "O2" }], optionalServices: [O2.S] }) }); O2.dev = w.dev; O2.wanted = true;
     o2Hoer(O2.dev);
-    await o2Attach(); $("o2stop").disabled = false; }
-  catch (e) { addEntry({ typ: "Fehler", name: "O2Ring: " + ((e && e.message) || e), start: Date.now() }); o2Status("Fehler: " + ((e && e.message) || e)); if (O2.wanted) o2Retry(); }
-  finally { O2.busy = false; }
+    await gerFrist(w, o2Attach()); gerGut(w); $("o2stop").disabled = false; }
+  catch (e) { if (w && w.bekannt && !war) O2.wanted = false; /* der nächste Tipp öffnet die Auswahl */ gerFehl(w, e); addEntry({ typ: "Fehler", name: "O2Ring: " + ((e && e.message) || e), start: Date.now() }); o2Status("Fehler: " + ((e && e.message) || e)); if (O2.wanted) o2Retry(); }
+  finally { O2.busy = false; gerFrei(w); }
 }
 function o2Retry() { if (!O2.wanted || O2.rt) return; const pause = Math.min(60000, 5000 * Math.pow(1.5, O2.tries++));
   O2.rt = setTimeout(async () => { O2.rt = 0; if (btrOn()) { o2Retry(); return; } if (!O2.wanted || (O2.dev.gatt && O2.dev.gatt.connected)) return; try { await o2Attach(); addEntry({ typ: "O2Ring", name: `Wieder verbunden (Versuch ${O2.tries}, von selbst)`, start: Date.now() }); } catch (e) { if (!btrOn()) await btFrisch("O2Ring", O2.dev, O2.tries, d => { O2.dev = d; o2Hoer(d); }, "O2Ring"); o2Retry(); } }, pause); }
@@ -1074,17 +1075,20 @@ const CO2 = { CID: 0x0969, dev: null, wanted: false, seit: 0 /* 4.5.0: Beginn de
 function co2Parse(b) { if (!b || b.length < 15) return null; const co2 = (b[13] << 8) | b[14], grad = (b[9] & 0x7f) + (b[8] & 0x0f) / 10; if (co2 < 100 || co2 > 20000) return null;
   return { mac: [...b.slice(0, 6)].map(x => x.toString(16).padStart(2, "0").toUpperCase()).join(":"), z: b[6], bat: b[7] & 0x7f, temp: (b[9] & 0x80) ? grad : -grad, hum: b[10] & 0x7f, co2 }; }
 function co2Status(t) { const el = $("co2status"); if (el) el.textContent = t; }
-async function co2Connect() {
+async function co2Connect() { let w = null;
   try { addEntry({ typ: "CO2", name: "Verbinden getippt", start: Date.now() });
     /* 4.2.1: nur Geräte mit Herstellerdaten von SwitchBot (0x0969) in der Auswahl; ältere Browser ohne diesen Filter zeigen alle */
-    let dev; try { dev = await navigator.bluetooth.requestDevice({ filters: [{ manufacturerData: [{ companyIdentifier: CO2.CID }] }], optionalManufacturerData: [CO2.CID] }); }
-    catch (e) { if (e && e.name === "TypeError") dev = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalManufacturerData: [CO2.CID] }); else throw e; }
+    const frage = async () => { try { return await navigator.bluetooth.requestDevice({ filters: [{ manufacturerData: [{ companyIdentifier: CO2.CID }] }], optionalManufacturerData: [CO2.CID] }); }
+      catch (e) { if (e && e.name === "TypeError") return await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalManufacturerData: [CO2.CID] }); throw e; } };
+    w = await gerNehmen("co2", "CO₂-Messgerät", { alt: CO2.dev, still: true, frage }); const dev = w.dev;
     if (!("watchAdvertisements" in dev)) throw new Error("Dieser Browser gibt keine Werbepakete heraus. In Chrome unter chrome://flags „Experimental Web Platform features“ einschalten");
     CO2.dev = dev; CO2.wanted = true; CO2.seit = Date.now(); CO2.last = 0; CO2.val = null; /* 4.5.0 (A5): die Zählung beginnt mit dem Verbinden */
     if (!dev.__vsCo2) { dev.__vsCo2 = true; dev.addEventListener("advertisementreceived", co2Adv); }
     CO2.mac = null; CO2.rwLeer = 0; await co2Watch(dev); $("co2stop").disabled = false;
-    addEntry({ typ: "CO2", name: "Höre auf die Werbepakete von " + (dev.name || "SwitchBot"), start: Date.now() }); }
-  catch (e) { addEntry({ typ: "Fehler", name: "CO2-Messgerät: " + ((e && e.message) || e), start: Date.now() }); co2Status("Fehler: " + ((e && e.message) || e)); }
+    addEntry({ typ: "CO2", name: "Höre auf die Werbepakete von " + (dev.name || "SwitchBot"), start: Date.now() });
+    if (w.bekannt) { const seit = CO2.seit; setTimeout(() => { if (!CO2.wanted || CO2.seit !== seit) return; if (CO2.last) gerGut(w); else { GERW.fehl.co2 = true; addEntry({ typ: "CO2", name: "Gemerktes Gerät seit 60 s nicht gehört, das Mithören geht weiter; „Verbinden“ im Gerätemenü öffnet die Auswahl", start: Date.now() }); vmFlash("CO₂-Messgerät nicht gehört. „CO₂“ antippen und neu koppeln."); } }, 60000); } }
+  catch (e) { gerFehl(w, e); addEntry({ typ: "Fehler", name: "CO2-Messgerät: " + ((e && e.message) || e), start: Date.now() }); co2Status("Fehler: " + ((e && e.message) || e)); }
+  finally { gerFrei(w); }
 }
 const co2Bezug = () => Math.max(CO2.last || 0, CO2.seit || 0) || Date.now();
 /* 4.4.0: Werbepaket des CO₂-Messgeräts (vorher namenlos in co2Connect; jetzt eigene Funktion, damit sie nur einmal je Geräteobjekt angehängt wird) */
@@ -1652,15 +1656,16 @@ async function hrAttach0() {
 }
 $("hrconnect").addEventListener("click", async () => {
   if (!navigator.bluetooth) { hrStatus("Bluetooth ist in diesem Browser nicht verfügbar. Bitte Chrome verwenden und Bluetooth einschalten."); return; }
+  let w = null;
   try {
     /* nur Brustgurte anbieten, damit nicht versehentlich der Sense als Gurt verbunden wird */
-    const dev = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "Polar H" }], optionalServices: ["heart_rate", PMD_SVC, "battery_service"] });
+    w = await gerNehmen("h10", "H10", { alt: hrDev, vors: "Polar H", frage: () => navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "Polar H" }], optionalServices: ["heart_rate", PMD_SVC, "battery_service"] }) }); const dev = w.dev;
     if (hrDev && hrDev !== dev) { try { hrDev.gatt.disconnect(); } catch (e) {} }
     hrDev = dev;
     if (hrDevListened !== dev) { hrDevListened = dev; dev.addEventListener("gattserverdisconnected", onGattLost); }
     if (!hrRec) { hrRec = idstamp(new Date()); nBeats = 0; accN = 0; ecgN = 0; nLate = 0; lastBeat = null; burst = null; }
     const wasWanted = hrWanted;
-    await hrAttach();
+    await gerFrist(w, hrAttach()); gerGut(w);
     hrWanted = true; markRec(); keepAwake();
     if (vWanted) syncPair("Gurt verbunden");
     if (!wasWanted) addEntry({ typ: "Gurt", name: "Aufzeichnung gestartet: " + (hrDev.name || "Gurt"), start: Date.now(), session: hrRec });
@@ -1668,7 +1673,8 @@ $("hrconnect").addEventListener("click", async () => {
     $("hrstop").disabled = false; $("hrconnect").textContent = "Neu verbinden";
     $("useacc").disabled = $("useecg").disabled = $("accrate").disabled = true;
     hrStatus("Verbunden mit " + (hrDev.name || "Gurt") + ". Warte auf Herzschläge …");
-  } catch (e) { hrStatus("Verbindung nicht möglich: " + (e && e.message ? e.message : e)); }
+  } catch (e) { gerFehl(w, e); hrStatus("Verbindung nicht möglich: " + (e && e.message ? e.message : e)); }
+  finally { gerFrei(w); }
 });
 /* ===== 4.5.0 (A3): nach je fünf Fehlversuchen ein Gerät ganz trennen, 10 s warten, frisch beginnen (wenn möglich mit einem frischen Geräteobjekt). Gilt in jeder Wiederholschleife. ===== */
 async function btFrisch(name, dev, fehl, setz, typ) {
@@ -2044,7 +2050,7 @@ function onVData(ev) {
     else { if (!vPpgSeen) { vPpgSeen = true; addEntry({ typ: "Sense", name: "Unbekanntes PPG-Format " + ft + ": " + hexOf(v).slice(0, 80), start: now, session: vRec }); } return; }
     const n = Math.floor(raw.length / C); if (!n) return;
     if (!vPpgSeen) { vPpgSeen = true; addEntry({ typ: "Sense", name: `Erste PPG-Daten, Format ${ft}, ${C} Kanäle, ${n} Werte im Paket, Kanal 0: ${raw[0]}, letzter Kanal: ${raw[C - 1]}`, start: now, session: vRec }); }
-    put("ppg", { t: now, us: tsUs, r: vPpgRate, ch: C, s: vRec, o: vOrt, v: raw }); vP += n; vLast = now;
+    put("ppg", { t: now, us: tsUs, r: vPpgRate, ch: C, s: vRec, o: vOrt, v: raw }); SITZ.licht({ t: now, us: tsUs, r: vPpgRate, ch: C, s: vRec, v: raw }); vP += n; vLast = now;
     /* tatsächliche Rate aus den Zeitstempeln des Sense (nach etwa einer Minute einmal ins Protokoll) */
     const P = vPpgStat || (vPpgStat = { us0: null, n: 0, logged: false, prev: null, stT: 0, st: 0 });
     if (P.us0 === null) P.us0 = tsUs; else { P.n += n; if (!P.logged && tsUs - P.us0 > 60e6) { P.logged = true; const r = P.n / ((tsUs - P.us0) / 1e6);
@@ -2074,7 +2080,7 @@ function onVData(ev) {
   else if (ft === 1) { raw = []; for (let o = 10; o + 5 < v.byteLength; o += 6) raw.push(v.getInt16(o, true), v.getInt16(o + 2, true), v.getInt16(o + 4, true)); }
   else { if (!vFrameSeen) { vFrameSeen = true; addEntry({ typ: "Sense", name: "Unbekanntes Datenformat " + ft + ": " + hexOf(v).slice(0, 80), start: now, session: vRec }); } return; }
   if (!vFrameSeen) { vFrameSeen = true; const m = Math.round(Math.hypot(raw[0], raw[1], raw[2])); addEntry({ typ: "Sense", name: `Erste Daten, Format ${ft}, ${raw.length / 3} Werte im Paket, Betrag ${m} mg`, start: now, session: vRec }); }
-  put("foot", { t: now, us: tsUs, r: Math.round(vRateNom * 55 / 52), s: vRec, w: vPlace, v: raw }); clkPush("v", now, tsUs); vN += raw.length / 3; vLast = now; tapFeed("f", now, raw, 52000 / (55 * vRateNom)); lvFoot(now, raw, 52000 / (55 * vRateNom));
+  put("foot", { t: now, us: tsUs, r: Math.round(vRateNom * 55 / 52), s: vRec, w: vPlace, v: raw }); clkPush("v", now, tsUs); vN += raw.length / 3; vLast = now; tapFeed("f", now, raw, 52000 / (55 * vRateNom)); lvFoot(now, raw, 52000 / (55 * vRateNom)); SITZ.lage({ t: now, v: raw });
 }
 function onVCp(ev) {
   const v = ev.target.value;
@@ -2215,24 +2221,26 @@ $("vplace").addEventListener("change", () => vOrtWahl($("vplace").value));
 document.querySelectorAll(".vfrei").forEach(e => e.addEventListener("change", () => vOrtSet(vFreiOrt(e.value), true)));
 $("vconnect").addEventListener("click", async () => {
   if (!navigator.bluetooth) { vStatus("Bluetooth ist in diesem Browser nicht verfügbar."); return; }
+  let w = null;
   try {
-    const dev = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "Polar Sense" }], optionalServices: [PMD_SVC, "heart_rate", "battery_service"] });
+    w = await gerNehmen("sense", "Sense", { alt: vDev, vors: "Polar Sense", frage: () => navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "Polar Sense" }], optionalServices: [PMD_SVC, "heart_rate", "battery_service"] }) }); const dev = w.dev;
     if (vDev && vDev !== dev) { try { vDev.gatt.disconnect(); } catch (e) {} }
     vDev = dev;
     if (vListened !== dev) { vListened = dev; dev.addEventListener("gattserverdisconnected", onVLost); }
     vOrt = $("vplace").value; vPlace = vPlaceOf(vOrt); $("vplace").disabled = true; try { localStorage.setItem("vs_vort", vOrt); } catch (e) {}
     if (!vRec) { vRec = idstamp(new Date()); vN = 0; vP = 0; vG = 0; vFrameSeen = false; vPpgSeen = false; vGSeen = false; }
     vStatus("Verbinde …");
-    await vAttach();
+    await (w.bekannt ? withTO(vAttach(), 40000, "Sense") : vAttach()); gerGut(w);
     if (!vWanted) addEntry({ typ: "Sense", name: "Aufzeichnung gestartet: " + (dev.name || "Verity Sense"), start: Date.now(), session: vRec });
     vWanted = true; markRec(); keepAwake();
     if (hrWanted) syncPair("Sense verbunden"); /* 2.9.2 */
     $("vstop").disabled = false; $("vconnect").textContent = "Neu verbinden";
     vStatus("Verbunden mit " + (dev.name || "Verity Sense") + ". Warte auf Daten …");
   } catch (e) {
+    gerFehl(w, e); if (!vWanted) $("vplace").disabled = false;
     vStatus("Verbindung nicht möglich: " + (e && e.message ? e.message : e));
     addEntry({ typ: "Fehler", name: "Sense: Verbindung nicht möglich: " + (e && e.message ? e.message : e), start: Date.now(), session: vRec || "" });
-  }
+  } finally { gerFrei(w); }
 });
 $("vstop").addEventListener("click", async () => {
   vWanted = false;
@@ -2245,7 +2253,7 @@ $("vstop").addEventListener("click", async () => {
 setInterval(() => {
   if (!vWanted || !vLast) return;
   const age = Math.round((Date.now() - vLast) / 1000);
-  vStatus((age > 5 ? `Keine Daten seit ${age} s · ` : `Sense läuft (${vOrt}) · `) + `${Math.round(vN)} Werte` + (vPlace === "Arm" ? `, ${Math.round(vP)} PPG` : vG ? `, ${Math.round(vG)} Drehraten` : ""));
+  vStatus((age > 5 ? `Keine Daten seit ${age} s · ` : `Sense läuft (${vOrt}) · `) + `${Math.round(vN)} Werte` + (vPlace === "Arm" ? `, ${Math.round(vP)} PPG` : vG ? `, ${Math.round(vG)} Drehraten` : "") + (age > 5 ? "" : SITZ.text()));
 }, 2000);
 
 /* ===== 2.9.6: Last messen. Verspätung der EKG-Pakete (Ankunft am Handy minus Gerätezeit, gegen den kleinsten Wert der letzten 5 min)
@@ -2447,10 +2455,11 @@ $("tpint").addEventListener("change", () => { if (tpDev) addEntry({ typ: "Temper
 $("tpget").addEventListener("click", async () => {
   if (!navigator.bluetooth) { tpStatus("Bluetooth ist in diesem Browser nicht verfügbar."); return; }
   if (!tpDev) {
-    try { tpDev = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "TP357" }], optionalServices: [TP_SVC] }); }
+    let w = null; try { w = await gerNehmen("tp1", "Thermometer", { nicht: tp2Dev, frage: () => navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "TP357" }], optionalServices: [TP_SVC] }) }); tpDev = w.dev; }
     catch (e) { tpStatus("Kein Thermometer gewählt."); return; }
     addEntry({ typ: "Temperatur", name: `Thermometer verbunden: ${tpDev.name || "TP357"}, Abruf alle ${$("tpint").value} min`, start: Date.now() });
     $("tpget").textContent = "Jetzt ablesen";
+    tpFail = 0; await tpFetch(); if (w.bekannt && tpFail) { gerFehl(w, new Error("keine Antwort")); tpDev = null; tpFail = 0; $("tpget").textContent = "Thermometer verbinden"; } else gerGut(w); gerFrei(w); return;
   }
   tpFetch();
 });
@@ -2562,12 +2571,13 @@ async function tpReadDev(dev, status) {
     });
   } finally { try { rd.removeEventListener("characteristicvaluechanged", h); } catch (e) {} try { dev.gatt.disconnect(); } catch (e) {} }
 }
+let tp2OkN = 0; const tp2N = () => tp2OkN, TP2_TXT = "Thermometer 2 verbinden"; /* 4.5.4 */
 async function tp2Fetch() {
   if (tp2Busy || !tp2Dev) return;
   tp2Busy = true; tp2LastTry = Date.now();
   try {
     const val = await tpReadDev(tp2Dev, tp2Status);
-    put("temp", { t: Date.now(), c: val.c, h: val.h, n: 2 });
+    put("temp", { t: Date.now(), c: val.c, h: val.h, n: 2 }); tp2OkN++;
     if (!tp2Logged) { tp2Logged = true; addEntry({ typ: "Temperatur", name: `Thermometer 2, erster Wert: ${num(val.c)} °C und ${val.h} % Luftfeuchte`, start: Date.now() }); }
     tp2Status(`Zuletzt ${stamp(new Date()).slice(0, 8)}: ${num(val.c)} °C, ${val.h} % Luftfeuchte, WBGT geschätzt ${num(wbgtEst(val.c, val.h))}.`);
     await flush();
@@ -2661,6 +2671,34 @@ const GER = { lies() { try { return JSON.parse(localStorage.getItem("vs_geraete"
     try { if (navigator.bluetooth && navigator.bluetooth.getDevices) L = await Promise.race([navigator.bluetooth.getDevices(), wait(1500).then(() => null)]); } catch (e) {}
     if (L) { const d = g && g.id ? L.find(x => x.id === g.id) : null; if (d) return d; if (!g && !imSpeicher) { const P = L.filter(x => String(x.name || "").startsWith(vorsilbe)); if (P.length === 1) return P[0]; } }
     return imSpeicher && (!g || g.id === imSpeicher.id) ? imSpeicher : null; } };
+/* ===== 4.5.4: auch die übrigen Geräte ohne Auswahlfenster wieder verbinden =====
+   Ein Tipp nimmt das gemerkte Gerät. Ist es nicht erreichbar, sagt Vitalspur das (GERW.fehl), und der nächste Tipp öffnet das Auswahlfenster. „Andere koppeln“ im Gerätemenü setzt GERW.neu.
+   Die Liste der freigegebenen Geräte wird vorab geholt: Zwischen Tipp und requestDevice darf nichts abgewartet werden, sonst gilt der Tipp nicht mehr. Die Uhr behält ihren eigenen Weg (bgVerbinden). */
+const GERW = { liste: [], fehl: {}, neu: null, busy: {}, HOER: 8000, FRIST: 25000,
+  async lade() { try { if (navigator.bluetooth && navigator.bluetooth.getDevices) GERW.liste = (await navigator.bluetooth.getDevices()) || []; } catch (e) {} },
+  bekannt(k, o) { const g = GER.lies()[k]; if (g && g.entkoppelt) return null; if (o.alt && (!g || g.id === o.alt.id)) return o.alt;
+    const nicht = d => !!(o.nicht && o.nicht.id === d.id); if (g && g.id) return GERW.liste.find(x => x.id === g.id && !nicht(x)) || null;
+    if (g || !o.vors) return null; const P = GERW.liste.filter(x => String(x.name || "").startsWith(o.vors)); return P.length === 1 ? P[0] : null; },
+  kennt: k => !!(GER.lies()[k] || {}).id,
+  laeuft: k => Date.now() - (GERW.busy[k] || 0) < 120000 };
+/* o: alt = Geräteobjekt dieser Sitzung, vors = Namensanfang, nicht = anderes Gerät derselben Art, frage = öffnet die Auswahl, still = vorher nicht auf das Funksignal warten */
+async function gerNehmen(k, name, o) {
+  const neu = GERW.neu === k; GERW.neu = null;
+  if (GERW.laeuft(k) && !neu) { try { vmFlash(`${name} verbindet schon, bitte warten …`); } catch (e) {} throw new Error("verbindet schon, bitte warten"); }
+  const dev = neu || GERW.fehl[k] ? null : GERW.bekannt(k, o), tok = Date.now(); GERW.fehl[k] = false;
+  if (!dev) { const d = await o.frage(); GER.merk(k, d); GERW.lade(); GERW.busy[k] = tok; return { k, name, dev: d, bekannt: false, tok, t0: tok }; }
+  GERW.busy[k] = tok; const w = { k, name, dev, bekannt: true, tok, t0: tok }; try { vmFlash(`${name} wird verbunden …`); } catch (e) {}
+  if (!o.still && !(dev.gatt && dev.gatt.connected)) w.hoer = await btHoeren(dev, GERW.HOER, () => GERW.busy[k] !== tok);
+  if (GERW.busy[k] !== tok) throw new Error("abgebrochen");
+  GER.merk(k, dev); return w; }
+const gerFrist = (w, p) => w.bekannt ? withTO(p, GERW.FRIST, w.name) : p;
+function gerGut(w) { if (w && w.bekannt) addEntry({ typ: "Bluetooth", name: `${w.name}: gemerktes Gerät ohne Auswahlfenster verbunden (${Math.round((Date.now() - w.t0) / 1000)} s nach dem Tipp${w.hoer ? ", " + w.hoer : ""})`, start: Date.now() }); }
+function gerFehl(w, e) { if (!w || !w.bekannt || GERW.busy[w.k] !== w.tok) return; GERW.fehl[w.k] = true; try { if (w.dev.gatt) w.dev.gatt.disconnect(); } catch (x) {}
+  addEntry({ typ: "Bluetooth", name: `${w.name}: gemerktes Gerät nicht erreicht (${errTxt(e)}${w.hoer ? ", " + w.hoer : ""}); der nächste Tipp öffnet die Auswahl`, start: Date.now() });
+  try { vmFlash(`${w.name} nicht erreicht. Der nächste Tipp öffnet die Auswahl.`); } catch (x) {} }
+function gerFrei(w) { if (w && GERW.busy[w.k] === w.tok) GERW.busy[w.k] = 0; }
+async function gerWeg(k, dev) { const g = GER.lies()[k], d = dev || (g && g.id ? GERW.liste.find(x => x.id === g.id) : null); GERW.busy[k] = 0; GERW.fehl[k] = false; const ok = await btVergessen(d); GER.merk(k, null); GERW.lade(); return ok; }
+GERW.lade(); document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") GERW.lade(); });
 /* Auf das Funksignal eines bekannten Geräts warten, bevor verbunden wird. Android findet ein Gerät nach einem Abbruch oft erst wieder, wenn es neu gehört wurde
    („Bluetooth Device is no longer in range“); die Auswahl von Hand sucht dabei von selbst. */
 async function btHoeren(dev, ms, weg) { if (!dev || typeof dev.watchAdvertisements !== "function") return "Mithören nicht möglich";
@@ -2797,17 +2835,19 @@ function ruBind() {
   const b = $("ruconnect"); if (!b) return;
   b.addEventListener("click", async () => {
     if (!navigator.bluetooth) { ruStatus("Bluetooth ist in diesem Browser nicht verfügbar."); return; }
+    let w = null;
     try {
-      const dev = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "Ruuvi" }], optionalServices: [NUS, "battery_service"] });
+      w = await gerNehmen("ruuvi", "Ruuvi", { alt: ruDev, vors: "Ruuvi", frage: () => navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "Ruuvi" }], optionalServices: [NUS, "battery_service"] }) }); const dev = w.dev;
       if (ruDev && ruDev !== dev) { try { ruDev.gatt.disconnect(); } catch (e) {} }
       ruDev = dev; if (ruListened !== dev) { ruListened = dev; dev.addEventListener("gattserverdisconnected", onRuLost); }
-      ruStatus("Verbinde …"); await ruAttach(); ruWanted = true;
+      ruStatus("Verbinde …"); await gerFrist(w, ruAttach()); gerGut(w); ruWanted = true;
       addEntry({ typ: "Ruuvi", name: "Verbunden: " + (dev.name || "Ruuvi"), start: Date.now() });
       addEntry({ typ: "Trageort Ruuvi", name: $("ruort")?.value || "Raum", start: Date.now() });
       b.textContent = "Ruuvi neu verbinden"; $("rustop").disabled = false;
       ruStatus("Verbunden mit " + (dev.name || "Ruuvi") + ". Warte auf Daten …");
       setTimeout(() => { if (ruWanted && !ruN) ruStatus("Verbunden, aber noch keine Daten. Falls das so bleibt: in der Ruuvi-App die Firmware aktualisieren und das ZIP schicken."); }, 20000);
-    } catch (e) { ruStatus("Verbindung nicht möglich: " + (e && e.message ? e.message : e)); }
+    } catch (e) { gerFehl(w, e); ruStatus("Verbindung nicht möglich: " + (e && e.message ? e.message : e)); }
+    finally { gerFrei(w); }
   });
   $("rustop").addEventListener("click", () => {
     ruWanted = false; try { ruDev?.gatt.disconnect(); } catch (e) {}
@@ -2817,11 +2857,12 @@ function ruBind() {
   if (t2) t2.addEventListener("click", async () => {
     if (!navigator.bluetooth) { tp2Status("Bluetooth ist in diesem Browser nicht verfügbar."); return; }
     if (!tp2Dev) {
-      try { tp2Dev = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "TP357" }], optionalServices: [TP_SVC] }); }
+      let w = null; try { w = await gerNehmen("tp2", "Thermometer 2", { nicht: tpDev, frage: () => navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "TP357" }], optionalServices: [TP_SVC] }) }); tp2Dev = w.dev; }
       catch (e) { tp2Status("Kein Thermometer gewählt."); return; }
-      if (tpDev && tp2Dev.id === tpDev.id) { tp2Dev = null; tp2Status("Das ist dasselbe Gerät wie Thermometer 1. Bitte das andere wählen."); return; }
+      if (tpDev && tp2Dev.id === tpDev.id) { tp2Dev = null; GER.merk("tp2", null); gerFrei(w); tp2Status("Das ist dasselbe Gerät wie Thermometer 1. Bitte das andere wählen."); return; }
       addEntry({ typ: "Temperatur", name: `Thermometer 2 verbunden: ${tp2Dev.name || "TP357"}`, start: Date.now() });
       t2.textContent = "Thermometer 2 jetzt ablesen";
+      const n0 = tp2N(); await tp2Fetch(); if (w.bekannt && tp2N() === n0) { gerFehl(w, new Error("keine Antwort")); tp2Dev = null; t2.textContent = TP2_TXT; } else gerGut(w); gerFrei(w); return;
     }
     tp2Fetch();
   });
@@ -2835,7 +2876,7 @@ function knownDevices() { return !!(hrDev || vDev || tpDev || tp2Dev || ruDev) |
 let masterArm = 0, micWas = false, endArm = 0;
 function masterShow() {
   const b = $("master"), active = anyActive();
-  const both = hrWanted && vWanted, slow = both || calWanted();
+  const both = hrWanted && vWanted, slow = both || !!(cal.on || cal.pend); /* 4.5.4: nur noch eine Kalibrierung von Hand hält auf */
   if (endArm && (!active || Date.now() - endArm > (slow ? 600000 : 4000))) { if (syncGate.open && syncGate.why === "Ende") syncGate.open = false; endArm = 0; if (active) addEntry({ typ: "Aufzeichnung", name: "Ende-Ablauf abgebrochen", start: Date.now() }); }
   if (active) { b.disabled = false; b.className = "main stop"; b.textContent = !endArm ? "Aufzeichnung läuft · Alles beenden" : both && syncGate.open ? "Bitte klopfen · danach nochmal tippen zum Beenden" : (cal.on || cal.pend) ? calText() + " · nochmal tippen beendet sofort" : slow ? "Abgleich fertig · Nochmal tippen zum Beenden" : "Wirklich alles beenden? Nochmal tippen"; }
   else if (knownDevices()) { b.disabled = false; b.className = "main"; b.textContent = "Aufzeichnung aus · Alles wieder starten"; }
@@ -2888,13 +2929,13 @@ async function startAll() {
   if (tpDev) tpFetch(); if (tp2Dev) setTimeout(tp2Fetch, 20000);
   rbOn = true; try { if (!rbDev && rbBle) rbConnect(rbBle, 3).catch(() => {}); } catch (e) {} /* 3.1.1: zuletzt gewählter Atemgurt ohne Auswahl */
   if (hrWanted && vWanted) say("Bitte zum Abgleich klopfen");
-  calPlan("Neustart");
+  calNotiz("Neustart"); /* 4.5.4: keine Aufforderung mehr */
   keepAwake(); wlShow(); flush();
 }
 $("master").addEventListener("click", () => {
   vsGrantTap();
   if (anyActive()) {
-    if (!endArm) { endArm = Date.now(); addEntry({ typ: "Aufzeichnung", name: "Ende-Ablauf begonnen", start: endArm }); if (hrWanted && vWanted) syncOpen("Ende", true); calPlan("Ende"); masterShow(); return; }
+    if (!endArm) { endArm = Date.now(); addEntry({ typ: "Aufzeichnung", name: "Ende-Ablauf begonnen", start: endArm }); if (hrWanted && vWanted) syncOpen("Ende", true); masterShow(); return; } /* 4.5.4: ohne Kalibrierung */
     endArm = 0; masterArm = 0; LAUF.halte = Date.now() + 120000; /* 4.5.0 (A2): Ton und Bildschirm bleiben bis zum Bericht wach */
     stopAll().then(() => { masterShow(); return vsPhaseReport("Alles beenden"); }).catch(e => { try { addEntry({ typ: "Fehler", name: "Alles beenden: " + ((e && e.message) || e), start: Date.now() }); } catch (x) {} }).finally(() => { LAUF.halte = 0; laufFrei(); });
   } else if (knownDevices()) { $("master").disabled = true; $("master").textContent = "Starte …"; startAll().then(masterShow); }
@@ -3772,6 +3813,18 @@ function liesmichText() { return [
   "", "Neu in 4.5.3: Aktivitätsmaß. Es nennt keine Tätigkeit und keine Ursache einer Pulsspitze.",
   "Aktivitaet.csv | Stufe je 30 s | mg, µV, x Ruhe | Brust_mg = Schwankung der Brust je Sekunde, Mitte über 30 s. Muskelspannung = Störungsmaß je Herzschlag ohne Schläge nahe an Störstellen, Mitte über 30 s; Ruhe = 25-Prozent-Wert der Aufnahme. Sehr aktiv ab 200 mg, aktiv ab 50 mg oder ab 15 mg mit mindestens doppelter Muskelspannung, sonst ruhig. Unklar: keine Brustbewegung vorhanden, Gurt ohne Hautkontakt (mindestens 15 s im Abschnitt), oder 15 bis 50 mg ohne brauchbare Muskelspannung.",
   "Aktivitaet_Pulsspitzen.csv | Anstieg des Pulses um mindestens 15 über die 20 s davor | | höchste Stufe der 2 min davor und Zahl der Abschnitte je Stufe",
+  "Seufzer.csv | Seufzer aus dem Atemgurt | | mindestens doppelt so tief und 1,3-mal so lang wie die 41 Züge ringsum; tiefe Züge mit Bewegung stehen getrennt; es wird nichts herausgerechnet",
+  "Langsamer_Atem.csv | Strecken mit höchstens 8 Zügen je Minute über mindestens 2 Minuten | 1/min | QNR und RMSSD können dort allein vom Atmen höher sein",
+  "RSA.csv | RSA% je 5 Minuten | % | Höhe der Pulsschwankung im Atemtakt geteilt durch den mittleren Schlagabstand; nur Fenster mit gleichmäßigem Atem, wenig Bewegung und guten Schlägen",
+  "KST.csv | Hinweis auf ruhige Strecken, nur nachts im Liegen | | ab 4,5 ruhige Strecke, unter 3,5 wach oder unruhig, dazwischen keine Aussage; keine Dauer des Tiefschlafs",
+  "Atem_an_ab.csv | Strecken, in denen der Atem im Takt von 20 bis 60 s an- und abschwillt | | nur mit Atemgurt und Klammer; Messwert, keine Diagnose; einzelne Strecken können Zufall sein",
+  "Zuckungen_Schlafmedizin.csv | Bewegungen nach der Regel der Schlafmedizin | mg | Serie: mindestens 4 Bewegungen von 0,5 bis 10 s im Abstand von 10 bis 90 s; ohne EMG und EEG kein PLMS-Index",
+  "Schlaege_Licht.csv | unklare Herzschläge, mit der Pulswelle von Klammer oder Sense geprüft | | bestätigt, korrigiert, verworfen oder doppelt; der Bericht rechnet weiter ohne sie",
+  "RMSSD_mit_Licht.csv | RMSSD je 5 Minuten ohne und mit den Schlägen aus dem Licht | ms | nur zum Vergleich",
+  "Sense_Schlaege.csv | Schläge des Sense am Fußpunkt der Pulswelle | | gut = Form passt zu den Wellen ringsum und alle Lichtkanäle passen zueinander",
+  "Sense_Sitz.csv | Sitz des Sense | | vermutlich nicht getragen: 5 Minuten keine klare Pulswelle, Sense liegt still, Brust hat sich gedreht; unklar heißt nicht abgelegt",
+  "Minuten.csv, neue Spalten | Seufzer, Langsamer_Atem, Atem_an_und_ab, KST, EKG_Anlaufzeit, Sense_nicht_getragen | | EKG_Anlaufzeit: nach dem Anlegen des H10, bis das EKG drei Minuten in Folge gut ist",
+  "Atemhub_klein.csv, neue Spalten | Stufe aus dem Sauerstoff der Klammer | Punkte | bestätigt ab 3 Punkten, offen bei 2 oder ohne Klammer, eher falsch bis 1 oder in einer Wachzeit",
   "Minuten.csv, Spalten Aktivitaet, Aktivitaet_Brust_mg, Aktivitaet_Muskelspannung_x_Ruhe | je Minute | | der höhere Wert der beiden halben Minuten, unklar nur, wenn beide unklar sind",
   "", "Zeiten: Epoch_ms = Millisekunden seit 1.1.1970 (UTC); Uhrzeiten in den Tabellen in Ortszeit." ].join("\r\n"); }
 async function makeZip8(files, L) {
@@ -4003,6 +4056,10 @@ async function buildSpar(D, stamp8) {
       addEntry({ typ: "Daten", name: `Schläge wegen gestörtem EKG nicht gewertet: ${nS}`, start: Date.now() }); } }
   try { if ((D.OX && D.OX.length) || (D.OXW && D.OXW.length)) oxBeats(B, D.OX, D.OXW); } catch (e) { addEntry({ typ: "Fehler", name: "Oxymeter je Herzschlag: " + (e.message || e), start: Date.now() }); } /* 2.9.3 */
   const T0 = Math.min(...[B[0]?.tt, A?.t[0], F?.t[0], L.length ? Math.min(...L.map(r => r.start)) : undefined].filter(Number.isFinite));
+  /* 4.5.4: EKG-Anlaufzeit und unklare Schläge. Kein Schlag wird geändert, die Schläge aus dem Licht stehen daneben */
+  { const X = D.licht = D.licht || {}, fehl = (n, e) => addEntry({ typ: "Fehler", name: n + ": " + ((e && e.message) || e), start: Date.now() });
+    try { X.anlauf = LICHT.anlauf({ B, L, T0 }); (X.anlauf || []).forEach(q => addEntry({ typ: "Daten", name: `EKG-Anlaufzeit ${stamp(new Date(q.a)).slice(0, 5)} bis ${stamp(new Date(q.b)).slice(0, 5)} Uhr (${q.grund})`, start: Date.now() })); } catch (e) { fehl("EKG-Anlaufzeit", e); }
+    if (X.wellen || (D.OXW && D.OXW.length)) try { say2("Rechne: Unklare Herzschläge …"); await wait(20); X.puls = LICHT.schlaege(B, D.OXW && D.OXW.length ? LICHT.klammer(D.OXW) : null, LICHT.ohne(X.wellen, X.sitz)); } catch (e) { X.puls = null; fehl("Unklare Herzschläge", e); } }
   say2("Rechne: Schritte …"); await wait(20);
   const steps = stepsNoKnock(stepsDetect(F, G, A), L); /* 2.9: Klopfen ist kein Schritt */
   say2("Rechne: Atemzüge …"); await wait(20);
@@ -4095,7 +4152,8 @@ async function buildSpar(D, stamp8) {
     NE.ev.forEach(e => ER.push([e.nr, e.art, tx(e.t), (e.t - T0) / 1000, tx(e.tPk), r1(e.fuss), r1(e.brust), r1(e.dreh), r1(e.vorR), r1(e.nachR), r1(e.base), r1(e.pv), e.pk ?? null, e.base ? r1(e.pv - e.base) : null, r1(e.tv), e.tk ?? null, e.base ? r1(e.tv - e.base) : null, e.fenster ?? null, Math.round(e.t)]));
     KR.splice(KR.length - 1, 0, ["Nachtmodus", "an"], ["Ereignisse Zuckung", NE.ev.filter(e => e.art === "Zuckung").length], ["davon Form Zuckung (nach höchstens 3 s wieder ruhig)", NE.ev.filter(e => e.form === "Zuckung").length], ["davon Form Bewegung (Beginn einer Wiese)", NE.ev.filter(e => e.form === "Bewegung").length], ["Ruhegrenze Fuß mg (Beginn zählt nach 10 s darunter)", NE.fa ? Math.round(NE.fa.calm) : null], ["kleine Zuckungen (Pulsanstieg mit Fuß 15 mg bis Schwelle)", (NE.pr || []).filter(p => p.klein).length], ["Pulsanstiege ohne Fußbewegung", (NE.pr || []).filter(p => !p.klein).length], ["Ereignisse Brust", NE.ev.filter(e => e.art === "Brust").length], ["Fenster (mit Vergleich)", NE.win.length], ["Fenster Dauer gesamt min", Math.round(NE.win.reduce((a, w) => a + (w.b - w.a), 0) / 60000)], ["Rate Fuß Hz", F ? Math.round(rateOf(F)) : null], ["Rate Brust Hz", A ? Math.round(rateOf(A)) : null]);
   }
-  const X9 = await extras9({ A, F, G, B, steps, breaths, fhp, gmag, TPs, RU: D.RU || [], BA: D.BA || [], ev, T0, say2, title: dstamp(new Date(T0)), E, R, L });
+  const klopf54 = [...sync.gc, ...sync.gf].filter(g => g && g.length && (!hints.length || hints.some(h => Math.abs(g[0] - h) < 15000))).map(g => [g[0] - 7000, g[g.length - 1] + 7000]).concat(L.filter(r => r.typ === "Abgleich" && /offen/.test(r.name)).map(r => [r.start - 5000, r.start + 65000])); /* 4.5.4 */
+  const X9 = await extras9({ rbF: D.rbF || null, NE, klopf: klopf54, licht: D.licht || null, A, F, G, B, steps, breaths, fhp, gmag, TPs, RU: D.RU || [], BA: D.BA || [], ev, T0, say2, title: dstamp(new Date(T0)), E, R, L });
   X9.kopf.forEach(r => KR.splice(KR.length - 1, 0, r)); if (X9.err) KR.splice(KR.length - 1, 0, ["Fehler PDF", String(X9.err)]);
   say2("Schreibe Excel …"); await wait(20);
   if (rows.length > 40000) KR.splice(KR.length - 1, 0, ["Blatt Herzschläge", `weggelassen (${rows.length - 1} Zeilen), siehe Herzschlaege.csv im Tagesordner`]);
@@ -4121,7 +4179,7 @@ async function buildSpar(D, stamp8) {
     herzschlag_ekg_versatz_ms: al.lag, fenster: fen,
     nacht: NE ? Object.assign(nightJson(NE, null, null, null, E, R, T0), { hinweis: "Fenster 15 s vor bis 35 s nach jedem Ereignis mit EKG und R-Zacken. Brust und Fuß stehen im 10-Hz-Strom, in voller Auflösung in roh_fenster (5 s vor bis 10 s nach jeder Zuckung und jedem Pulsanstieg; ab 1.9.3 kompakt: t0 und dt in 0,1 ms, Werte mal f als x0 plus Summe der dx).", schwelle_mg: Number.isFinite(zthr) ? Math.round(zthr) : null, pulsanstiege: (NE.pr || []).map(p => ({ t_ms: Math.round(p.t - T0), spitze_ms: Math.round(p.tPk - T0), puls: p.puls, ruhe: p.ruhe, fuss_mg: p.fuss ?? null, klein: !!p.klein })), ruhegrenze_mg: NE.fa ? Math.round(NE.fa.calm) : null, roh_fenster: NE.roh || [], ereignisse: NE.ev.map(e => ({ nr: e.nr, art: e.art, form: e.form || null, dauer_s: e.dauer ?? null, ausgenommen: e.aus || null, t_ms: Math.round(e.t - T0), spitze_ms: e.tPk ? Math.round(e.tPk - T0) : null, fuss_mg: e.fuss ?? null, brust_mg: e.brust ?? null, puls_vorher: e.base ?? null, puls_spitze: e.pv ?? null, spitze_bei_schlag: e.pk ?? null, puls_tief: e.tv ?? null, fenster: e.fenster ?? null })) }) : null,
     ...X9.json9 });
-  return { raw: { B, R, NE, A, F, G, E, steps, T0, TP: TPs, sync, al, breaths, minutes: X9.minutes, mf: X9.mf, actMin: X9.actMin, aktiv: X9.aktiv }, xlsx, json, pdf: X9.pdf, blocks: X9.blocks, info: `${B.length} Herzschläge, ${nR + nL} Schritte, ${breaths.length} Atemzüge, ${sync.pairs.length} Abgleich` + (NE ? `, ${NE.ev.length} Ereignisse, ${NE.win.length} Fenster` : "") };
+  return { raw: { B, R, NE, A, F, G, E, steps, T0, TP: TPs, sync, al, breaths, minutes: X9.minutes, mf: X9.mf, actMin: X9.actMin, aktiv: X9.aktiv, neu: X9.neu, licht: D.licht }, xlsx, json, pdf: X9.pdf, blocks: X9.blocks, info: `${B.length} Herzschläge, ${nR + nL} Schritte, ${breaths.length} Atemzüge, ${sync.pairs.length} Abgleich` + (NE ? `, ${NE.ev.length} Ereignisse, ${NE.win.length} Fenster` : "") };
 }
 
 /* ================= Version 9: WBGT, 10-Hz-Strom, Hüllkurve, Tätigkeiten, Excel-Diagramme, PDF ================= */
@@ -4202,8 +4260,10 @@ function stream10(A, F, G, fhp, gmag, T0) {
 const YOGA_PLAN = [[1, "16:00", "17:30", "Hot26"], [1, "19:15", "20:45", "Vinyasa"], [2, "09:30", "11:00", "Warme Vinyasa 1"], [2, "17:30", "19:00", "Hot26"], [2, "19:30", "21:00", "Raja"],
   [3, "16:00", "17:30", "Hot26"], [3, "19:30", "21:00", "Vinyasa"], [4, "09:30", "11:00", "Warme Vinyasa 1"], [4, "19:15", "20:45", "Hot26"],
   [5, "16:30", "18:00", "Hot26"], [5, "19:15", "21:00", "Soulful Vinyasa"], [0, "09:30", "11:00", "Warme Vinyasa 1"], [0, "11:30", "13:00", "Hot26"]];
+/* 4.5.4: Eine Minute zählt nur Schritte, wenn die Brust in ihr aufrecht ist (Körperachse über 700 mg wie in lageOf, x in mg). Ohne Werte der Brust bleibt es wie bisher. */
+const schrittAufrecht = x => x === null || x === undefined || !Number.isFinite(x) || Math.abs(x) > 700;
 function minuteFeatures(A, F, G, steps, T0, T1) {
-  const m0 = Math.floor(T0 / 60000) * 60000, out = [];
+  const m0 = Math.floor(T0 / 60000) * 60000, out = []; let weg = 0;
   const mA = A ? magOf(A) : null, hA = A ? (() => { const s = movMean(mA, W(A, 0.2)), o = new Float32Array(mA.length); for (let i = 0; i < o.length; i++) o[i] = mA[i] - s[i]; return o; })() : null;
   const mF = F ? magOf(F) : null, hF = F ? (() => { const s = movMean(mF, W(F, 0.2)), o = new Float32Array(mF.length); for (let i = 0; i < o.length; i++) o[i] = mF[i] - s[i]; return o; })() : null;
   const mG = G ? magOf(G) : null, sureT = Float64Array.from(steps.filter(s => s.sicher), s => s.t);
@@ -4229,9 +4289,10 @@ function minuteFeatures(A, F, G, steps, T0, T1) {
     if (F) { const e = epochs(F, mF, hF, m, false); if (e.mad.length >= 6) { f.fMAD = medA(e.mad); f.fvib = medA(e.vib); } }
     if (G) { const a = lowerBound(G.t, m), b = lowerBound(G.t, m + 60000); if (b - a > 100) { const v = Array.from(mG.subarray(a, b)); f.gyro = medA(v); } }
     f.steps = lowerBound(sureT, m + 60000) - lowerBound(sureT, m);
+    if (f.steps && !schrittAufrecht(f.gx * 1000)) { weg += f.steps; f.steps = 0; } /* 4.5.4 */
     out.push(f);
   }
-  return out;
+  out.liegendWeg = weg; return out;
 }
 /* 1.4: Puls und RMSSD je Minute aus der Hüllkurve (nur plausible Schläge) */
 function minuteHeart(mf, env) {
@@ -4483,9 +4544,11 @@ function report9(S) {
         d.dash(true).lw(1).poly(Q.filter(k => Number.isFinite(k.w)).map(k => [cx(k.t), c.Y(k.w)])).dash(false);
         d.col(...cl[i % 4], true).text(L + Wd - 150, 500 - 10 * i, q, 7); }); }
     else d.col(120, 120, 120, true).text(L, 513, "Keine Temperaturwerte in dieser Aufzeichnung.", 8); }
-  { const A = minutes.filter(m => Number.isFinite(m.atem));
-    const c = pdfChart(d, { x: L, y: K0 ? 220 : 340, w: Wd, h: K0 ? 110 : 150 }, { title: "Atemzug je Minute (Median, s)", xr: [T0, T1], yr: [0, 20], xt, xf: hr, yt: [0, 5, 10, 15, 20] });
-    A.forEach(m => d.col(...green, true).rect(c.X(m.t + 30000) - 1, c.Y(m.atem) - 1, 2, 2)); }
+  { const A = minutes.filter(m => Number.isFinite(m.atem)), ay = K0 ? 220 : 340, ah = K0 ? 110 : 150;
+    if (S.neu) try { NEU.zeichen.hinten(d, S.neu, { X: v => L + (v - T0) / span * Wd }, ay, ah); } catch (e) {} /* 4.5.4: heller Balken „langsamer Atem“ */
+    const c = pdfChart(d, { x: L, y: ay, w: Wd, h: ah }, { title: "Atemzug je Minute (Median, s)" + (S.neu && S.neu.seufzer && S.neu.seufzer.L.length ? ". Dreieck: Seufzer" : ""), xr: [T0, T1], yr: [0, 20], xt, xf: hr, yt: [0, 5, 10, 15, 20] });
+    A.forEach(m => d.col(...green, true).rect(c.X(m.t + 30000) - 1, c.Y(m.atem) - 1, 2, 2));
+    if (S.neu) try { NEU.zeichen.vorn(d, S.neu, c, ay + ah, x => x.T); } catch (e) {} }
   { const M = minutes.filter(m => Number.isFinite(m.cmad)), vs = M.flatMap(m => [m.cmad, m.fmad]).filter(Number.isFinite), hi = Math.max(20, Math.ceil(Math.min(Math.max(...vs, 20), 300) / 20) * 20);
     const c = pdfChart(d, { x: L, y: K0 ? 70 : 120, w: Wd, h: K0 ? 100 : 150 }, { title: "Bewegung je Minute (MAD, mg): Brust dunkel, Fuß hell", xr: [T0, T1], yr: [0, hi], xt, xf: hr, yt: [0, hi / 2, hi] });
     d.lw(1).col(150, 200, 175, false).poly(M.filter(m => Number.isFinite(m.fmad)).map(m => [c.X(m.t + 30000), c.Y(m.fmad)]));
@@ -4527,6 +4590,7 @@ function report9(S) {
       [["Beginn", 40], ["Dauer", 90], ["Art", 135], ["Puls", 235], ["Schritte/min", 280], ["Atemzüge/min", 355], ["Tiefe N", 440], ["Tiefe %", 495]].forEach(([h, x]) => d.text(x, y, h, 9, true)); y -= 15; };
     head(); P.forEach(p => { if (y < 50) head(); const t = new Date(p.a);
       [[String(t.getHours()).padStart(2, "0") + ":" + String(t.getMinutes()).padStart(2, "0"), 40], [f1b(p.min) + " min", 90], [p.art, 135], [f1b(p.puls), 235], [f1b(p.schritte), 280], [f1b(p.atem), 355], [Number.isFinite(p.tiefe) ? p.tiefe.toFixed(2).replace(".", ",") : "–", 440], [f1b(p.prozent), 495]].forEach(([v, x]) => d.text(x, y, String(v), 9)); y -= 13; }); }
+  if (S.neu) try { NEU.seiten(d, S.neu); } catch (e) { addEntry({ typ: "Fehler", name: "Seite Atem und Schlaf: " + ((e && e.message) || e), start: Date.now() }); } /* 4.5.4 */
   return d.bytes();
 }
 
@@ -4617,7 +4681,7 @@ async function extras9(X) {
     [...byMin.entries()].sort((a, b) => a[0] - b[0]).forEach(([k, a]) => { const c = a.c / a.n, h = a.hn ? a.h / a.hn : null, p = a.pn ? a.p / a.pn : null; if (p0 === null && p !== null) p0 = p;
       klima.push({ t: k * 60000 + 30000, q: ruBody ? "Ruuvi Haut" : "Ruuvi", c, h, tw: h !== null && !ruBody ? stullTw(c, h) : null, w: h !== null && !ruBody ? wbgtEst(c, h) : null, p, hm: p !== null && p0 !== null ? (p0 - p) * 8.4 : null }); }); }
   klima.sort((a, b) => a.q < b.q ? -1 : a.q > b.q ? 1 : a.t - b.t);
-  const mf = minuteFeatures(A, F, G, steps, T0, T1);
+  const mf = minuteFeatures(A, F, G, steps, T0, T1); if (mf.liegendWeg) addEntry({ typ: "Daten", name: `Schritte im Liegen weggelassen: ${mf.liegendWeg} (Brust nicht aufrecht)`, start: Date.now() }); /* 4.5.4 */
   minuteHeart(mf, env);
   const music = ev.filter(r => r.typ === "Stück");
   const act = detectActivities(mf, music);
@@ -4713,12 +4777,19 @@ async function extras9(X) {
   /* 4.5.3: Aktivitätsmaß. Ein Fehler hier lässt den Bericht unberührt */
   let aktiv = null; try { say2("Rechne: Aktivität …"); await wait(20); const E = X.E, st = E && E.t && E.t.length >= 260 && X.R && X.R.length ? HZ.gut(E, X.R).G.stellen : []; aktiv = AKT.rechne({ strom, T0, T1, B, stellen: st, kontakt: AKT.ohneKontakt(X.L || [], T0, T1) }); }
   catch (e) { aktiv = null; addEntry({ typ: "Fehler", name: "Aktivitätsmaß: " + ((e && e.message) || e), start: Date.now() }); }
+  /* 4.5.4: Atem, RSA%, KST, Zuckungen nach der Regel der Schlafmedizin. Ein Fehler hier lässt den Bericht unberührt */
+  let neu = null; try { say2("Rechne: Atem und Schlaf …"); await wait(20); const N = !!X.NE, o1 = ev.filter(r => r.typ === "Trageort Sense").pop();
+    let wach = []; try { wach = belegteWach(json9.protokoll, 0, T1 - T0).map(w => ({ a: T0 + w.a, b: T0 + w.b })); } catch (e) {}
+    neu = NEU.rechne({ strom, T0, T1, B, gurt: X.rbF, PR: ev, ox: (window.lastOxi || []).filter(o => o.t >= T0 - 60000), nacht: N, ruhe: N && X.NE.fa ? X.NE.fa.calm : NaN, klopf: X.klopf || [], sitz: X.licht && X.licht.sitz ? X.licht.sitz.map(q => [q.a, q.b]) : [], ort: o1 ? o1.name : "", wach });
+    { const q = X.licht || {}; neu.anlauf = q.anlauf || []; neu.sitz = q.sitz || []; try { neu.licht = LICHT.saetze({ anlauf: q.anlauf, sitz: q.sitzAlles, puls: q.puls }); } catch (e) { neu.fehler.push("Sätze zu Schlägen und Sitz: " + ((e && e.message) || e)); } }
+    neu.fehler.forEach(f => addEntry({ typ: "Fehler", name: "Atem und Schlaf, " + f, start: Date.now() })); }
+  catch (e) { neu = null; addEntry({ typ: "Fehler", name: "Atem und Schlaf: " + ((e && e.message) || e), start: Date.now() }); }
   say2("Schreibe PDF …"); await wait(20);
-  let pdf = null; try { pdf = report9({ aktiv, T0, T1, minutes, blocks: act.blocks, klima, stats: { ganz }, title: X.title || "", tt: TT9, phasen: PH }); } catch (e) { pdf = null; X.err = e; }
+  let pdf = null; try { pdf = report9({ neu, aktiv, T0, T1, minutes, blocks: act.blocks, klima, stats: { ganz }, title: X.title || "", tt: TT9, phasen: PH }); } catch (e) { pdf = null; X.err = e; }
   const lastBat = {}; BA.forEach(b => lastBat[b.d] = b.txt);
   const kopf = [["WBGT", "geschätzt aus Temperatur und Luftfeuchte, Kugeltemperatur gleich Thermometer (etwa ±2 Punkte)"], ["Tätigkeiten erkannt", act.blocks.map(b => `${tx(b.a).slice(0, 5)} bis ${tx(b.b).slice(0, 5)} ${b.name} (${b.sicher} %)`).join(" | ") || "keine (nur Blöcke ab 20 Minuten)"],
     ["Akku zuletzt", Object.entries(lastBat).map(([k, v]) => `${k} ${v}`).join(", ") || "nicht gelesen"], ["Ruuvi Pakete", RU.length], ["10-Hz-Strom", `${strom.brust.length} Abschnitte Brust, ${strom.fuss.length} Abschnitte Fuß`]];
-  return { aktiv, sheets, json9, pdf, kopf, blocks: act.blocks, err: X.err, minutes, mf, actMin: act.minute, phasen: PH };
+  return { neu, aktiv, sheets, json9, pdf, kopf, blocks: act.blocks, err: X.err, minutes, mf, actMin: act.minute, phasen: PH };
 }
 
 
@@ -4798,6 +4869,33 @@ async function vsO2Co2(out, P, A0, B0, LF) {
    belt  Atemzüge des Atemgurts [{ t (Epoch ms), dauer, tiefe }] oder null
    meta  { P, version, kind, nacht, pid, dateien }
    Rückgabe { files: [{ name, text }], kern, info } */
+/* 4.5.4: belegte Wachzeiten aus dem Protokoll (Zeiten in ms seit t0), unverändert aus vsZusatz herausgelöst */
+function belegteWach(PR, tBeg, tEnd) {
+  const bel = [];
+  PR.forEach(p => {
+    const e = Number.isFinite(p.ende) ? p.ende : p.t;
+    if (/gilt weiter\]\s*$/.test(p.name || "")) return; /* 2.9.9: übernommene Einträge sind kein Beleg */
+    if (p.typ === "Wecker") { if (/^(Wecker still|Wecker aus|Gestellt auf|Wecker abgestellt)/.test(p.name || "")) bel.push({ a: p.t, b: p.t, art: "Wecker" }); return; } /* 3.0.0: nur was von Hand ausgelöst ist; der Ton allein belegt kein Wachsein */
+    if (p.typ === "Marker" || p.typ === "Notiz" || p.typ === "Störung" || p.typ === "Gefühl" || p.typ === "Gewicht") bel.push({ a: p.t, b: e, art: p.typ === "Störung" ? "Störung" : p.typ });
+    else if (p.typ === "Atemphase" || p.typ === "Atemhilfe") bel.push({ a: p.t, b: e, art: "Atemhilfe" });
+    else if (p.typ === "Kalibrierung" && /^Kalibrierung übernommen/.test(p.name || "")) return; /* 4.5.0 (A8): von Vitalspur selbst geschrieben, kein Beleg */
+    else if (p.typ === "Kalibrierung") bel.push({ a: p.t, b: e, art: "Kalibrierung" });
+    else if (p.typ === "Schalter") bel.push({ a: p.t, b: p.t, art: "Schalter" });
+    else if (p.typ === "Ansage" && /Abgleich erkannt|Kalibrierung fertig|Fünf tiefe Atemzüge/.test(p.name || "")) bel.push({ a: p.t, b: p.t, art: "Abgleich oder Kalibrierung" });
+  });
+  /* Musik: aufeinanderfolgende Stücke bilden einen Block; als wach gelten die ersten 30 Minuten ab Beginn (Festlegung Michael, 26.11.2026) */
+  const stk = PR.filter(p => p.typ === "Stück").sort((x, y) => x.t - y.t), musik = [];
+  stk.forEach(p => { const e = Number.isFinite(p.ende) ? p.ende : p.t; const l = musik[musik.length - 1]; if (l && p.t - l.b <= 120000) l.b = Math.max(l.b, e); else musik.push({ a: p.t, b: e }); });
+  musik.forEach(m => bel.push({ a: m.a, b: Math.min(m.b, m.a + 1800000), art: "Musik (erste 30 min)" }));
+  for (let i = bel.length - 1; i >= 0; i--) if (bel[i].a > tEnd + 60000 || bel[i].b < tBeg - 60000) bel.splice(i, 1); /* 4.4.0 (Todo 134): Belege nach dem Ende oder vor dem Beginn der Aufnahme gehören nicht zu ihr */
+  bel.sort((x, y) => x.a - y.a);
+  const wach = [];
+  bel.forEach(x => { const l = wach[wach.length - 1]; if (l && x.a - l.b <= 360000) { l.b = Math.max(l.b, x.b); l.n++; l.art[x.art] = (l.art[x.art] || 0) + 1; } else wach.push({ a: x.a, b: x.b, n: 1, art: { [x.art]: 1 } }); });
+  wach.forEach(w => { w.a = Math.max(tBeg, w.a - 60000); w.b = Math.min(tEnd, w.b + 60000); w.text = Object.keys(w.art).map(k => w.art[k] > 1 && k !== "Atemhilfe" ? `${k} ${w.art[k]}` : k).join(", "); });
+  for (let i = wach.length - 1; i >= 0; i--) if (!(wach[i].b > wach[i].a)) wach.splice(i, 1);
+  for (let i = wach.length - 1; i > 0; i--) if (wach[i].a <= wach[i - 1].b) { wach[i - 1].b = Math.max(wach[i - 1].b, wach[i].b); wach[i - 1].n += wach[i].n; wach[i - 1].text += ", " + wach[i].text; wach.splice(i, 1); }
+  return wach;
+}
 function vsZusatz(J, kern, belt, meta) {
   const T0 = Number(J.t0_epoch_ms), PR = (J.protokoll || []).filter(p => Number.isFinite(p.t)), S = J.schlaege || { t: [], rr: [], ok: [] };
   const p2 = n => String(n).padStart(2, "0");
@@ -4823,29 +4921,7 @@ function vsZusatz(J, kern, belt, meta) {
   let tBeg = S.t.length ? S.t[0] : 0; segB.forEach(s => { tBeg = Math.min(tBeg, s.a); }); tBeg = Math.min(tBeg, 0);
 
   /* ---- 1 Belegte Wachzeiten ---- */
-  const bel = [];
-  PR.forEach(p => {
-    const e = Number.isFinite(p.ende) ? p.ende : p.t;
-    if (/gilt weiter\]\s*$/.test(p.name || "")) return; /* 2.9.9: übernommene Einträge sind kein Beleg */
-    if (p.typ === "Wecker") { if (/^(Wecker still|Wecker aus|Gestellt auf|Wecker abgestellt)/.test(p.name || "")) bel.push({ a: p.t, b: p.t, art: "Wecker" }); return; } /* 3.0.0: nur was von Hand ausgelöst ist; der Ton allein belegt kein Wachsein */
-    if (p.typ === "Marker" || p.typ === "Notiz" || p.typ === "Störung" || p.typ === "Gefühl" || p.typ === "Gewicht") bel.push({ a: p.t, b: e, art: p.typ === "Störung" ? "Störung" : p.typ });
-    else if (p.typ === "Atemphase" || p.typ === "Atemhilfe") bel.push({ a: p.t, b: e, art: "Atemhilfe" });
-    else if (p.typ === "Kalibrierung" && /^Kalibrierung übernommen/.test(p.name || "")) return; /* 4.5.0 (A8): von Vitalspur selbst geschrieben, kein Beleg */
-    else if (p.typ === "Kalibrierung") bel.push({ a: p.t, b: e, art: "Kalibrierung" });
-    else if (p.typ === "Schalter") bel.push({ a: p.t, b: p.t, art: "Schalter" });
-    else if (p.typ === "Ansage" && /Abgleich erkannt|Kalibrierung fertig|Fünf tiefe Atemzüge/.test(p.name || "")) bel.push({ a: p.t, b: p.t, art: "Abgleich oder Kalibrierung" });
-  });
-  /* Musik: aufeinanderfolgende Stücke bilden einen Block; als wach gelten die ersten 30 Minuten ab Beginn (Festlegung Michael, 26.11.2026) */
-  const stk = PR.filter(p => p.typ === "Stück").sort((x, y) => x.t - y.t), musik = [];
-  stk.forEach(p => { const e = Number.isFinite(p.ende) ? p.ende : p.t; const l = musik[musik.length - 1]; if (l && p.t - l.b <= 120000) l.b = Math.max(l.b, e); else musik.push({ a: p.t, b: e }); });
-  musik.forEach(m => bel.push({ a: m.a, b: Math.min(m.b, m.a + 1800000), art: "Musik (erste 30 min)" }));
-  for (let i = bel.length - 1; i >= 0; i--) if (bel[i].a > tEnd + 60000 || bel[i].b < tBeg - 60000) bel.splice(i, 1); /* 4.4.0 (Todo 134): Belege nach dem Ende oder vor dem Beginn der Aufnahme gehören nicht zu ihr */
-  bel.sort((x, y) => x.a - y.a);
-  const wach = [];
-  bel.forEach(x => { const l = wach[wach.length - 1]; if (l && x.a - l.b <= 360000) { l.b = Math.max(l.b, x.b); l.n++; l.art[x.art] = (l.art[x.art] || 0) + 1; } else wach.push({ a: x.a, b: x.b, n: 1, art: { [x.art]: 1 } }); });
-  wach.forEach(w => { w.a = Math.max(tBeg, w.a - 60000); w.b = Math.min(tEnd, w.b + 60000); w.text = Object.keys(w.art).map(k => w.art[k] > 1 && k !== "Atemhilfe" ? `${k} ${w.art[k]}` : k).join(", "); });
-  for (let i = wach.length - 1; i >= 0; i--) if (!(wach[i].b > wach[i].a)) wach.splice(i, 1);
-  for (let i = wach.length - 1; i > 0; i--) if (wach[i].a <= wach[i - 1].b) { wach[i - 1].b = Math.max(wach[i - 1].b, wach[i].b); wach[i - 1].n += wach[i].n; wach[i - 1].text += ", " + wach[i].text; wach.splice(i, 1); }
+  const stk = PR.filter(p => p.typ === "Stück").sort((x, y) => x.t - y.t), wach = belegteWach(PR, tBeg, tEnd); /* 4.5.4: eigene Funktion */
   const wachOv = (ta, tb) => wach.some(w => w.a < tb && w.b > ta);
   const marker = PR.filter(p => p.typ === "Marker").map(p => ({ t: Math.round(p.t), name: p.name })), mT = marker.map(m => m.t);
   const WZ = ["Datum;Beginn;Ende;Epoch_Beginn_ms;Epoch_Ende_ms;Dauer_min;Belege;Eintraege"];
@@ -5026,7 +5102,7 @@ const KD = (() => {
   const SOS = {
     gurt10: [[0.03935753038622245, 0.0787150607724449, 0.03935753038622245, -1.3883762169276654, 0.5555192971286901, 0.9025308287103496, -0.48387962883280033], [1, -2, 1, -1.9395324609977156, 0.941712595746856, -0.9418883590965719, 0.9418883590965719]], /* 0,07 bis 0,8 Hz bei 10 Werten je s */
     brust50: [[0.010993221439015153, 0.021986442878030307, 0.010993221439015153, -1.7063671794735042, 0.8085429800217873, 0.4193717526556218, -0.3369753572124619], [1, -2, 1, -1.8712882720129356, 0.8982157887286819, -0.430364974094637, 0.430364974094637]] /* 1,2 bis 3 Hz bei 50 Werten je s */ };
-  const bandpass = (x, S) => { const e = 15, n = x.length; if (n <= e) return new Float64Array(n);
+  const bandpass = (x, S, rand) => { const e = rand || 15, n = x.length; if (n <= e) return new Float64Array(n);
     const y = new Float64Array(n + 2 * e); for (let i = 0; i < e; i++) { y[i] = 2 * x[0] - x[e - i]; y[n + e + i] = 2 * x[n - 1] - x[n - 2 - i]; } for (let i = 0; i < n; i++) y[e + i] = x[i];
     const lauf = () => { const x0 = y[0]; for (const [b0, b1, b2, a1, a2, z1, z2] of S) { let u = z1 * x0, w = z2 * x0; for (let i = 0; i < y.length; i++) { const v = y[i], o = b0 * v + u; u = b1 * v - a1 * o + w; w = b2 * v - a2 * o; y[i] = o; } } };
     lauf(); y.reverse(); lauf(); y.reverse(); return y.slice(e, e + n); };
@@ -5082,8 +5158,8 @@ const KD = (() => {
     for (let i = 0; i < n; i++) { const g = t[0] + i * 100; while (k < t.length - 1 && t[k] < g) k++; const d = t[k] - t[k - 1]; y[i] = d > 0 ? v[k - 1] + (v[k] - v[k - 1]) * Math.max(0, Math.min(1, (g - t[k - 1]) / d)) : v[k]; if (d > 2000) lue[i] = 1; }
     const tr = [];
     for (const weg of ["mit Bandpass", "ohne Filter"]) { const z = weg === "mit Bandpass" ? bandpass(y, SOS.gurt10) : y.slice(); for (let i = 0; i < n; i++) if (lue[i]) z[i] = NaN;
-      const hub = gleit(z, 100, 100, (b, m) => qS(b, 0.975, m) - qS(b, 0.025, m)), bz = gleit(hub, 1200, 900, (b, m) => qS(b, 0.5, m));
-      for (const [i, j] of strecken(n, q => q >= 100 && hub[q] < 0.2 * bz[q - 100])) { const d = (j - i + 1) / 10; if (d < 2) continue; let mn = Infinity; for (let q = i; q <= j; q++) if (hub[q] < mn) mn = hub[q]; tr.push({ weg, a: t[0] + i * 100, b: t[0] + j * 100, d, hub: mn, bezug: bz[i - 100] }); } }
+      const hub = gleit(z, 60, 60, (b, m) => qS(b, 0.975, m) - qS(b, 0.025, m)), bz = gleit(hub, 1200, 900, (b, m) => qS(b, 0.5, m));
+      for (const [i, j] of strecken(n, q => q >= 60 && hub[q] < 0.2 * bz[q - 60])) { const d = (j - i + 1) / 10; if (d < 2) continue; let mn = Infinity; for (let q = i; q <= j; q++) if (hub[q] < mn) mn = hub[q]; tr.push({ weg, a: t[0] + i * 100, b: t[0] + j * 100, d, hub: mn, bezug: bz[i - 60] }); } }
     tr.sort((p, q) => p.a - q.a); const Z = [];
     for (const x of tr) { const l = Z[Z.length - 1]; if (l && x.a <= l.b) { l.b = Math.max(l.b, x.b); l.tr.push(x); } else Z.push({ a: x.a, b: x.b, tr: [x] }); }
     return Z.map(z => { const w = z.tr.filter(x => x.d >= 3), q = w.length ? w : z.tr, W = [...new Set(q.map(x => x.weg))]; return Object.assign(z, { art: w.length ? "Kandidat" : "unter der Mindestdauer", weg: W.length > 1 ? "beide" : W[0], bp: q.find(x => x.weg === "mit Bandpass") || null, of: q.find(x => x.weg === "ohne Filter") || null }); }); };
@@ -5177,7 +5253,7 @@ const KD = (() => {
     { const o = PR.filter(p => p.typ === "Trageort Sense").pop(); I.trageort = o ? o.name : ""; }
     let sb = new Float64Array(0); R.bl = [];
     if (I.A && I.A.t.length) { teil("Schritte aus der Brust", () => { sb = schritteBrust(I.A); }); teil("Autofahren", () => { R.bl = fahrten(I.A, sb).bl; if (R.bl.length) datei("Autofahren_Kandidaten.csv", "Datum;Beginn;Ende;Epoch_Beginn_ms;Epoch_Ende_ms;Dauer_min;Zittern_mg;Lagewechsel_Grad_pro_min", R.bl.map(f => [dS(f.a), tS(f.a), tS(f.b), f.a, f.b, nm((f.b - f.a) / 60000), nm(f.vib, 1), nm(f.ang)])); info.push(`${R.bl.length} Fahrten`); }); }
-    const quelle = I.nacht && S.F.length && sp.length ? "Sense" : "Brust", st = quelle === "Sense" ? sp : sb; R.quelle = quelle; R.schritte = st;
+    const quelle = I.nacht && S.F.length && sp.length ? "Sense" : "Brust", st0 = quelle === "Sense" ? sp : sb, auf = new Map(), st = !S.B.length ? st0 : st0.filter(t => { const k = Math.floor(t / 60000); if (!auf.has(k)) { const l = S.lage(k * 60000, k * 60000 + 60000), v = l && e1(l); auf.set(k, schrittAufrecht(v ? v[0] * 1000 : null)); } return auf.get(k); }); R.quelle = quelle; if (st0.length > st.length) info.push(`${st0.length - st.length} von ${st0.length} Schritten im Liegen weggelassen`); /* 4.5.4 */ R.schritte = st;
     const geh = S.B.length ? gehlage(S, st) : null; R.geh = geh;
     if (I.nacht && S.B.length) teil("Regungen", () => { const Q = regungen(S, B, st, geh, PR, T0, Math.min(te, I.ende || Infinity)); R.reg = Q;
       datei("Regungen.csv", "Datum;Beginn;Epoch_ms;Ruhe_Puls;Ruhe_Brust_mg;Ruhe_Sense_mg;Puls_max;Brust_max_mg;Sense_max_mg;Ruhe_nach_Bewegung;Ruhe_nach_Bewegung_und_Puls;Minuten_bis_Ruhe_Bewegung;Minuten_bis_Ruhe_Bewegung_und_Puls;andere_Regung_im_Ruheniveau;Drehung_Brust_Grad;Abstand_naechster_Marker_s", Q.R.map(r => [dS(r.t), tS(r.t), r.t, nm(r.a[0], 1), nm(r.a[1], 1), nm(r.a[2], 1), nm(r.p, 1), nm(r.b, 1), nm(r.f, 1), tS(r.ruheBew), tS(r.ruheBewPuls), r.ruheBew ? nm((r.ruheBew - r.t) / 60000, 2) : "", r.ruheBewPuls ? nm((r.ruheBewPuls - r.t) / 60000, 2) : "", r.im ? "ja" : "nein", nm(r.dreh), nm(r.marker / 1000)]));
@@ -5190,8 +5266,388 @@ const KD = (() => {
       if (Z.length) datei("Toilette_Verlauf.csv", "Nr;Datum;Zeit;Epoch_ms;Sekunden_ab_Bezug;Puls;Pulsankunft_ms;PI_Prozent;Atemzuege_pro_min;Atemtiefe_N;Schritte", Z.flatMap(z => z.verlauf.map(v => [z.nr, dS(v.t), tS(v.t), v.t, v.s, nm(v.puls, 1), nm(v.pa), nm(v.pi, 1), nm(v.af, 1), nm(v.at, 2), v.schritte])));
       info.push(`Toilettenliste ${Z.filter(z => z.art === "Marker").length} mit Marker, ${Z.filter(z => z.art !== "Marker").length} Kandidaten`); });
     return { files, info: info.join(", "), fehler: F, R }; };
-  return { ppgFenster, rechne, schritteBrust, fahrten, atemhub, sense, bandpass };
+  return { ppgFenster, rechne, schritteBrust, fahrten, atemhub, sense, bandpass, strom, hilfe: { lb, qS, qu, med, wink, bandpass, gleit, strecken } };
 })();
+/* ===== 4.5.4: Atem, RSA%, KST und Zuckungen nach der Regel der Schlafmedizin =====
+   Alles läuft neben den bisherigen Werten. Jeder Teil rechnet für sich; ein Fehler ergibt eine Zeile im Protokoll und verhindert keinen Bericht.
+   Zeiten sind Epoch ms. Alle Grenzen stehen nur in G. Messwerte und Hinweise, keine Diagnose.
+   NEU.rechne(o)  o = { strom (10-Hz-Strom), T0, T1, nacht, B ([{ tt, rr, ok }]), gurt ({ t, f } oder null), PR (Protokoll [{ typ, name, start, end }]), ox (Klammer [{ t, s }]), ruhe (Ruhegrenze des Sense in mg), klopf ([[a, b]]), ort } */
+const NEU = (() => {
+  const G = {
+    ZUCK: { ab: 30 /* mg */, still: 5 /* 0,5 s in 100-ms-Schritten */, kurz: 0.5, lang: 10, lo: 10, hi: 90 /* s von Beginn zu Beginn */, min: 4, liegt: 700 /* mg */ },
+    ZUG: { abst: 12, prom: 0.6, ref: 41, refMin: 15 },
+    SEUFZ: { tief: 2, lang: 1.3, max: 15 /* s */, rau: 1.4, sym: 0.5, zitt: 27 /* mg */, dreh: 10 /* Grad */ },
+    LANGSAM: { zug: 7.5 /* s, also höchstens 8 je Minute */, dauer: 120, deck: 0.8, schritt: 10 },
+    RSA: { win: 300, gut: 0.9, extra: 5 /* % */, zuege: 25, von: 2, bis: 8 /* s */, streu: 0.4, bew: 0.15, wellen: 36, min: 3 /* Fenster */ },
+    KST: { a: 1.67, b: 0.71, ruhig: 4.5, wach: 3.5, glatt: 15, versatz: 4 },
+    AUF: { ac: 0.5, hub: 1.8, o2: 3, kor: 0.6, zack: 5, bew: 0.2, win: 360, schritt: 30 /* Werte zu 0,5 s */, abst: 45 /* s */ },
+    PAUSE: { vor: 20, nach: 40 /* s */, sicher: 3, offen: 2 /* Punkte */, puls: 6 } };
+  /* Butterworth 2. Ordnung, Koeffizienten und eingeschwungener Anfangszustand */
+  const SOS = {
+    zug: [[0.041253537241720324, 0.08250707448344065, 0.041253537241720324, -1.3658733439558506, 0.5369260460749358, 0.9234441665805793, -0.47671778652915653], [1, -2, 1, -1.9561871343633086, 0.9572675752592231, -0.9646977038222997, 0.9646977038222997]], /* 0,05 bis 0,8 Hz bei 10 Werten je s, zugleich 0,5 bis 8 Hz bei 100 */
+    hf: [[0.3503463778554133, -0.7006927557108266, 0.3503463778554133, -0.32749939478207446, 0.21491580545881894, -0.3503463778554133, 0.3503463778554133], [1, 2, 1, 1.8228206686285153, 0.8386171203815007, 0, 0]], /* 2 bis 4,8 Hz bei 10 */
+    schwell: [[0.03476159636374148, 0.06952319272748296, 0.03476159636374148, -1.4402162984306754, 0.6015943923086641, 0.8268571160253961, -0.4835833893177753], [1, -2, 1, -1.9021499318026724, 0.9088866285382113, -0.8616187123891376, 0.8616187123891376]], /* 0,12 bis 0,8 Hz bei 10 */
+    tief: [[0.0009446918438401507, 0.0018893836876803015, 0.0009446918438401507, -1.911197067426073, 0.9149758348014336, 0.9990553081561482, -0.9140311429575827]], /* bis 0,1 Hz bei 10 */
+    takt: [[0.0062633826412869225, 0.012526765282573845, 0.0062633826412869225, -1.7968460029295057, 0.8281299787703461, 0.7945788981675659, -0.656938118363344], [1, -2, 1, -1.9505946607905018, 0.9527870057236991, -0.8008422808088529, 0.8008422808088529]] /* Takt 15 bis 75 s bei 2 */ };
+  const { lb, qS, qu, med, wink, bandpass, gleit, strecken } = KD.hilfe, FS = 10;
+  /* gleitendes Fenster um die Mitte */
+  const mitte = (x, w, minN, fn) => { const o = (w - 1) >> 1, n = x.length, y = new Float64Array(n + o).fill(NaN); y.set(x); return gleit(y, w, minN, fn || ((b, m) => qS(b, 0.5, m))).slice(o); };
+  const mittelN = (x, w, minN) => { const n = x.length, o = new Float64Array(n).fill(NaN), h = (w - 1) >> 1; let s = 0, c = 0; for (let i = -h; i < n; i++) { const r = i + h, l = r - w; if (r < n && x[r] === x[r]) { s += x[r]; c++; } if (l >= 0 && l < n && x[l] === x[l]) { s -= x[l]; c--; } if (i >= 0 && c >= minN) o[i] = s / c; } return o; };
+  /* Werte t, v auf ein festes Raster; lk = Lücke, ab der ein Wert fehlt (ms) */
+  const raster = (t, v, t0, n, dt, lk) => { const y = new Float64Array(n), l = new Uint8Array(n), N = t.length; let k = 1; for (let i = 0; i < n; i++) { const g = t0 + i * dt; while (k < N - 1 && t[k] < g) k++; const d = t[k] - t[k - 1]; y[i] = d > 0 ? v[k - 1] + (v[k] - v[k - 1]) * Math.max(0, Math.min(1, (g - t[k - 1]) / d)) : v[k]; if (d > lk || g < t[0] || g > t[N - 1]) l[i] = 1; } return { y, l }; };
+  const inI = (t, L) => L.some(([a, b]) => t >= a && t <= b);
+
+  /* ---- Ausgeschlossene Zeiten: Kalibrierung von Hand und Atemhilfe ---- */
+  function aus(PR) { const L = PR.filter(p => p.typ === "Kalibrierung" && /^(Beginn|Ende|Abgebrochen)/.test(p.name || "") && !/gilt weiter\]\s*$/.test(p.name)).map(p => [p.start - 5000, p.start + Math.max(p.end ? p.end - p.start : 0, 90000) + 10000]); hilfen(PR).forEach(h => L.push([h.a - 20000, h.b + 20000])); return L; }
+  function hilfen(PR) { const P = PR.filter(p => p.typ === "Atemphase").sort((p, q) => p.start - q.start), o = []; for (const p of P) { const l = o[o.length - 1]; if (l && p.start - l.b <= 120000) { l.b = p.start; l.P.push(p); } else o.push({ a: p.start, b: p.start, P: [p] }); } o.forEach(h => { h.ende = Math.max(h.b, ...h.P.map(p => p.end || p.start)); }); return o; }
+
+  /* ---- Schläge säubern: geteilte, doppelte und zu frühe Abstände heraus ---- */
+  function sauber(r, ok) { const n = r.length, x = Float64Array.from(r, (v, i) => v > 300 && v < 2500 && (!ok || ok[i]) ? v : NaN), m = mitte(x, 21, 5), bad = new Uint8Array(n), g = new Uint8Array(n);
+    for (let i = 0; i < n; i++) { const v = r[i], q = m[i], p = i ? r[i - 1] : NaN, z = i + 1 < n ? r[i + 1] : NaN; if (v > 1.76 * q && v < 2.24 * q && p < 1.4 * q && z < 1.4 * q) bad[i] = 1; if ((v < 0.8 * q && v < 0.8 * p && z > 1.05 * q && z > 1.35 * v) || v < 0.62 * q) { bad[i] = 1; if (i + 1 < n) bad[i + 1] = 1; } }
+    for (let i = 0; i < n; i++) g[i] = x[i] === x[i] && !bad[i] ? 1 : 0; return g; }
+
+  /* ---- Gipfel: Mindestabstand (höhere zuerst), danach Mindesthöhe über den Tälern ---- */
+  function gipfel(y, abst, prom) { const n = y.length, p = []; for (let i = 1; i < n - 1; i++) if (y[i - 1] < y[i]) { let j = i; while (j + 1 < n && y[j + 1] === y[i]) j++; if (j + 1 < n && y[j + 1] < y[i]) p.push((i + j) >> 1); i = j; }
+    const weg = new Uint8Array(p.length), ord = p.map((_, i) => i).sort((a, b) => y[p[b]] - y[p[a]] || b - a);
+    for (const i of ord) { if (weg[i]) continue; for (let k = i - 1; k >= 0 && p[i] - p[k] < abst; k--) weg[k] = 1; for (let k = i + 1; k < p.length && p[k] - p[i] < abst; k++) weg[k] = 1; }
+    return p.filter((q, i) => { if (weg[i]) return false; const g = prom(q); let l = y[q], r = y[q]; for (let k = q; k >= 0 && y[k] <= y[q]; k--) if (y[k] < l) l = y[k]; if (!(y[q] - l > g)) return false; for (let k = q; k < n && y[k] <= y[q]; k++) if (y[k] < r) r = y[k]; return y[q] - Math.max(l, r) > g; }); }
+
+  /* ---- Abschnitte mit Atemgurt auf 10 Werte je Sekunde, dazu Lage und Zittern der Brust ---- */
+  function abschnitte(gurt, S, AUS) { const o = Array.from(gurt.t, (_, i) => i).filter(i => Number.isFinite(gurt.t[i]) && Number.isFinite(gurt.f[i])).sort((p, q) => gurt.t[p] - gurt.t[q]), t = [], f = []; for (const i of o) if (!t.length || gurt.t[i] - t[t.length - 1] > 20) { t.push(gurt.t[i]); f.push(gurt.f[i]); }
+    const R = []; let a = 0; for (let i = 1; i <= t.length; i++) if (i === t.length || t[i] - t[i - 1] > 600000) { if (t[i - 1] - t[a] >= 120000) R.push(stueck(t.slice(a, i), f.slice(a, i), S, AUS)); a = i; } return R; }
+  function brustRaster(S, t0, n) { const X = [0, 1, 2].map(() => new Float64Array(n)), l = new Uint8Array(n).fill(1); let da = 0;
+    for (const s of S.B) { const u = (t0 - s.a) / 100, i0 = Math.max(0, Math.ceil(-u)), i1 = Math.min(n, Math.floor(s.n - 1 - u) + 1); for (let i = i0; i < i1; i++) { const x = i + u, k = Math.min(s.n - 1, Math.floor(x)), q = Math.min(s.n - 1, k + 1), w = x - k; for (let c = 0; c < 3; c++) X[c][i] = s.X[c][k] + w * (s.X[c][q] - s.X[c][k]); l[i] = 0; da++; } }
+    if (da < 600) return null; /* Lücken gerade überbrücken, damit das Filter keine Stufen sieht */
+    for (const [a, b] of strecken(n, i => l[i])) for (let c = 0; c < 3; c++) { const v = a ? X[c][a - 1] : X[c][b + 1], w = b + 1 < n ? X[c][b + 1] : v; for (let i = a; i <= b; i++) X[c][i] = v + (w - v) * (i - a + 1) / (b - a + 2); }
+    return { X, l }; }
+  function zittern(X) { const F = X.map(x => bandpass(x, SOS.hf)), q = Float64Array.from(F[0], (v, i) => v * v + F[1][i] ** 2 + F[2][i] ** 2); return mittelN(q, 5, 1).map(v => Math.sqrt(Math.max(0, v))); }
+  function stueck(t, f, S, AUS) { const t0 = Math.floor(t[0] / 1000) * 1000, n = Math.floor((t[t.length - 1] - t0) / 100), r = raster(t, f, t0, n, 100, 1000), b = brustRaster(S, t0, n);
+    return { t0, n, y: r.y, l: r.l, X: b && b.X, bl: b && b.l, hf: b && zittern(b.X), AUS }; }
+
+  /* ---- Atemzüge: Tal, Gipfel, Tal ---- */
+  function zuege(D, nurDavor) { const n = D.n, y0 = D.y, Z = G.SEUFZ; let mw = 0; for (let i = 0; i < n; i++) mw += y0[i] / n; const y = bandpass(y0.map(v => v - mw), SOS.zug), rms = mitte(y.map(v => v * v), 600, 100).map(Math.sqrt), pk = gipfel(y, G.ZUG.abst, i => G.ZUG.prom * rms[i]), A = [];
+    const s = mittelN(y0, 3, 1), tal = []; for (let i = 0; i + 1 < pk.length; i++) { let m = pk[i]; for (let k = pk[i]; k < pk[i + 1]; k++) if (y[k] < y[m]) m = k; tal.push(m); }
+    for (let i = 0; i + 1 < tal.length; i++) { const a = tal[i], b = tal[i + 1], p = pk[i + 1], ein = s[p] - s[a], hin = s[p] - s[b]; let gap = false, bg = 0, hf = NaN, w = 0; for (let k = a; k < b; k++) { if (D.l[k]) gap = true; w += Math.abs(s[k + 1] - s[k]); if (D.X) { bg += D.bl[k]; if (!(hf >= D.hf[k])) hf = D.hf[k]; } }
+      const x = { a: D.t0 + a * 100, p: D.t0 + p * 100, b: D.t0 + b * 100, T: (b - a) / FS, ein, aus: hin, hub: (ein + hin) / 2, gap, brust: !!D.X && bg / (b - a) <= 0.2, hf }; x.rau = w / (2 * x.hub); x.sym = Math.min(ein, hin) / Math.max(ein, hin); x.dreh = x.brust ? drehung(D, a, b) : NaN; A.push(x); }
+    const rm = k => { const v = Float64Array.from(A, x => x[k]); return nurDavor ? (() => { const q = gleit(v, G.ZUG.ref, G.ZUG.refMin, (b, m) => qS(b, 0.5, m)); return q.map((_, i) => i ? q[i - 1] : NaN); })() : mitte(v, G.ZUG.ref, G.ZUG.refMin); }, rh = rm("hub"), rt = rm("T");
+    A.forEach((x, i) => { x.ref = rh[i]; x.v = x.hub / x.ref; x.Tr = x.T / rt[i]; x.raus = x.gap || inI(x.a, D.AUS) || inI(x.b, D.AUS); x.mess = x.brust && Number.isFinite(x.hf) && Number.isFinite(x.dreh) && x.ref > 0 && !x.raus; x.bew = x.hf >= Z.zitt || x.dreh >= Z.dreh;
+      const tief = x.mess && x.v >= Z.tief && x.ein >= x.ref; x.seufzer = tief && !x.bew && x.Tr >= Z.lang && x.rau <= Z.rau && x.sym >= Z.sym && x.T <= Z.max; x.tiefBew = tief && x.bew; }); return A; }
+  function drehung(D, a, b) { const u = (i, j) => { i = Math.max(0, i); j = Math.min(D.n, j); return j - i > 20 ? D.X.map(x => med(Array.from(x.subarray(i, j)))) : null; }; return wink(u(a - 120, a - 20), u(b + 20, b + 120)); }
+
+  /* ---- Langsamer Atem ---- */
+  function langsam(A, PR) { const L = G.LANGSAM, o = []; const Z = A.filter(x => !x.gap && x.T <= 30), m = Z.map(x => (x.a + x.b) / 2);
+    if (Z.length > 5) for (let u = Z[0].a; u + L.dauer * 1000 <= Z[Z.length - 1].b + L.schritt * 1000; u += L.schritt * 1000) { const w = u + L.dauer * 1000, i = lb(m, u), j = lb(m, w); if (j - i < 3) continue; const W = Z.slice(i, j); let d = 0; for (const x of W) d += Math.max(0, Math.min(w, x.b) - Math.max(u, x.a)); if (med(W.map(x => x.T)) >= L.zug && d >= L.deck * L.dauer * 1000) { const l = o[o.length - 1]; if (l && u <= l.b) { l.b = w; } else o.push({ a: u, b: w, hilfe: false }); } }
+    /* Ränder auf die langsamen Züge selbst */
+    o.forEach(s => { const W = Z.filter((x, i) => m[i] >= s.a && m[i] < s.b); let i = 0, j = W.length - 1; while (i < j && W[i].T < L.zug) i++; while (j > i && W[j].T < L.zug) j--; s.a = W[i].a; s.b = W[j].b; s.je = 60 / med(W.slice(i, j + 1).map(x => x.T)); });
+    const O = o.filter(s => s.b - s.a >= L.dauer * 1000 - 15000);
+    hilfen(PR).forEach(h => { const e = h.P.filter(p => p.name === "ein").map(p => p.start), d = []; for (let i = 1; i < e.length; i++) d.push((e[i] - e[i - 1]) / 1000); if (d.length < 3 || !(med(d) >= L.zug) || h.ende - h.a < L.dauer * 1000) return; const s = { a: h.a, b: h.ende, hilfe: true, je: 60 / med(d) }; for (let i = O.length - 1; i >= 0; i--) if (O[i].a < s.b && O[i].b > s.a) { s.a = Math.min(s.a, O[i].a); s.b = Math.max(s.b, O[i].b); O.splice(i, 1); } O.push(s); });
+    return O.sort((p, q) => p.a - q.a); }
+
+  /* ---- RSA%: Höhe der Pulsschwankung im Atemtakt, langsame Wellen vorher abgezogen ---- */
+  function kleinste(X, y) { const m = X[0].length, A = Array.from({ length: m }, () => new Float64Array(m + 1)); for (let r = 0; r < X.length; r++) for (let i = 0; i < m; i++) { const v = X[r][i]; for (let j = i; j < m; j++) A[i][j] += v * X[r][j]; A[i][m] += v * y[r]; } for (let i = 0; i < m; i++) for (let j = 0; j < i; j++) A[i][j] = A[j][i];
+    for (let i = 0; i < m; i++) { let p = i; for (let k = i + 1; k < m; k++) if (Math.abs(A[k][i]) > Math.abs(A[p][i])) p = k; [A[i], A[p]] = [A[p], A[i]]; if (Math.abs(A[i][i]) < 1e-9) return null; for (let k = i + 1; k < m; k++) { const f = A[k][i] / A[i][i]; if (f) for (let j = i; j <= m; j++) A[k][j] -= f * A[i][j]; } }
+    const c = new Float64Array(m); for (let i = m - 1; i >= 0; i--) { let s = A[i][m]; for (let j = i + 1; j < m; j++) s -= A[i][j] * c[j]; c[i] = s / A[i][i]; } return c; }
+  function rsa(D, A, B, lang) { const R = G.RSA, o = [], bt = B.map(b => b.tt), za = A.map(x => x.a), zb = A.map(x => x.b), W = R.win * 1000;
+    for (let s = D.t0; s + W <= D.t0 + D.n * 100; s += W) { const i0 = lb(bt, s), i1 = lb(bt, s + W), n = i1 - i0; if (n < 120) continue; const r = new Float64Array(n), g = new Uint8Array(n); for (let i = 0; i < n; i++) { r[i] = B[i0 + i].rr; g[i] = B[i0 + i].gut; }
+      const m = mitte(r.map((v, i) => g[i] ? v : NaN), 11, 4); let ex = 0, k = 0, sum = 0; for (let i = 0; i < n; i++) { const e = g[i] && Math.abs(r[i] / m[i] - 1) > 0.35, kl = i + 1 < n && r[i] / m[i] - 1 < -0.18 && r[i + 1] / m[i + 1] - 1 > 0.12 && r[i + 1] - r[i] > 0.35 * m[i]; if (e || kl) ex++; g[i] = g[i] && !e && Number.isFinite(m[i]) ? 1 : 0; }
+      for (let i = 0; i < n; i++) if (g[i]) { k++; sum += r[i]; } if (sum < R.gut * W || k / n < R.gut) continue; const rr = sum / k, h = A.slice(lb(za, s), Math.max(lb(za, s), lb(zb, s + W + 1))); if (h.length < R.zuege) continue;
+      const T = h.map(x => x.T), Tm = med(T), Tcv = (qu(T, 0.75) - qu(T, 0.25)) / Tm, bew = h.filter(x => x.bew || !x.mess).length / h.length; if (100 * ex / n > R.extra || Tm < R.von || Tm > R.bis || Tcv > R.streu || bew > R.bew) continue;
+      const X = [], y = []; let z = 0; for (let i = 0; i < n; i++) { if (!g[i]) continue; const t = B[i0 + i].tt - r[i] / 2; while (z + 1 < h.length && h[z + 1].a <= t) z++; const f = (t - h[z].a) / (h[z].b - h[z].a); if (!(f >= 0 && f < 1)) continue; const p = 2 * Math.PI * f, v = [Math.cos(p), Math.sin(p), Math.cos(2 * p), Math.sin(2 * p), 1]; for (let q = 1; q <= R.wellen; q++) v.push(Math.cos(Math.PI * q * (t - s) / W)); X.push(v); y.push(r[i]); }
+      if (X.length < 100) continue; const c = kleinste(X, y); if (!c) continue; let u = Infinity, w = -Infinity; for (let i = 0; i < 72; i++) { const p = 2 * Math.PI * i / 72, v = c[0] * Math.cos(p) + c[1] * Math.sin(p) + c[2] * Math.cos(2 * p) + c[3] * Math.sin(2 * p); if (v < u) u = v; if (v > w) w = v; }
+      o.push({ a: s, b: s + W, v: 100 * (w - u) / rr, ms: w - u, rr, je: 60 / Tm, langsam: lang.some(l => l.a < s + W && l.b > s) }); } return o; }
+
+  /* ---- KST: Hinweis auf ruhige Strecken, nur nachts im Liegen ---- */
+  function kst(B, liegt) { const K = G.KST, Q = []; for (const b of B) { const l = Q[Q.length - 1]; if (l && b.tt - l.tt < 20) { if (b.ok && !l.ok) Q[Q.length - 1] = b; } else Q.push(b); } const o = []; let a = 0;
+    for (let e = 1; e <= Q.length; e++) { if (e < Q.length && Q[e].tt - Q[e - 1].tt <= 600000) continue; const T = Q.slice(a, e).map(b => b.tt), ok = Q.slice(a, e).map(b => b.ok); a = e; if (T[T.length - 1] - T[0] <= 1800000) continue;
+      const r = Float64Array.from(T, (t, i) => i ? t - T[i - 1] : NaN), g = sauber(r, ok.map((v, i) => v && i && ok[i - 1])), q0 = Math.floor(T[0] / 60000) * 60000, n = Math.max(0, Math.ceil((T[T.length - 1] - 299000 - q0) / 60000)), N = n + 5, V = new Float64Array(N).fill(NaN), S = new Float64Array(N).fill(NaN);
+      for (let k = 0; k < n; k++) { const u = q0 + k * 60000, i0 = lb(T, u), i1 = lb(T, u + 300000); let c = 0, s = 0, d2 = 0, dn = 0; for (let i = i0; i < i1; i++) if (g[i]) { c++; s += r[i]; if (i > i0 && g[i - 1]) { d2 += (r[i] - r[i - 1]) ** 2; dn++; } } if (c < 60 || c / (i1 - i0) < 0.8 || s < 210000 || dn < 40) continue;
+        const m = s / c; let v = 0; for (let i = i0; i < i1; i++) if (g[i]) v += (r[i] - m) ** 2; V[k] = Math.sqrt(d2 / dn) / Math.sqrt(v / (c - 1)); const H = []; for (let j = 0; j < 5; j++) { let x = 0, y = 0; for (let i = lb(T, u + j * 60000); i < lb(T, u + (j + 1) * 60000); i++) if (g[i]) { x += r[i]; y++; } if (y >= 25) H.push(x / y); }
+        if (H.length >= 3) { const h = H.reduce((p, x) => p + x, 0) / H.length; S[k] = Math.log(Math.max(1e-4, Math.sqrt(H.reduce((p, x) => p + (x - h) ** 2, 0) / (H.length - 1)) / m)); } }
+      const vm = mittelN(V, K.glatt, 5), sm = mittelN(S, K.glatt, 5); for (let k = 0; k < N; k++) { const t = q0 + k * 60000 + 150000, v = k >= K.versatz ? K.a * vm[k - K.versatz] - K.b * sm[k - K.versatz] : NaN; if (Number.isFinite(v) && liegt(t)) o.push({ t, v }); } } return o; }
+
+  /* ---- Zuckungen nach der Regel der Schlafmedizin ---- */
+  function lageLauf(S) { return S.B.map(s => ({ a: s.a, n: s.n, x: mitte(s.X[0], 301, 20) })); }
+  function liegtFn(L) { return t => { for (const s of L) { const i = Math.round((t - s.a) / 100); if (i >= 0 && i < s.n) return Math.abs(s.x[i]) < G.ZUCK.liegt; } return false; }; }
+  function zuckungen(S, L, ruhe, klopf, sitz) { const Z = G.ZUCK, M = [], R = []; let h = 0;
+    for (const f of S.F) { if (f.n <= 300) continue; const ok = new Uint8Array(f.n); for (const s of L) { const d = Math.round((s.a - f.a) / 100); for (let i = Math.max(0, d), e = Math.min(f.n, d + s.n); i < e; i++) if (Math.abs(s.x[i - d]) < Z.liegt) ok[i] = 1; }
+      for (const [a, b] of klopf.concat(sitz || [])) for (let i = Math.max(0, Math.floor((a - f.a) / 100)), e = Math.min(f.n, Math.ceil((b - f.a) / 100)); i < e; i++) ok[i] = 0;
+      let c = 0; for (let i = 0; i < f.n; i++) c += ok[i]; if (c <= 300) continue; h += c / 36000; const W = []; let cur = []; for (const [i, j] of strecken(f.n, i => f.aus[i] > ruhe)) { const l = W[W.length - 1]; if (l && i - l.e < Z.still) l.e = j + 1; else W.push({ i, e: j + 1 }); }
+      const zu = () => { if (cur.length >= Z.min) { const nr = R.length + 1; cur.forEach(m => { m.serie = nr; }); R.push({ nr, a: cur[0].t, b: cur[cur.length - 1].t, n: cur.length, takt: med(cur.slice(1).map((m, i) => (m.t - cur[i].t) / 1000)) }); } cur = []; };
+      for (const w of W) { let p = 0; for (let i = w.i; i < w.e; i++) if (f.aus[i] > p) p = f.aus[i]; if (p < Z.ab || !ok[w.i]) continue; const m = { t: f.a + w.i * 100, d: (w.e - w.i) / 10, mg: p, serie: 0, i: w.i }; M.push(m); if (m.d < Z.kurz) continue; if (m.d > Z.lang) { zu(); continue; }
+        if (cur.length) { const l = cur[cur.length - 1], g = (m.t - l.t) / 1000; let frei = g >= Z.lo && g <= Z.hi; for (let i = l.i; frei && i <= m.i; i++) if (!ok[i]) frei = false; if (!frei) zu(); } cur.push(m); } zu(); }
+    const n = R.reduce((s, r) => s + r.n, 0); return { M, R, h, n, jeH: h > 0 ? n / h : NaN }; }
+
+  /* ---- Atem schwillt im Takt an und ab ---- */
+  function fft(re, im) { const n = re.length; for (let i = 1, j = 0; i < n; i++) { let b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } } for (let l = 2; l <= n; l <<= 1) { const h = l >> 1, C = new Float64Array(h), Q = new Float64Array(h); for (let k = 0; k < h; k++) { C[k] = Math.cos(2 * Math.PI * k / l); Q[k] = -Math.sin(2 * Math.PI * k / l); } for (let i = 0; i < n; i += l) for (let k = 0; k < h; k++) { const u = i + k, v = u + h, x = re[v] * C[k] - im[v] * Q[k], y = re[v] * Q[k] + im[v] * C[k]; re[v] = re[u] - x; im[v] = im[u] - y; re[u] += x; im[u] += y; } } }
+  function huelle(x) { let N = 1; while (N < x.length) N <<= 1; const re = new Float64Array(N), im = new Float64Array(N); re.set(x); fft(re, im); for (let i = 1; i < N / 2; i++) { re[i] *= 2; im[i] *= 2; } for (let i = N / 2 + 1; i < N; i++) re[i] = im[i] = 0; for (let i = 0; i < N; i++) im[i] = -im[i]; fft(re, im); return Float64Array.from(x, (_, i) => Math.hypot(re[i], im[i]) / N); }
+  function band(x) { const n = x.length, y = Float64Array.from(x), da = []; for (let i = 0; i < n; i++) if (x[i] === x[i]) da.push(i); if (!da.length) return new Float64Array(n).fill(NaN); for (const [a, b] of strecken(n, i => x[i] !== x[i])) { const v = a ? x[a - 1] : x[b + 1], w = b + 1 < n ? x[b + 1] : v; for (let i = a; i <= b; i++) y[i] = v + (w - v) * (i - a + 1) / (b - a + 2); } const m = med(Array.from(y)), z = bandpass(y.map(v => v - m), SOS.takt); for (let i = 0; i < n; i++) if (x[i] !== x[i]) z[i] = NaN; return z; }
+  function anab(D, B, ox) { const A = G.AUF; if (D.n < 6000) return { S: [], h: 0 }; const n = Math.ceil(D.n / 5), md = med(Array.from(D.y)), b = bandpass(D.y.map(v => v - md), SOS.schwell), r0 = med(Array.from(b, Math.abs)) + 1e-12, e = bandpass(huelle(b.map(v => Math.max(-40 * r0, Math.min(40 * r0, v)))), SOS.tief, 9), u = 0.02 * med(Array.from(e, Math.abs)), e2 = Float64Array.from({ length: n }, (_, i) => Math.max(u, e[i * 5])), ref = mitte(e2, 600, 120), L = e2.map((v, i) => Math.log(v / ref[i]));
+    const gut = new Uint8Array(n), bew = new Float64Array(n).fill(NaN); for (let i = 0; i < n; i++) { const t = D.t0 + i * 500; gut[i] = !D.l[i * 5] && !inI(t, D.AUS) ? 1 : 0; if (D.hf && !D.bl[i * 5]) { let m = 0; for (let k = Math.max(0, i * 5 - 2); k < Math.min(D.n, i * 5 + 3); k++) m = Math.max(m, D.hf[k]); bew[i] = m >= G.SEUFZ.zitt ? 1 : 0; } }
+    const os = ox.filter(o => o.s >= 60 && o.s <= 100 && o.t > D.t0 - 60000 && o.t < D.t0 + D.n * 100 + 60000).sort((p, q) => p.t - q.t).filter((o, i, a) => !i || o.t - a[i - 1].t > 300); let so = new Float64Array(n).fill(NaN); if (os.length > 20) { const r = raster(os.map(o => o.t), os.map(o => o.s), D.t0, n, 500, 5000); so = r.y.map((v, i) => r.l[i] ? NaN : v); }
+    let h = 0; for (const [a, z] of strecken(n, i => gut[i] && so[i] === so[i])) if (z - a + 1 >= A.win) h += (z - a + 1) / 7200; if (!h) return { S: [], h: 0 };
+    let hr = new Float64Array(n).fill(NaN); { const Q = B.filter(x => x.tt > D.t0 - 5000 && x.tt < D.t0 + D.n * 100 + 5000), m = mitte(Float64Array.from(Q, x => x.rr > 300 && x.rr < 2500 ? x.rr : NaN), 21, 5), P = Q.filter((x, i) => Math.abs(x.rr / m[i] - 1) < 0.35 && x.rr > 300 && x.rr < 2500); if (P.length >= 50) { const r = raster(P.map(x => x.tt), P.map(x => 60000 / x.rr), D.t0, n, 500, 5000); hr = r.y.map((v, i) => r.l[i] ? NaN : v); } }
+    const l2 = band(L), s2 = band(so), h2 = band(hr), W = A.win, T = [], voll = (x, i) => { let c = 0, s = 0; for (let k = i; k < i + W; k++) if (x[k] === x[k]) { c++; s += x[k]; } if (c < 0.95 * W) return null; return Float64Array.from({ length: W }, (_, k) => x[i + k] === x[i + k] ? x[i + k] - s / c : 0); };
+    const kor = (x, y, bis, von) => { let best = 0; for (let l = von; l <= bis; l += 2) { let a = 0, p = 0, q = 0; for (let k = Math.max(0, -l); k < Math.min(W, W - l); k++) { const v = x[k], w = y[k + l]; a += v * w; p += v * v; q += w * w; } const c = a / Math.sqrt(p * q + 1e-12); if (Math.abs(c) > Math.abs(best)) best = c; } return best; };
+    for (let i = 0; i + W <= n; i += A.schritt) { let g = 0, zack = -Infinity, bs = 0, bn = 0; for (let k = i; k < i + W; k++) { g += gut[k]; if (L[k] > zack) zack = L[k]; if (bew[k] === bew[k]) { bs += bew[k]; bn++; } } if (g < 0.95 * W || Math.exp(zack) >= A.zack || (bn && bs / bn >= A.bew)) continue;
+      const x = voll(l2, i), s = voll(s2, i); if (!x || !s) continue; let f0 = 0; for (let k = 0; k < W; k++) f0 += x[k] * x[k]; let bk = 40, bv = -Infinity; for (let l = 40; l <= 120; l++) { let a = 0; for (let k = 0; k + l < W; k++) a += x[k] * x[k + l]; a = a / f0 * W / (W - l); if (a > bv) { bv = a; bk = l; } }
+      if (bk === 40 || bk === 120 || bv < A.ac) continue; const X = Array.from(x); if (Math.exp(qu(X, 0.9) - qu(X, 0.1)) < A.hub) continue; const Y = Array.from(s), sh = qu(Y, 0.95) - qu(Y, 0.05); if (sh < A.o2 || Math.abs(kor(x, s, 90, 0)) < A.kor) continue; const p = voll(h2, i), P = p && Array.from(p); T.push({ i, takt: bk / 2, sh, ph: P ? qu(P, 0.95) - qu(P, 0.05) : NaN }); }
+    const S = []; for (const w of T) { const l = S[S.length - 1]; if (l && (w.i - l.W[l.W.length - 1].i) / 2 <= A.abst) l.W.push(w); else S.push({ W: [w] }); }
+    return { h, S: S.map(s => { const i0 = s.W[0].i, i1 = s.W[s.W.length - 1].i + W, a = D.t0 + i0 * 500, z = D.t0 + i1 * 500, t = os.filter(o => o.t >= a && o.t < z).map(o => o.s); return { a, b: z, takt: med(s.W.map(w => w.takt)), o2: med(s.W.map(w => w.sh)), tief: t.length ? Math.min(...t) : NaN, puls: med(s.W.map(w => w.ph).filter(Number.isFinite)) }; }) }; }
+
+  /* ---- Atempausen: Stufe aus dem Sauerstoff. Q ist die Quelle [{ t, s }] und lässt sich gegen ein anderes Gerät tauschen ---- */
+  function stufen(H, Q, B, wach) { const P = G.PAUSE, qt = Q.map(o => o.t), bt = B.map(b => b.tt), holO = (u, v) => { const x = []; for (let i = lb(qt, u); i < Q.length && qt[i] < v; i++) if (Q[i].s > 50 && Q[i].s <= 100) x.push(Q[i].s); return x; }, holP = (u, v) => { const x = []; for (let i = lb(bt, u); i < B.length && bt[i] < v; i++) if (B[i].gut) x.push(60000 / B[i].rr); return x; };
+    H.forEach(z => { const v = holO(z.a - P.vor * 1000, z.b + 1000), w = holO(z.a, z.b + P.nach * 1000), p = holP(z.a, z.b + 1), q = holP(z.b - 3000, z.b + 20000); z.o2 = v.length > 5 && w.length > 5 ? Math.max(...v) - Math.min(...w) : NaN; z.puls = p.length >= 3 && q.length >= 5 ? hoch3(q) - med(p) : NaN; z.wach = wach.some(x => x.a <= z.b && x.b >= z.a);
+
+      z.stufe = z.wach || z.o2 < P.offen ? "eher falsch" : z.o2 >= P.sicher ? "bestätigt" : "offen"; }); return H; }
+  const hoch3 = q => { let m = -Infinity; for (let i = 1; i + 1 < q.length; i++) m = Math.max(m, (q[i - 1] + q[i] + q[i + 1]) / 3); return m; };
+
+  function rechne(o) { const F = [], R = { T0: o.T0, T1: o.T1, nacht: !!o.nacht, ort: o.ort || "", gurt: !!(o.gurt && o.gurt.t.length > 100), klammer: (o.ox || []).length > 20 }, teil = (name, fn) => { try { fn(); } catch (e) { if (e && e.laufAb) throw e; F.push(`${name}: ${(e && e.message) || e}`); } };
+    const S = KD.strom({ t0_epoch_ms: o.T0, strom: o.strom }), PR = o.PR || [], ox = (o.ox || []).slice().sort((p, q) => p.t - q.t), B = o.B.filter(b => Number.isFinite(b.tt) && Number.isFinite(b.rr)).map(b => ({ tt: b.tt, rr: b.rr, ok: !!b.ok })).sort((p, q) => p.tt - q.tt), L = lageLauf(S), liegt = liegtFn(L); { const g = sauber(Float64Array.from(B, b => b.rr), null); B.forEach((b, i) => { b.gut = b.ok && g[i] ? 1 : 0; }); }
+    let D = [], Z = []; R.fehler = F; R.langsam = [];
+    if (R.gurt) teil("Atemzüge", () => { D = abschnitte(o.gurt, S, aus(PR)); D.forEach(d => { d.Z = zuege(d); }); Z = [].concat(...D.map(d => d.Z)); const m = Z.filter(x => x.mess), h = m.reduce((s, x) => s + x.T, 0) / 3600; R.zuege = Z; R.seufzer = { L: Z.filter(x => x.seufzer), bew: Z.filter(x => x.tiefBew).length, h, jeH: h > 0 ? Z.filter(x => x.seufzer).length / h : NaN }; });
+    teil("Langsamer Atem", () => { R.langsam = langsam(Z, PR); });
+    if (R.gurt) teil("RSA%", () => { const W = [].concat(...D.map(d => rsa(d, d.Z, B, R.langsam))), v = W.filter(w => !w.langsam).map(w => w.v); R.rsa = { W, n: v.length, med: v.length >= G.RSA.min ? med(v) : NaN, lo: Math.min(...v), hi: Math.max(...v) }; });
+    if (o.nacht) teil("KST", () => { R.kst = kst(B, liegt); });
+    if (o.nacht && S.F.length && S.B.length) teil("Zuckungen", () => { R.zuck = zuckungen(S, L, o.ruhe, o.klopf || [], o.sitz); });
+    if (R.gurt) teil("Atempausen", () => { R.pausen = stufen(KD.atemhub(o.gurt), ox, B, o.wach || []); });
+    if (o.nacht && R.gurt) teil("An- und abschwellender Atem", () => { const X = D.map(d => anab(d, B, ox)); R.anab = { S: [].concat(...X.map(x => x.S)), h: X.reduce((s, x) => s + x.h, 0) }; R.anab.S.forEach(s => { s.pausen = (R.pausen || []).filter(p => p.art === "Kandidat" && p.a < s.b && p.b > s.a).length; }); });
+    return R; }
+  /* ================= Ausgabe ================= */
+  const nm = (v, d) => v === null || v === undefined || !Number.isFinite(v) ? "" : v.toFixed(d || 0).replace(".", ","), P1 = v => Number.isFinite(v) ? nm(v, 1) : "nicht messbar", U = t => { const d = new Date(t); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }, kand = R => (R.pausen || []).filter(p => p.art === "Kandidat");
+  const HELL = [255, 236, 170], ROT = [190, 60, 50], GRUEN = [27, 140, 100], VIO = [138, 79, 208], ORA = [214, 110, 30];
+  /* Zeichen in einer Kurve: hinten = heller Balken (vor der Kurve aufrufen), vorn = Dreiecke und Klammerlinien */
+  const hinten = (d, R, c, y, h) => (R.langsam || []).forEach(s => { const a = c.X(Math.max(R.T0, s.a)), b = c.X(Math.min(R.T1, s.b)); if (!(b > a)) return; d.col(...HELL, true).rect(a, y, Math.max(1.5, b - a), h); d.col(120, 95, 10, true).text(Math.min(a + 1, c.X(R.T1) - 62), y + h - 7, "langsamer Atem" + (s.hilfe ? " (nach Atemhilfe)" : ""), 6.5); });
+  const dreieck = (d, x, y) => d.col(...ROT, true).fillPoly([[x - 2.6, y + 5], [x + 2.6, y + 5], [x, y]]);
+  const vorn = (d, R, c, yOben, wert) => { if (R.seufzer) R.seufzer.L.forEach(x => { if (x.p >= R.T0 && x.p <= R.T1) dreieck(d, c.X(x.p), wert ? c.Y(wert(x)) + 1.5 : yOben - 8); });
+    if (R.anab) R.anab.S.forEach((s, i) => { const a = c.X(s.a), b = c.X(s.b), y = yOben + 2; d.lw(1).col(...VIO, false).line(a, y, b, y).line(a, y - 4, a, y).line(b, y - 4, b, y); if (!i) d.col(...VIO, true).text(Math.min(a, c.X(R.T1) - 90), y - 11, "Atem schwillt an und ab", 6.5); }); };
+  const zeichen = { hinten, vorn };
+  const minutenAtem = R => { const m = new Map(); (R.zuege || []).forEach(x => { if (x.gap || x.T > 30) return; const k = Math.floor((x.a + x.b) / 120000) * 60000; if (!m.has(k)) m.set(k, []); m.get(k).push(x.T); }); return [...m].sort((p, q) => p[0] - q[0]).map(([t, v]) => ({ t, T: med(v) })); };
+  const satzSeufzer = R => !R.gurt ? "Seufzer: nicht auswertbar, Atemgurt fehlt." : !R.seufzer || !(R.seufzer.h > 0) ? "Seufzer: nicht auswertbar." : `Seufzer: ${R.seufzer.L.length} in ${P1(R.seufzer.h)} h Messzeit, ${P1(R.seufzer.jeH)} je Stunde. Tiefe Züge mit Bewegung, getrennt gezählt: ${R.seufzer.bew}.`;
+  const satzZuck = R => { const z = R.zuck; if (!z) return "Zuckungen nach der Regel der Schlafmedizin: nicht auswertbar."; return `Zuckungen nach der Regel der Schlafmedizin: ${z.n} in ${z.R.length} Serien, ${z.h >= 1 ? `${P1(z.jeH)} je Stunde im Liegen (${P1(z.h)} h)` : `im Liegen nur ${nm(z.h * 60)} min, deshalb kein Wert je Stunde`}. Stelle: ${R.ort || "nicht eingetragen"}.`; };
+  const satzRsa = R => R.rsa && Number.isFinite(R.rsa.med) ? `RSA%: Mitte ${P1(R.rsa.med)} %, Spanne ${P1(R.rsa.lo)} bis ${P1(R.rsa.hi)} %, aus ${R.rsa.n} Fenstern zu 5 Minuten.` : "RSA%: nicht genug Daten.";
+  /* Seiten „Atem und Schlaf“ */
+  function seiten(d, R) { const xr = [R.T0, R.T1], sp = R.T1 - R.T0, st = sp > 6 * 3600000 ? 3600000 : sp > 2 * 3600000 ? 1800000 : 900000, xt = [], x0 = 70, w = 490; { const a = new Date(R.T0); a.setMinutes(0, 0, 0); for (let v = a.getTime(); v <= R.T1; v += st) if (v >= R.T0) xt.push(v); }
+    const atem = R.gurt || R.nacht || R.langsam.length > 0, licht = R.licht || []; if (!atem && !licht.length) return; let y = 0; const kopf = t => { d.page().col(20, 20, 20, true).text(40, 800, t, 16, true); y = 780; }, Z = (s, gr, fett) => { const g = gr || 8.5, max = Math.floor(525 / (g * 0.5)); let l = ""; const aus = () => { if (y < 45) kopf("Atem und Schlaf (Fortsetzung)"); d.col(...(fett ? [20, 20, 20] : [60, 60, 60]), true).text(40, y, l, g, !!fett); y -= g + 3.5; }; if (fett && y < 90) kopf("Atem und Schlaf (Fortsetzung)"); for (const q of s.split(" ")) { if (l && (l + " " + q).length > max) { aus(); l = q; } else l = l ? l + " " + q : q; } aus(); };
+    const linien = (c, V, col, lk) => { let s = []; const f = () => { if (s.length > 1) d.lw(1.1).col(...col, false).poly(s); else if (s.length) d.col(...col, true).rect(s[0][0] - 1, s[0][1] - 1, 2, 2); s = []; }; V.forEach((v, i) => { if (i && v[0] - V[i - 1][0] > lk) f(); s.push([c.X(v[0]), c.Y(v[1])]); }); f(); };
+    if (atem) { kopf("Atem und Schlaf");
+    if (R.gurt) { const A = minutenAtem(R), c = { X: v => x0 + (v - xr[0]) / sp * w }; hinten(d, R, c, 610, 140); const k = pdfChart(d, { x: x0, y: 610, w, h: 140 }, { title: "Dauer der Atemzüge je Minute (Median, s). Dreieck: Seufzer", xr, yr: [0, 16], xt, xf: U, yt: [0, 4, 8, 12, 16] }); A.forEach(a => d.col(...GRUEN, true).rect(k.X(a.t + 30000) - 0.8, k.Y(a.T) - 0.8, 1.6, 1.6)); vorn(d, R, k, 750, x => x.T); y = 588; }
+    Z(satzSeufzer(R)); if (R.seufzer) Z("Seufzer: mindestens doppelt so tief und 1,3-mal so lang wie die 41 Züge ringsum, ohne Bewegung. Es wird nichts herausgerechnet.", 7.5);
+    if (R.langsam.length) { Z("Langsamer Atem: " + R.langsam.map(s => `${U(s.a)} bis ${U(s.b)} (${nm(s.je, 1)} je Minute${s.hilfe ? ", nach Atemhilfe" : ""})`).join(", ") + "."); Z("QNR und RMSSD können hier allein vom Atmen höher sein.", 8.5, true); } else if (R.gurt) Z("Langsamer Atem (höchstens 8 Züge je Minute über mindestens 2 Minuten): keine Strecke.");
+    if (R.nacht) { y -= 6; Z("Atem schwillt an und ab", 11, true); if (!R.gurt || !R.klammer || !R.anab || !(R.anab.h > 0)) Z(!R.gurt ? "Nicht auswertbar, Atemgurt fehlt." : !R.klammer ? "Nicht auswertbar, Klammer fehlt." : "Nicht auswertbar, Atemgurt und Klammer liefen nie lange genug gemeinsam.");
+      else { const S = R.anab.S; Z(`${S.length} ${S.length === 1 ? "Strecke" : "Strecken"} in ${P1(R.anab.h)} auswertbaren Stunden, ${nm(S.length / R.anab.h, 2)} je Stunde${S.length ? `, längste ${nm(Math.max(...S.map(s => s.b - s.a)) / 60000, 1)} min` : ""}.`); S.forEach(s => Z(`${U(s.a)} Uhr, ${nm((s.b - s.a) / 60000, 1)} min, Takt ${nm(s.takt)} s. Sauerstoff schwankt um ${nm(s.o2, 1)} Punkte, tiefster Wert ${nm(s.tief)} %. Puls schwankt um ${Number.isFinite(s.puls) ? nm(s.puls) + " Schläge" : "nicht messbar"}. Atempausen darin: ${s.pausen}.`)); Z("Messwert, keine Diagnose. Ursache offen. Einzelne Strecken können Zufall sein.", 7.5); } }
+    if (R.gurt) { const K = kand(R), z = s => K.filter(p => p.stufe === s).length; y -= 6; Z("Atempausen", 11, true); Z(R.pausen ? `${K.length} Meldungen: ${z("bestätigt")} bestätigt, ${z("offen")} offen, ${z("eher falsch")} eher falsch.` : "Nicht auswertbar.");
+      if (K.length) { if (!R.klammer) Z("Die Klammer fehlt. Ohne sie bleiben die Meldungen offen."); K.slice(0, 40).forEach(p => Z(`${new Date(p.a).toLocaleTimeString("de-DE")} Uhr, ${nm((p.b - p.a) / 1000)} s: ${p.stufe}. Sauerstoff ${Number.isFinite(p.o2) ? (p.o2 > 0 ? "fällt um " + nm(p.o2) : "fällt nicht") : "nicht gemessen"}${p.puls >= G.PAUSE.puls ? `, Puls steigt um ${nm(p.puls)}` : ""}${p.wach ? ", in einer Wachzeit" : ""}.`, 8)); if (K.length > 40) Z(`Weitere ${K.length - 40} Meldungen stehen in Atemhub_klein.csv.`, 8); } Z("Messwert, keine Diagnose. Aussetzer durch verlegte Atemwege findet die Regel kaum.", 7.5); } }
+    if (R.rsa || R.kst || licht.length) { kopf(R.rsa || R.kst ? "Herz, Atem und Zuckungen" : "Herzschläge und Sense"); let u = 760;
+      if (R.nacht && R.rsa && R.rsa.W.length > 1) { const V = R.rsa.W.filter(q => !q.langsam).map(q => [(q.a + q.b) / 2, -q.v]), hi = Math.max(12, Math.ceil(Math.max(0, ...V.map(v => -v[1])) / 4) * 4), c = pdfChart(d, { x: x0, y: 610, w, h: 140 }, { title: "RSA%: Pulsschwankung im Atemtakt (kleinere Werte oben)", xr, yr: [-hi, 0], xt, xf: U, yt: [-hi, -hi / 2, 0], yf: v => nm(-v) }); linien(c, V, [42, 120, 214], 320000); u = 588; }
+      y = u; if (R.rsa || R.kst) Z(satzRsa(R)); if (R.nacht && R.rsa && Number.isFinite(R.rsa.med)) Z("Zum Vergleich: Schlaflabor, 34 bis 44 Jahre: Mitte 4,6 %, 112 Menschen, überwiegend Patienten."); if (R.rsa && Number.isFinite(R.rsa.med)) Z("RSA% hängt auch von Puls und Atem ab. Ein hoher Wert ist kein Beweis für Gesundheit.", 7.5);
+      if (R.kst) { const o = y - 172; if (R.kst.length) { const V = R.kst.map(k => [k.t, -k.v]), c = pdfChart(d, { x: x0, y: o, w, h: 140 }, { title: "KST im Liegen (größere Werte unten)", xr, yr: [-6, -2], xt, xf: U, yt: [-6, -5, -4, -3, -2], yf: v => nm(-v) }); d.dash(true).lw(0.8).col(120, 120, 120, false).line(x0, c.Y(-G.KST.ruhig), x0 + w, c.Y(-G.KST.ruhig)).line(x0, c.Y(-G.KST.wach), x0 + w, c.Y(-G.KST.wach)).dash(false); linien(c, V, VIO, 90000); y = o - 22; Z(`Ab 4,5: Hinweis auf ruhige Strecke (${R.kst.filter(k => k.v >= G.KST.ruhig).length} min). Unter 3,5: passt zu wach oder unruhig (${R.kst.filter(k => k.v < G.KST.wach).length} min). Dazwischen keine Aussage.`); Z("Keine Angabe zur Dauer des Tiefschlafs. Nächte lassen sich damit nicht ordnen.", 7.5); } else Z("KST: nicht genug Daten im Liegen."); }
+      if (R.nacht) { y -= 8; Z("Zuckungen", 11, true); Z(satzZuck(R)); if (R.zuck) { R.zuck.R.slice(0, 30).forEach(s => Z(`Serie ${s.nr}: ${U(s.a)} bis ${U(s.b)} Uhr, ${s.n} Bewegungen, Abstand in der Mitte ${nm(s.takt)} s.`, 7.5)); Z("Bewegung 0,5 bis 10 s ab 30 mg, Abstand 10 bis 90 s von Beginn zu Beginn, mindestens 4 in Folge. Ohne EMG und EEG kein PLMS-Index. Verschiedene Körperstellen sind nicht direkt vergleichbar.", 7.5); } }
+      if (licht.length) { y -= 8; Z("Herzschläge und Sense", 11, true); licht.forEach(q => Z(q[0], q[1])); } } }
+  /* Dateien, neue Spalten in Minuten.csv und Eintrag in Paket.json */
+  function paket(R, out, P) { const enc = new TextEncoder(), dec = new TextDecoder(), dS = e => dstamp(new Date(e)), tS = e => stamp(new Date(e)).slice(0, 8), neu = [], tausch = [], datei = (n, k, Z) => { if (Z.length) neu.push({ name: P + n, data: enc.encode("\ufeff" + [k, ...Z.map(z => z.join(";"))].join("\n")) }); };
+    if (R.seufzer) datei("Seufzer.csv", "Datum;Zeit;Epoch_ms;Dauer_s;Tiefe_N;Tiefe_x_ueblich;Dauer_x_ueblich;Art", R.zuege.filter(x => x.seufzer || x.tiefBew).map(x => [dS(x.p), tS(x.p), Math.round(x.p), nm(x.T, 1), nm(x.hub, 2), nm(x.v, 2), nm(x.Tr, 2), x.seufzer ? "Seufzer" : "tiefer Zug mit Bewegung"]));
+    datei("Langsamer_Atem.csv", "Datum;Beginn;Ende;Epoch_Beginn_ms;Epoch_Ende_ms;Atemzuege_pro_min;Grundlage", R.langsam.map(s => [dS(s.a), tS(s.a), tS(s.b), Math.round(s.a), Math.round(s.b), nm(s.je, 1), s.hilfe ? "Atemhilfe" : "Atemgurt"]));
+    if (R.rsa) datei("RSA.csv", "Datum;Beginn;Epoch_ms;RSA_Prozent;RSA_ms;Schlagabstand_ms;Atemzuege_pro_min;langsamer_Atem", R.rsa.W.map(q => [dS(q.a), tS(q.a), q.a, nm(q.v, 2), nm(q.ms, 1), nm(q.rr), nm(q.je, 1), q.langsam ? "ja" : "nein"]));
+    if (R.kst) datei("KST.csv", "Datum;Zeit;Epoch_ms;KST;Hinweis", R.kst.map(k => [dS(k.t), tS(k.t), k.t, nm(k.v, 2), k.v >= G.KST.ruhig ? "ruhige Strecke" : k.v < G.KST.wach ? "wach oder unruhig" : ""]));
+    if (R.anab) datei("Atem_an_ab.csv", "Datum;Beginn;Ende;Epoch_Beginn_ms;Epoch_Ende_ms;Dauer_min;Takt_s;Sauerstoff_Schwankung_Punkte;Sauerstoff_tiefster_Prozent;Puls_Schwankung;Atempausen", R.anab.S.map(s => [dS(s.a), tS(s.a), tS(s.b), s.a, s.b, nm((s.b - s.a) / 60000, 1), nm(s.takt, 1), nm(s.o2, 1), nm(s.tief), nm(s.puls, 1), s.pausen]));
+    if (R.zuck) datei("Zuckungen_Schlafmedizin.csv", "Datum;Beginn;Epoch_ms;Dauer_s;Spitze_mg;Serie", R.zuck.M.map(m => [dS(m.t), tS(m.t), m.t, nm(m.d, 1), nm(m.mg), m.serie || ""]));
+    const mi = out.findIndex(f => f.name === P + "Minuten.csv"), pj = out.findIndex(f => f.name === P + "Paket.json"), ah = out.findIndex(f => f.name === P + "Atemhub_klein.csv"), in1 = (L, t) => L && L.some(s => s.a < t + 60000 && s.b > t) ? "ja" : "";
+    if (mi >= 0) { const L = dec.decode(out[mi].data).replace(/^\ufeff/, "").split("\n"), S = new Map(), K = new Map((R.kst || []).map(k => [Math.floor(k.t / 60000), k.v])); if (R.seufzer) R.seufzer.L.forEach(x => { const k = Math.floor(x.p / 60000); S.set(k, (S.get(k) || 0) + 1); }); L[0] += ";Seufzer;Langsamer_Atem;Atem_an_und_ab;KST;EKG_Anlaufzeit;Sense_nicht_getragen"; for (let i = 1; i < L.length; i++) { if (!L[i]) continue; const t = +L[i].split(";")[2], k = Math.floor(t / 60000); L[i] += ";" + [S.get(k) || "", in1(R.langsam, t), in1(R.anab && R.anab.S, t), nm(K.get(k), 2), in1(R.anlauf, t), in1(R.sitz, t)].join(";"); } tausch.push([mi, enc.encode("\ufeff" + L.join("\n"))]); }
+    if (ah >= 0 && R.pausen) { const L = dec.decode(out[ah].data).replace(/^\ufeff/, "").split("\n"), M = new Map(R.pausen.map(p => [String(Math.round(p.a)), p])); L[0] += ";Stufe;Sauerstoffabfall_Klammer_Punkte;Pulsanstieg_am_Ende"; for (let i = 1; i < L.length; i++) { if (!L[i]) continue; const p = M.get(L[i].split(";")[5]); L[i] += ";" + (p ? [p.stufe, nm(p.o2), nm(p.puls)] : ["", "", ""]).join(";"); } tausch.push([ah, enc.encode("\ufeff" + L.join("\n"))]); }
+    if (pj >= 0) { const r = (v, n) => Number.isFinite(v) ? +v.toFixed(n) : null, K = kand(R), pk = JSON.parse(dec.decode(out[pj].data)); pk.dateien = (pk.dateien || []).concat(neu.map(f => f.name)); pk.atem_schlaf = { fassung: 1, atemgurt: R.gurt, klammer: R.klammer, seufzer: R.seufzer ? { anzahl: R.seufzer.L.length, je_h: r(R.seufzer.jeH, 2), messzeit_h: r(R.seufzer.h, 2), tief_mit_bewegung: R.seufzer.bew } : null, langsamer_atem: R.langsam.length, rsa_prozent: R.rsa ? r(R.rsa.med, 2) : null, rsa_fenster: R.rsa ? R.rsa.n : 0,
+        zuckungen: R.zuck ? { je_h_liegen: r(R.zuck.jeH, 1), serien: R.zuck.R.length, in_serien: R.zuck.n, liegen_h: r(R.zuck.h, 2), koerperstelle: R.ort } : null, atem_an_ab: R.anab && R.klammer ? { strecken: R.anab.S.length, auswertbar_h: r(R.anab.h, 2) } : "nicht auswertbar", atempausen: R.pausen ? { meldungen: K.length, bestaetigt: K.filter(p => p.stufe === "bestätigt").length, offen: K.filter(p => p.stufe === "offen").length, eher_falsch: K.filter(p => p.stufe === "eher falsch").length } : null,
+        ekg_anlaufzeit: (R.anlauf || []).map(s => [Math.round(s.a), Math.round(s.b)]), sense_nicht_getragen: (R.sitz || []).map(s => [Math.round(s.a), Math.round(s.b)]), grenzen: G, hinweis: "Messwerte und Hinweise, keine Diagnose. Es wird nichts herausgerechnet." }; tausch.push([pj, enc.encode(JSON.stringify(pk, null, 1))]); }
+    tausch.forEach(([i, data]) => { out[i] = { name: out[i].name, data }; }); neu.forEach(f => out.push(f)); }
+  /* ---- Liveansicht: langsamer Atem (rückwirkend ab Beginn) und Seufzer, verglichen nur mit den Zügen davor ---- */
+  const LV = { t: [], f: [], K: new Map(), H: [], S: [], L: [], n: 0 };
+  function live(now) { const von = now - 900000, lt = LV.t.length ? LV.t[LV.t.length - 1] : 0; for (let i = lvLo(rbLive.t, lt + 1); i < rbLive.t.length; i++) { LV.t.push(rbLive.t[i]); LV.f.push(rbLive.f[i]); } while (LV.t.length && LV.t[0] < von) { LV.t.splice(0, 600); LV.f.splice(0, 600); }
+    { const a = LV.k || 0; for (let i = lvLo(memAcc.t, a * 100 + 100); i < memAcc.t.length; i++) { const k = Math.floor(memAcc.t[i] / 100); if (k * 100 > now - 200) break; const q = LV.K.get(k) || [0, 0, 0, 0]; q[0] += memAcc.x[i]; q[1] += memAcc.y[i]; q[2] += memAcc.z[i]; q[3]++; LV.K.set(k, q); LV.k = k; } for (const k of LV.K.keys()) { if (k * 100 >= von) break; LV.K.delete(k); } }
+    if (breath && breath.ev) breath.ev.forEach(e => { if (e.t <= now && !LV.H.some(h => h.start === e.t)) LV.H.push({ typ: "Atemphase", name: e.i === 0 ? "ein" : "aus", start: e.t, end: Math.min(now, e.t + e.d) }); }); LV.H = LV.H.filter(h => h.start > von);
+    LV.S = []; let A = []; if (LV.t.length > 600 && now - LV.t[LV.t.length - 1] < 8000) { const B = []; let s = null; for (const [k, q] of LV.K) { if (!s || k - s.k > 5) { s = { a: k * 100, k: k - 1, X: [[], [], []] }; B.push(s); } while (s.k < k) { s.k++; for (let c = 0; c < 3; c++) s.X[c].push(q[c] / q[3]); } } B.forEach(b => { b.n = b.X[0].length; });
+      let i0 = LV.t.length - 1; while (i0 > 0 && LV.t[i0] - LV.t[i0 - 1] < 10000) i0--; if (LV.t[LV.t.length - 1] - LV.t[i0] > 40000) { const D = stueck(LV.t.slice(i0), LV.f.slice(i0), { B }, aus(LV.H)); A = zuege(D, true); LV.S = A.filter(x => x.seufzer).map(x => x.p); } }
+    LV.L = langsam(A, LV.H); }
+  function liveHinten(g, X, PA, L, pw, t0, t1, bg) { LV.L.forEach(s => { const e = t1 - s.b < 15000 ? t1 : s.b, a = Math.max(L, X(s.a)), b = Math.min(L + pw, X(e)); if (!(b > a)) return; g.save(); g.fillStyle = "rgba(255,226,130,.30)"; g.fillRect(a, PA.y, b - a, PA.h); g.restore(); lvLabel(g, "langsamer Atem" + (s.hilfe ? " (nach Atemhilfe)" : ""), a + 3, PA.y + PA.h - 6, "#ffe282", bg); }); }
+  function liveVorn(g, X, PA, L, pw, t0, t1, yBei) { LV.S.forEach(t => { if (t < t0 || t > t1) return; const x = X(t), y = Math.max(PA.y + 9, yBei(t) - 3); g.save(); g.fillStyle = "#ff6b6b"; g.beginPath(); g.moveTo(x - 5, y - 8); g.lineTo(x + 5, y - 8); g.lineTo(x, y); g.closePath(); g.fill(); g.restore(); }); }
+  return { G, rechne, stueck, zuege, langsam, sauber, gipfel, mitte, raster, SOS, seiten, zeichen, paket, live, liveHinten, liveVorn, LV, satzZuck, kand };
+})();
+/* ===== 4.5.4: Pulswelle des Sense am Fußpunkt, Sitz des Sense, unklare Herzschläge, EKG-Anlaufzeit =====
+   Alles steht neben den bisherigen Werten: Kein Schlag des Berichts wird geändert. Zeiten sind Epoch ms. Alle Grenzen stehen nur in G.
+   LICHT.sense(PP)       Pakete der Pulswelle → { fuss, steil, r, k, amp (je Welle), W: [[10-s-Beginn, Wellen, gute Wellen, klar in allen Kanälen, klar in mindestens einem]] }
+   LICHT.klammer(OXW)    Pakete der Klammer → dasselbe, Zeitmarke (Feld fuss) halbe Höhe des Anstiegs (Regel der Klammer unverändert)
+   LICHT.sitz(o)         o = { W, ort, F, A (Lage je 10 s: Map 10-s-Beginn → [x, y, z]), a, b } → { aus: [{ a, b }], unklar: [{ a, b, grund }] }
+   LICHT.schlaege(B, K, S)  unklare Schläge klären; B = [{ tt, rr, ok }], K und S aus klammer() und sense() → { L: [je unklarem Schlag], n, ... }
+   LICHT.anlauf(o)       EKG-Anlaufzeit → [{ a, b, grund, offen }] */
+const LICHT = (() => {
+  const { lb, med, bandpass } = KD.hilfe, FS = 100, DT = 1000 / FS;
+  const G = {
+    WELLE: { form: 0.86, kanal: 0.8, vor: 15, nach: 45 /* Werte zu 10 ms um den steilsten Anstieg */, tal: 30, abst: 300 /* ms */, schwelle: 0.4 },
+    KLAR: { win: 10000, min: 5, anteil: 0.6, streu: 0.25 },
+    SITZ: { dauer: 300000, lage: 3 /* Bauplan 5; an 19:01 Uhr am 23.12. meldete 5 falsch */, brust: 15 /* Grad */, zurueck: 15 /* Grad: deutliche Drehung beendet die Meldung */ },
+    SCHLAG: { doppel: 250, sicher: 50, weit: 300 /* ms */, lo: 0.6, hi: 1.4, lueckeMax: 60000 },
+    ANLAUF: { pause: 300000, gut: 0.9, folge: 3 /* Minuten */, max: 900000, min: 20 /* Schläge je Minute */ } };
+
+  /* ---- Wellen finden: steilster Anstieg, Fußpunkt aus der Tangente, Formvergleich mit der Umgebung ---- */
+  const wellen = (g0, ch, halb) => { const n = ch[0].length, C = ch.length, x = new Float64Array(n); for (const c of ch) for (let i = 0; i < n; i++) x[i] += c[i] / C;
+    const v = new Float64Array(n); for (let i = 1; i + 1 < n; i++) v[i] = (x[i + 1] - x[i - 1]) / 2;
+    /* Schwelle: Anteil des üblichen steilsten Anstiegs, aus den höchsten Anstiegen je Sekunde in 10 s ringsum */
+    const S = Math.ceil(n / FS), mx = new Float64Array(S); for (let i = 0; i < n; i++) { const s = (i / FS) | 0; if (v[i] > mx[s]) mx[s] = v[i]; }
+    const th = Float64Array.from({ length: S }, (_, s) => G.WELLE.schwelle * med(Array.from(mx.subarray(Math.max(0, s - 5), Math.min(S, s + 6)))));
+    let P = []; for (let i = 2; i + 2 < n; i++) if (v[i] > 0 && v[i] >= v[i - 1] && v[i] > v[i + 1] && v[i] >= th[(i / FS) | 0]) { const l = P.length ? P[P.length - 1] : -1e9; if ((i - l) * DT >= G.WELLE.abst) P.push(i); else if (v[i] > v[l]) P[P.length - 1] = i; }
+    const { vor, nach, tal } = G.WELLE; P = P.filter(m => m > Math.max(vor, tal) + 1 && m + nach + 1 < n);
+    const o = { fuss: [], steil: [], amp: [], r: [], k: [] }, L = vor + nach + 1;
+    const norm = (y, m) => { const w = new Float64Array(L); let s = 0, q = 0; for (let i = 0; i < L; i++) s += w[i] = y[m - vor + i]; s /= L; for (let i = 0; i < L; i++) { w[i] -= s; q += w[i] * w[i]; } q = Math.sqrt(q) || 1e-9; for (let i = 0; i < L; i++) w[i] /= q; return w; };
+    const dot = (a, b) => { let s = 0; for (let i = 0; i < L; i++) s += a[i] * b[i]; return s; };
+    const roh = P.map(m => x.subarray(m - vor, m - vor + L)); let T = null;
+    P.forEach((m, j) => { if (j % 30 === 0) { const w = roh.slice(Math.max(0, j - 30), j + 60), t = new Float64Array(L); for (let i = 0; i < L; i++) t[i] = med(w.map(q => q[i])); T = norm(t, vor); }
+      let f = m; for (let i = m; i >= m - tal; i--) if (x[i] < x[f]) f = i;
+      let p = m; while (p + 1 < n && x[p + 1] >= x[p] && p - m < 40) p++;
+      /* Scheitel der Steigung zwischen zwei Werten */
+      const a = v[m - 1], b = v[m], c = v[m + 1], d = a - 2 * b + c, s = Math.abs(d) > 1e-12 ? Math.max(-1, Math.min(1, 0.5 * (a - c) / d)) : 0;
+      let z = m - (x[m] - x[f]) / v[m];
+      if (halb) { const h = (x[f] + x[p]) / 2; z = NaN; for (let i = f; i < p; i++) if (x[i] <= h && x[i + 1] > h) { z = i + (h - x[i]) / (x[i + 1] - x[i]); break; } }
+      if (!Number.isFinite(z)) return;
+      let k = 1; if (C > 1) { const N = ch.map(y => norm(y, m)); for (let i = 0; i < C; i++) for (let j2 = i + 1; j2 < C; j2++) k = Math.min(k, dot(N[i], N[j2])); }
+      o.fuss.push(g0 + z * DT); o.steil.push(g0 + (m + s) * DT); o.amp.push(x[p] - x[f]); o.r.push(dot(norm(x, m), T)); o.k.push(k); });
+    return o; };
+  const gut = (o, i) => o.r[i] >= G.WELLE.form && o.k[i] >= G.WELLE.kanal;
+  /* 10-s-Fenster: klar, wenn genug gute Wellen in gleichmäßigem Abstand da sind */
+  const fenster = (o, von, bis) => { const W = [], w = G.KLAR.win; let i = 0; for (let t = Math.ceil(von / w) * w; t + w <= bis; t += w) { while (i < o.steil.length && o.steil[i] < t) i++; const Q = []; let n = 0, j = i; for (; j < o.steil.length && o.steil[j] < t + w; j++) { n++; if (gut(o, j)) Q.push(o.steil[j]); }
+      const D = []; for (let q = 1; q < Q.length; q++) D.push(Q[q] - Q[q - 1]); const m = D.length ? med(D) : NaN, eng = D.filter(d => Math.abs(d - m) <= G.KLAR.streu * m).length;
+      W.push([t, n, Q.length, Q.length >= G.KLAR.min && Q.length >= G.KLAR.anteil * n && eng >= 0.75 * D.length && m > 350 && m < 1700 ? 1 : 0]); } return W; };
+  const sammle = (Z, o) => { let l = Z.steil.length ? Z.steil[Z.steil.length - 1] : -Infinity; for (let i = 0; i < o.steil.length; i++) if (o.steil[i] > l + G.WELLE.abst * 0.8) { for (const q in o) if (q !== "W") Z[q].push(o[q][i]); l = o.steil[i]; } };
+  const leer = () => ({ fuss: [], steil: [], amp: [], r: [], k: [], W: [] });
+
+  /* ---- Sense ---- */
+  const laeufe = PP => { const Q = PP.filter(p => p && p.v && p.v.length && Number.isFinite(p.t) && Number.isFinite(p.us)).sort((p, q) => p.t - q.t), O = []; let a = 0;
+    for (let i = 1; i <= Q.length; i++) if (i === Q.length || Q[i].s !== Q[i - 1].s || (Q[i].ch || 4) !== (Q[i - 1].ch || 4) || Q[i].t - Q[i - 1].t > 5000 || Q[i].us < Q[i - 1].us) { if (i - a >= 5) O.push(Q.slice(a, i)); a = i; } return O; };
+  /* Uhr des Sense gegen die Uhr des Handys: je 5 min die früheste Ankunft (5 %), dazwischen gleichmäßig. So fällt der Gang der Uhr laufend heraus. */
+  const uhr = R => { const X = [], Y = [], w = 300000, t0 = R[0].t; let q = [], b = 0; const zu = () => { if (q.length > 50 || (!X.length && q.length)) { q.sort((x, y) => x - y); X.push(t0 + (b + 0.5) * w); Y.push(q[Math.floor(0.05 * q.length)]); } q = []; };
+    for (const p of R) { const k = Math.floor((p.t - t0) / w); if (k !== b) { zu(); b = k; } q.push(p.t - p.us / 1000); } zu();
+    if (X.length < 3) { const m = med(Y); return () => m; }
+    let mx = 0, my = 0; X.forEach((x, i) => { mx += x / X.length; my += Y[i] / X.length; }); let sa = 0, sb = 0; X.forEach((x, i) => { sa += (x - mx) * (Y[i] - my); sb += (x - mx) ** 2; }); const k = sb ? sa / sb : 0; const f = t => my + k * (t - mx); f.gang = -k * 3.6e6; return f; };
+  const block = (R, a, b, fn, per) => { /* Pakete a bis b auf gleichmäßige 100 Werte je s bringen, je Kanal filtern */
+    let N = 0; for (let i = a; i < b; i++) N += Math.floor(R[i].v.length / (R[i].ch || 4)); const ch = R[a].ch || 4, C = Math.min(3, ch - 1) || 1, e = new Float64Array(N); let j = 0;
+    const roh = Array.from({ length: C + 1 }, () => new Float64Array(N));
+    for (let i = a; i < b; i++) { const p = R[i], n = Math.floor(p.v.length / ch), u = p.us / 1000 + fn(p.t); for (let k = 0; k < n; k++, j++) { e[j] = u - (n - 1 - k) * per; for (let c = 0; c < C; c++) roh[c][j] = p.v[k * ch + c]; roh[C][j] = p.v[k * ch + ch - 1]; } }
+    const g0 = Math.ceil(e[0] / DT) * DT, n = Math.floor((e[N - 1] - g0) / DT); if (n < 5 * FS) return null;
+    const X = Array.from({ length: C }, () => new Float64Array(n)), dc = Array.from({ length: C }, () => []); let q = 0;
+    for (let i = 0; i < n; i++) { const t = g0 + i * DT; while (q + 2 < N && e[q + 1] < t) q++; const w = Math.max(0, Math.min(1, (t - e[q]) / Math.max(1e-6, e[q + 1] - e[q]))); for (let c = 0; c < C; c++) { X[c][i] = roh[c][q] + w * (roh[c][q + 1] - roh[c][q]); if (i % 50 === 0) dc[c].push(Math.abs(roh[c][q] - roh[C][q])); } }
+    return { g0, ende: g0 + n * DT, ch: X.map((x, c) => { const m = med(dc[c]) || 1, m0 = x[0]; for (let i = 0; i < n; i++) x[i] -= m0; const y = bandpass(x, NEU.SOS.zug, Math.min(300, n - 2)); return Float64Array.from(y, z => -z / m * 100); }) }; };
+  const rate = R => { const D = []; for (let i = 1; i < R.length && D.length < 4000; i++) { const n = Math.floor(R[i].v.length / (R[i].ch || 4)); if (n) D.push((R[i].us - R[i - 1].us) / 1000 / n); } const m = med(D); return m > 1 && m < 60 ? m : 1000 / (R[0].r || 176); };
+  const sense = PP => { const Z = leer(); Z.gang = [];
+    for (const R of laeufe(PP)) { const fn = uhr(R), per = rate(R); if (fn.gang !== undefined) Z.gang.push(fn.gang); const BL = 600000, RD = 15000;
+      for (let t = R[0].t; t < R[R.length - 1].t; t += BL) { let a = 0, b = R.length; { let lo = 0, hi = R.length; while (lo < hi) { const m = (lo + hi) >> 1; R[m].t < t - RD ? lo = m + 1 : hi = m; } a = lo; lo = a; hi = R.length; while (lo < hi) { const m = (lo + hi) >> 1; R[m].t < t + BL + RD ? lo = m + 1 : hi = m; } b = lo; }
+        if (b - a < 5) continue; const k = block(R, a, b, fn, per); if (!k) continue; const o = wellen(k.g0, k.ch, false), von = t === R[0].t ? k.g0 : t, bis = Math.min(k.ende, t + BL);
+        const i0 = lb(o.steil, von), i1 = lb(o.steil, bis), s = {}; for (const q in o) s[q] = o[q].slice(i0, i1); const E1 = k.ch.map(c => fenster(wellen(k.g0, [c], false), k.g0, k.ende)); const W = fenster(o, k.g0, k.ende).map((w, i) => [...w, w[3] || E1.some(e => e[i] && e[i][3]) ? 1 : 0]).filter(w => w[0] >= von - 5000 && w[0] < bis); for (const w of W) if (!Z.W.length || w[0] > Z.W[Z.W.length - 1][0]) Z.W.push(w); sammle(Z, s); } }
+    return Z; };
+  /* ---- Klammer: Zeit der Werte wie bisher (oxwExpand) ---- */
+  const klammer = OXW => { const Z = leer(), E = oxwExpand(OXW), N = E.t.length; let a = 0;
+    for (let i = 1; i <= N; i++) { if (i < N && E.seg[i] === E.seg[a] && E.t[i] - E.t[a] < 615000) continue; let e = i; const g0 = Math.ceil(E.t[a] / DT) * DT, n = Math.floor((E.t[e - 1] - g0) / DT);
+      if (n >= 30 * FS) { const x = new Float64Array(n); let q = a; for (let k = 0; k < n; k++) { const t = g0 + k * DT; while (q + 2 < e && E.t[q + 1] < t) q++; const w = Math.max(0, Math.min(1, (t - E.t[q]) / Math.max(1e-6, E.t[q + 1] - E.t[q]))); x[k] = E.v[q] + w * (E.v[q + 1] - E.v[q]) - E.v[a]; }
+        sammle(Z, wellen(g0, [bandpass(x, NEU.SOS.zug, 300)], true)); }
+      if (i < N && E.seg[i] === E.seg[a]) { let z = i; while (E.t[z] > E.t[i] - 15000) z--; a = z; i = Math.max(i, z + 1); } else a = i; }
+    return Z; };
+  /* Schläfe, Handgelenk oder andere Stellen: Für den Sitz genügt ein einzelner Lichtkanal mit klarer Welle */
+  /* ---- Lage je 10 s aus den Paketen der Beschleunigung (nur die Richtung zählt) ---- */
+  const lage = P => { const M = new Map(); for (const p of P || []) { if (!p.v || !Number.isFinite(p.t)) continue; const k = Math.floor(p.t / 10000) * 10000, q = M.get(k) || [0, 0, 0, 0], n = Math.floor(p.v.length / 3); for (let i = 0; i < n; i++) { q[0] += p.v[3 * i]; q[1] += p.v[3 * i + 1]; q[2] += p.v[3 * i + 2]; } q[3] += n; M.set(k, q); }
+    const O = new Map(); for (const [k, q] of M) { const l = Math.hypot(q[0], q[1], q[2]); if (q[3] >= 50 && l > 0) O.set(k, [q[0] / l, q[1] / l, q[2] / l]); } return O; };
+  const winkel = (a, b) => Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))) * 180 / Math.PI;
+  const drehung = L => { let m = 0; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const w = winkel(L[i], L[j]); if (w > m) m = w; } return m; };
+  /* ---- Sitz: Zustand der letzten 5 min; Schritt für Schritt im Bericht, einzeln in der Liveansicht ---- */
+  const sitzJetzt = (t, W, F, A) => { const w = G.KLAR.win, n = G.SITZ.dauer / w, S = [], B = []; let nw = 0, klar = 0; for (let i = 0; i < n; i++) { const k = t - (i + 1) * w, q = W.get(k), f = F.get(k), a = A.get(k); if (q !== undefined) { nw++; klar += q; } if (f) S.push(f); if (a) B.push(a); }
+    if (S.length < 0.9 * n) return { art: "" }; /* Sense liefert nicht: bisherige Anzeige */ if (klar) return { art: "sitzt" };
+    const ds = drehung(S); if (ds > G.SITZ.lage) return { art: nw < 0.9 * n ? "" : "bewegt" }; if (nw < 0.9 * n) return nw ? { art: "" } : { art: "unklar", grund: "keine Pulswelle aufgezeichnet" };
+    if (B.length < 0.5 * n) return { art: "unklar", grund: "Lage der Brust fehlt" }; const db = drehung(B); if (db < G.SITZ.brust) return { art: "unklar", grund: "Brust kaum gedreht" };
+    const m = [0, 1, 2].map(c => S.reduce((s, x) => s + x[c], 0)), l = Math.hypot(...m); return { art: "aus", ref: m.map(x => x / l), sense: ds, brust: db }; };
+  const sitz = o => { const w = G.KLAR.win, W = new Map((o.W || []).map(q => [q[0], q[4] === undefined ? q[3] : q[4]])), R = { aus: [], unklar: [] }; let m = null, u = null; const uZu = () => { if (u) R.unklar.push(u); u = null; };
+    const K = [...o.F.keys()]; if (!K.length) return R; let a = K[0], b = K[0]; for (const k of K) { if (k < a) a = k; if (k > b) b = k; }
+    for (let t = a + G.SITZ.dauer; t <= b + w; t += w) {
+      if (m) { const k = t - w, f = o.F.get(k); if (W.get(k)) { m.ende = "Pulswelle wieder klar"; } else if (f && winkel(f, m.ref) > G.SITZ.zurueck) { m.ende = "Sense gedreht"; } else if (!f && !o.F.get(k - w) && !o.F.get(k - 2 * w)) { m.ende = "Sense liefert nicht mehr"; }
+        if (m.ende) { m.b = k; R.aus.push(m); m = null; } else { m.b = t; continue; } }
+      const s = sitzJetzt(t, W, o.F, o.A); if (s.art === "aus") { uZu(); const l = R.aus.length ? R.aus[R.aus.length - 1].b : -Infinity; m = { a: Math.max(l, t - G.SITZ.dauer), b: t, ab: t, ref: s.ref, sense: s.sense, brust: s.brust }; }
+      else if (s.art === "unklar") { if (u && u.grund === s.grund && t - G.SITZ.dauer <= u.b) u.b = t; else { uZu(); u = { a: t - G.SITZ.dauer, b: t, grund: s.grund }; } } }
+    if (m) R.aus.push(m); uZu(); return R; };
+
+  /* ---- Unklare Herzschläge ---- */
+  const gangKurve = (t, e) => { /* Laufzeit der Welle je 30 s: häufigster Abstand zu sicheren Schlägen, dann Median ringsum */
+    const X = [], Y = []; if (t.length < 15 || e.length < 15) return null;
+    for (let x = t[0]; x <= t[t.length - 1]; x += 30000) { const a = lb(t, x - 30000), z = lb(t, x + 60000), c = lb(e, x - 31000), d = lb(e, x + 60500); if (z - a < 15 || d - c < 15) continue;
+      const D = [], h = new Float64Array(120); for (let i = a; i < z; i++) for (let j = lb(e, t[i] - 1000); j < d && e[j] < t[i] + 200; j++) { if (j < c) continue; const q = t[i] - e[j]; D.push(q); h[Math.min(119, Math.floor((q + 200) / 10))]++; }
+      let k = 0, best = -1; for (let i = 0; i < 120; i++) { let s = 0; for (let j = Math.max(0, i - 2); j <= Math.min(119, i + 2); j++) s += h[j]; if (s > best) { best = s; k = i; } } const m = -195 + 10 * k, q = D.filter(v => Math.abs(v - m) < 60); if (q.length >= 0.4 * Math.min(z - a, d - c)) { X.push(x + 15000); Y.push(med(q)); } }
+    if (!X.length) return null; return u => { const j = lb(X, u), l = Math.max(0, j - 1), r = Math.min(X.length - 1, j); if (Math.min(Math.abs(X[l] - u), Math.abs(X[r] - u)) > 120000) return NaN; if (l === r || X[r] === X[l]) return Y[l]; const w = Math.max(0, Math.min(1, (u - X[l]) / (X[r] - X[l]))); return Y[l] + w * (Y[r] - Y[l]); }; };
+  const schlaege = (B0, KL, SE) => { const B = B0.filter(b => Number.isFinite(b.tt)).slice().sort((p, q) => p.tt - q.tt), n = B.length, S = G.SCHLAG, R = { L: [], E: [], F: [], n: {} }; const ci = []; B.forEach((b, i) => { if (b.ok) ci.push(i); }); if (ci.length < 50) return null; /* ohne geprüftes EKG gibt es nichts zu klären */
+    const ce = ci.map(i => B[i].tt), sauber = ci.map((i, k) => k > 0 && i === ci[k - 1] + 1 && Math.abs(ce[k] - ce[k - 1] - B[i].rr) <= 20 && ce[k] - ce[k - 1] > 300 && ce[k] - ce[k - 1] < 2000), HW = 50;
+    const MED = new Float64Array(ci.length).fill(NaN); { const x = new Float64Array(ci.length + HW).fill(NaN); sauber.forEach((s, k) => { if (s) x[k] = ce[k] - ce[k - 1]; }); const g = KD.hilfe.gleit(x, 2 * HW + 1, 15, (b, m) => KD.hilfe.qS(b, 0.5, m)); for (let k = 0; k < ci.length; k++) MED[k] = g[k + HW]; }
+    const Q = []; for (const [name, o, z] of [["Klammer", KL, "fuss"], ["Sense", SE, "fuss"]]) { if (!o || o.fuss.length < 15) continue; const f = gangKurve(o[z], ce); if (!f) continue; const alle = [], gute = []; o[z].forEach((t, i) => { const l = f(t - 300); if (!Number.isFinite(l)) return; alle.push(t - l); if (gut(o, i)) gute.push(t - l); }); alle.sort((p, q) => p - q); gute.sort((p, q) => p - q); Q.push({ name, alle, gute }); }
+    const lief = (q, a, z) => lb(q.alle, z + 3000) - lb(q.alle, a - 3000) >= 3;
+    const fuelle = (q, A, Z, m) => { const i = lb(q.gute, A - 80), j = lb(q.gute, Z + 80); let P = q.gute.slice(i, j); if (!P.length) return null; const nah = x => { let b = null; for (const p of P) if (Math.abs(p - x) < 80 && (b === null || Math.abs(p - x) < Math.abs(b))) b = p - x; return b; };
+      let ra = nah(A), rz = nah(Z); if (ra === null && rz === null) ra = rz = 0; else if (ra === null) ra = rz; else if (rz === null) rz = ra; P = P.map(p => p - 0.5 * (ra + (rz - ra) * Math.max(0, Math.min(1, (p - A) / Math.max(1, Z - A))))).filter(p => p > A + 0.35 * m && p < Z - 0.35 * m); if (!P.length) return null;
+      const iv = [A, ...P, Z]; for (let k = 1; k < iv.length; k++) { const d = iv[k] - iv[k - 1]; if (!(d > S.lo * m && d < S.hi * m)) return null; } return lb(q.alle, Z - 0.35 * m) - lb(q.alle, A + 0.35 * m) === P.length ? P : null; };
+    const raus = (b, erg, q, tl) => R.L.push({ t: b.tt, rr: b.rr, erg, q: q || "", tl: tl === undefined ? null : tl });
+    for (let i = 0; i < ci[0]; i++) if (B[i].ekgDa !== false) raus(B[i], "unklar");
+    for (let g = 0; g < ci.length; g++) { const hat = g + 1 < ci.length, U0 = B.slice(ci[g] + 1, hat ? ci[g + 1] : n); if (!U0.length || U0.some(b => b.ekgDa === false)) continue; /* lief kein EKG, gilt der Schlag des Gurts wie bisher */ const A = ce[g], Z = hat ? ce[g + 1] : Infinity, dop = b => Math.abs(b.tt - A) < S.doppel || Math.abs(Z - b.tt) < S.doppel, U = U0.filter(b => !dop(b)); U0.filter(dop).forEach(b => raus(b, "doppelt")); if (!U.length) { if (!hat || Z - A < 1.5 * (MED[g] || 1000)) continue; }
+      const m = Number.isFinite(MED[g]) ? MED[g] : hat ? MED[g + 1] : NaN, sp = Z - A, D = Q.filter(q => hat && lief(q, A, Z)), licht = D.length > 0; if (!hat || !Number.isFinite(m) || sp >= S.lueckeMax || sp < 1.5 * m) { U.forEach(b => { raus(b, "unklar"); R.L[R.L.length - 1].licht = licht; }); continue; }
+      let P = null, qn = ""; for (const q of D) { P = fuelle(q, A, Z, m); if (P) { qn = q.name; break; } } if (!P) { U.forEach(b => { raus(b, "unklar"); R.L[R.L.length - 1].licht = licht; }); continue; }
+      /* geht die Kette der Abstände des Gurts auf, sagt sie, wie viele Schläge er gezählt hat */
+      let zahl = null; for (const V of [U0, U]) { const s = V.reduce((x, b) => x + b.rr, 0) + B[ci[g + 1]].rr; if (Math.abs(s - sp) <= 10) { zahl = V.length; break; } } if (zahl !== null && zahl > P.length) { U.forEach(b => raus(b, "mehr Schläge am Gurt", qn)); R.F.push({ a: A, b: Z, gurt: zahl, licht: P.length }); continue; }
+      const paar = []; U.forEach((b, i) => P.forEach((p, j) => { const d = Math.abs(b.tt - p); if (d <= S.weit) paar.push([d, i, j]); })); paar.sort((x, y) => x[0] - y[0]); const ui = new Map(), pj = new Set(); for (const [d, i, j] of paar) if (!ui.has(i) && !pj.has(j)) { ui.set(i, [d, j]); pj.add(j); }
+      U.forEach((b, i) => { const x = ui.get(i); if (!x) raus(b, "verworfen", qn); else raus(b, x[0] <= S.sicher ? "bestätigt" : "korrigiert", qn, P[x[1]]); }); P.forEach((p, j) => { if (!pj.has(j)) R.E.push({ t: p, q: qn }); }); (R.voll = R.voll || []).push({ a: A, b: Z, P }); }
+    R.L.sort((p, q) => p.t - q.t); R.L.forEach(x => { R.n[x.erg] = (R.n[x.erg] || 0) + 1; }); R.n.ergaenzt = R.E.length; R.n.mitLicht = R.L.filter(x => x.licht || x.q).length;
+    /* RMSSD je 5 min: wie bisher (unklare weglassen) und mit den Schlägen aus dem Licht daneben */
+    const V = new Map((R.voll || []).map(v => [v.a, v])), W = new Map(); const nimm = (k, a, b, c, mit) => { const w = W.get(k) || { o: [], m: [], l: 0 }; W.set(k, w); (mit ? w.m : w.o).push([a, b, c]); };
+    { let L = [], lt = null; const folge = (T, mit) => { for (let i = 2; i < T.length; i++) { const a = T[i - 1] - T[i - 2], b = T[i] - T[i - 1]; if (a > 300 && a < 2000 && b > 300 && b < 2000) nimm(Math.floor(T[i] / 300000) * 300000, a, b, T[i], mit); } };
+      let o = [ce[0]], l = [ce[0]]; for (let g = 1; g < ce.length; g++) { const eng = ci[g] === ci[g - 1] + 1, v = V.get(ce[g - 1]); if (eng) { o.push(ce[g]); l.push(ce[g]); } else { folge(o, false); o = [ce[g]]; if (v) { l.push(...v.P, ce[g]); } else { folge(l, true); l = [ce[g]]; } } } folge(o, false); folge(l, true); }
+    const rm = X => { if (X.length < 60) return NaN; const m = med(X.map(x => x[1])), Y = X.filter(x => x[0] > 0.5 * m && x[0] < 1.76 * m && x[1] > 0.5 * m && x[1] < 1.76 * m); return Y.length < 60 ? NaN : Math.sqrt(Y.reduce((s, x) => s + (x[1] - x[0]) ** 2, 0) / Y.length); };
+    R.W = [...W].sort((p, q) => p[0] - q[0]).map(([t, w]) => ({ t, ohne: rm(w.o), mit: rm(w.m), nOhne: w.o.length, nMit: w.m.length })); delete R.voll; return R; };
+
+  /* ---- EKG-Anlaufzeit: ab dem Verbinden, nach Unterbrechung oder Verlust des Hautkontakts, bis das EKG drei Minuten in Folge gut ist ---- */
+  const anlauf = o => { const B = o.B.filter(b => b.ekgDa !== false && Number.isFinite(b.tt)), A = G.ANLAUF, S = [], T = B.map(b => b.tt); if (!T.length) return null; /* kein EKG in der Aufnahme */
+    for (const p of o.L) { if (p.typ !== "Gurt" || !(p.start >= o.T0 - 1000)) continue; const nm = String(p.name || ""); if (/^Aufzeichnung gestartet/.test(nm)) S.push({ t: p.start, grund: "H10 verbunden" }); else if (/^Hautkontakt wieder da/.test(nm)) S.push({ t: p.start, grund: "Hautkontakt wieder da" }); }
+    for (let i = 1; i < T.length; i++) if (T[i] - T[i - 1] >= A.pause) S.push({ t: T[i], grund: "nach Unterbrechung" }); S.sort((p, q) => p.t - q.t); const O = [];
+    for (const s of S) { const i0 = lb(T, s.t - 1000); if (i0 >= T.length || T[i0] - s.t > A.pause) continue; const a = Math.min(s.t, T[i0]) , t0 = T[i0]; if (O.length && t0 < O[O.length - 1].b) continue; let folge = 0, e = null;
+      for (let k = 0; k < A.max / 60000 + A.folge; k++) { const x = lb(T, t0 + k * 60000), y = lb(T, t0 + (k + 1) * 60000); let g = 0; for (let j = x; j < y; j++) if (B[j].ok) g++; if (y - x >= A.min && g >= A.gut * (y - x)) { if (++folge === A.folge) { e = t0 + (k + 1 - A.folge) * 60000; break; } } else folge = 0; if (T[T.length - 1] < t0 + (k + 1) * 60000) break; }
+      const offen = e === null || e > t0 + A.max; if (offen) e = Math.min(t0 + A.max, T[T.length - 1]); if (e > t0) O.push({ a: Math.max(o.T0, a), b: e, grund: s.grund, offen }); }
+    return O; };
+
+  /* ---- Ausgabe ---- */
+  const nz = (v, d) => Number.isFinite(v) ? v.toFixed(d || 0).replace(".", ",") : "", U = t => stamp(new Date(t)).slice(0, 5), hz = t => stamp(new Date(t)).slice(0, 8);
+  const saetze = X => { const o = []; if (!X) return o;
+    if (X.anlauf) o.push(["EKG-Anlaufzeit: " + (X.anlauf.length ? X.anlauf.map(s => `${U(s.a)} bis ${U(s.b)} Uhr (${s.grund}${s.offen ? ", danach noch nicht durchgehend gut" : ""})`).join(", ") + ". Die Werte bleiben erhalten." : "keine.")]);
+    if (X.sitz) { if (X.sitz.aus.length) o.push(["Sense vermutlich nicht getragen: " + X.sitz.aus.map(s => `${U(s.a)} bis ${U(s.b)} Uhr`).join(", ") + ". In dieser Zeit zählen weder Zuckungen nach der Regel der Schlafmedizin noch die Pulswelle."]); const m = X.sitz.unklar.reduce((s, q) => s + q.b - q.a, 0) / 60000; if (m >= 5) o.push([`Sitz des Sense unklar: zusammen ${nz(m)} min. Das heißt nicht, dass er nicht getragen wurde.`, 7.5]); }
+    if (X.puls) { const n = X.puls.n, g = k => n[k] || 0, ges = X.puls.L.length; o.push([ges ? `Unklare Herzschläge: ${ges}. Doppelt ${g("doppelt")}, durch das Licht bestätigt ${g("bestätigt")}, korrigiert ${g("korrigiert")}, verworfen ${g("verworfen")}, weiter unklar ${g("unklar") + g("mehr Schläge am Gurt")}. Fehlende Schläge aus dem Licht: ${g("ergaenzt")}.` : "Unklare Herzschläge: keine."]);
+      if (X.puls.F.length) o.push([`An ${X.puls.F.length} ${X.puls.F.length === 1 ? "Stelle" : "Stellen"} zählt der Gurt mehr Schläge als das Licht. Dort wird nichts korrigiert.`]); if (ges) o.push(["Puls, QNR und RMSSD im Bericht rechnen weiter ohne diese Schläge. Der Vergleich steht in RMSSD_mit_Licht.csv.", 7.5]); }
+    return o; };
+  function paket(X, out, P) { const enc = new TextEncoder(), dec = new TextDecoder(), neu = [], datei = (n, k, Z) => { if (Z.length) neu.push({ name: P + n, data: enc.encode("\ufeff" + [k, ...Z.map(z => z.join(";"))].join("\n")) }); }, dS = e => dstamp(new Date(e));
+    if (X.puls) { datei("Schlaege_Licht.csv", "Datum;Zeit;Epoch_ms;RR_ms;Ergebnis;Quelle;Epoch_aus_dem_Licht_ms;Versatz_ms", X.puls.L.filter(x => x.erg !== "unklar").map(x => [x.t, [dS(x.t), stamp(new Date(x.t)), Math.round(x.t), Math.round(x.rr), x.erg, x.q ? "aus dem Licht (" + x.q + ")" : "", x.tl === null ? "" : Math.round(x.tl), x.tl === null ? "" : Math.round(x.tl - x.t)]]).concat(X.puls.E.map(x => [x.t, [dS(x.t), stamp(new Date(x.t)), "", "", "fehlender Schlag", "aus dem Licht (" + x.q + ")", Math.round(x.t), ""]])).sort((p, q) => p[0] - q[0]).map(x => x[1]));
+      datei("RMSSD_mit_Licht.csv", "Datum;Beginn;Epoch_ms;RMSSD_ohne_unklare_ms;RMSSD_mit_Licht_ms;Paare_ohne;Paare_mit_Licht", X.puls.W.map(w => [dS(w.t), hz(w.t), w.t, nz(w.ohne, 1), nz(w.mit, 1), w.nOhne, w.nMit])); }
+    if (X.sitz) datei("Sense_Sitz.csv", "Datum;Beginn;Ende;Epoch_Beginn_ms;Epoch_Ende_ms;Sitz;Grund", X.sitz.aus.map(s => [s.a, s.b, "vermutlich nicht getragen", s.ende || "bis zum Ende"]).concat(X.sitz.unklar.map(s => [s.a, s.b, "unklar", s.grund])).sort((p, q) => p[0] - q[0]).map(s => [dS(s[0]), hz(s[0]), hz(s[1]), ...s]));
+    if (X.wellen) datei("Sense_Schlaege.csv", "Epoch_ms;Form_r;Kanaele_r;gut", X.wellen.fuss.map((t, i) => [Math.round(t * 10) / 10, nz(X.wellen.r[i], 2), nz(X.wellen.k[i], 2), gut(X.wellen, i) ? 1 : 0].map(v => typeof v === "number" ? String(v).replace(".", ",") : v)));
+    const pj = out.findIndex(f => f.name === P + "Paket.json"); if (pj >= 0) { const pk = JSON.parse(dec.decode(out[pj].data)); pk.dateien = (pk.dateien || []).concat(neu.map(f => f.name)); pk.licht = { fassung: 1, unklare_schlaege: X.puls ? X.puls.n : null, mehr_schlaege_am_gurt: X.puls ? X.puls.F.length : null, sense_wellen: X.wellen ? X.wellen.fuss.length : 0, sense_wellen_gut: X.wellen ? X.wellen.fuss.filter((t, i) => gut(X.wellen, i)).length : 0, sense_uhr_ms_je_h: X.wellen ? X.wellen.gang.map(g => Math.round(g * 10) / 10) : [],
+        anlauf: (X.anlauf || []).map(s => ({ a: Math.round(s.a), b: Math.round(s.b), grund: s.grund })), sitz: X.sitz ? { nicht_getragen: X.sitz.aus.map(s => [Math.round(s.a), Math.round(s.b)]), unklar_min: Math.round(X.sitz.unklar.reduce((q, s) => q + s.b - s.a, 0) / 60000) } : null, grenzen: G, hinweis: "Zeitmarke des Sense: Fußpunkt der Pulswelle, Klammer: halbe Höhe. Schläge aus dem Licht stehen nur hier, der Bericht rechnet mit den Schlägen des Gurts." }; out[pj] = { name: out[pj].name, data: enc.encode(JSON.stringify(pk, null, 1)) }; }
+    neu.forEach(f => out.push(f)); }
+  /* Wellen aus Zeiten ohne Sitz am Körper weglassen */
+  const ohne = (o, Z) => { if (!o || !Z || !Z.length) return o; const J = []; o.fuss.forEach((t, i) => { if (!Z.some(z => t >= z.a && t <= z.b)) J.push(i); }); const n = { W: o.W, gang: o.gang }; for (const k of ["fuss", "steil", "amp", "r", "k"]) n[k] = J.map(i => o[k][i]); return n; };
+  return { G, ohne, sense, klammer, wellen, fenster, gut, laeufe, uhr, rate, block, lage, sitzJetzt, sitz, winkel, schlaege, anlauf, saetze, paket };
+})();
+/* ===== 4.5.4: Trage-Erkennung in der Liveansicht. Alle 10 s dieselbe Regel wie im Bericht (LICHT.sitzJetzt). Kein Ton. ===== */
+const SITZ = { stand: "", grund: "", seit: 0, ref: null, P: [], S: [], W: new Map(), F: new Map(), A: new Map(), bin: 0, log: {}, fehler: false,
+  licht(p) { this.P.push(p); while (this.P.length && p.t - this.P[0].t > 60000) this.P.shift(); },
+  lage(p) { this.S.push(p); while (this.S.length && p.t - this.S[0].t > 60000) this.S.shift(); },
+  leeren() { this.stand = ""; this.grund = ""; this.ref = null; this.P = []; this.S = []; this.W.clear(); this.F.clear(); this.A.clear(); this.bin = 0; },
+  zeile(name) { addEntry({ typ: "Sense", name, start: Date.now(), session: vRec }); },
+  schritt(now) { const w = LICHT.G.KLAR.win, k = Math.floor((now - 6000) / w) * w - w; if (k <= this.bin) return; this.bin = k; /* 6 s Abstand, damit das Filter am Ende nicht stört */
+    for (const M of [this.W, this.F, this.A]) for (const t of M.keys()) if (t < k - LICHT.G.SITZ.dauer - w) M.delete(t);
+    const im = P => P.filter(p => p.t >= k && p.t < k + w), f = LICHT.lage(im(this.S)).get(k); if (f) this.F.set(k, f);
+    { const a = lvLo(memAcc.t, k), b = lvLo(memAcc.t, k + w), v = []; for (let i = a; i < b; i++) v.push(memAcc.x[i], memAcc.y[i], memAcc.z[i]); const q = v.length ? LICHT.lage([{ t: k, v }]).get(k) : null; if (q) this.A.set(k, q); }
+    if (im(this.P).length) for (const q of LICHT.sense(this.P).W) if (q[0] >= k - 2 * w && q[0] <= k) this.W.set(q[0], q[4]);
+    if (this.stand === "aus") { const ende = this.W.get(k) ? "Pulswelle wieder klar" : f && LICHT.winkel(f, this.ref) > LICHT.G.SITZ.zurueck ? "Sense gedreht" : !f && !this.F.get(k - w) && !this.F.get(k - 2 * w) ? "Sense liefert nicht mehr" : "";
+      if (!ende) return; this.stand = ""; this.grund = ""; this.ref = null; this.zeile(`Meldung „vermutlich nicht getragen“ beendet: ${ende}`); for (const t of [...this.F.keys()]) if (t < k) this.F.delete(t); /* die 5 Minuten beginnen neu */ return; }
+    const s = LICHT.sitzJetzt(k + w, this.W, this.F, this.A); this.stand = s.art; this.grund = s.grund || "";
+    if (s.art === "aus") { this.ref = s.ref; this.seit = k + w - LICHT.G.SITZ.dauer; this.zeile(`vermutlich nicht getragen, seit ${stamp(new Date(this.seit)).slice(0, 5)} Uhr: keine klare Pulswelle, Sense liegt still (${Math.round(s.sense)}°), Brust hat sich gedreht (${Math.round(s.brust)}°)`); }
+    else if (s.art === "unklar") { const l = this.log[s.grund] || 0, einmal = /aufgezeichnet/.test(s.grund); if (!l || (!einmal && now - l > 1800000)) { this.log[s.grund] = now; this.zeile(`Sitz unklar: ${s.grund}`); } } },
+  text() { return this.stand === "aus" ? ` · vermutlich nicht getragen: seit ${stamp(new Date(this.seit)).slice(0, 5)} Uhr keine klare Pulswelle und keine Bewegung, die Brust hat sich gedreht` : ""; } };
+setInterval(() => { try { if (vWanted) SITZ.schritt(Date.now()); else if (SITZ.bin) { SITZ.leeren(); SITZ.log = {}; } } catch (e) { if (!SITZ.fehler) { SITZ.fehler = true; addEntry({ typ: "Fehler", name: "Trage-Erkennung: " + ((e && e.message) || e), start: Date.now() }); } } }, 2000);
+{ let t = 0, f = false; setInterval(() => { try { const n = Date.now(); if (!anyActive() || n - t < (document.visibilityState === "visible" ? 4500 : 20000)) return; t = n; NEU.live(n); } catch (e) { if (!f) { f = true; addEntry({ typ: "Fehler", name: "Langsamer Atem und Seufzer live: " + ((e && e.message) || e), start: Date.now() }); } } }, 1000); }
 /* ===== 4.5.1: Herzrhythmus und Güte des EKG =====
    Gerechnet wird beim Bericht aus dem gespeicherten EKG, nie während der laufenden Aufzeichnung. Rechenschritte und Modell für Flimmern und Flattern stehen unverändert
    (Paket Fassung 3) in den Abschnitten flimmjs und flimmmodell am Ende der Datei. Alle Zeiten sind Epoch ms, das EKG ist ungefiltert in µV.
@@ -5462,6 +5918,10 @@ async function buildZip(opts) {
       const D = { lauf: LF, L, BT, AC, EC, SY, AT, TP, FT: nacht ? FT0 : FT0.filter(c => (c.w || "Fuß") === "Fuß") /* 4.4.0 (Todo 132): nachts zählt die Bewegung des Sense auch am Arm oder Handgelenk (52 Hz neben der Pulswelle) */, FA: FT0, GY, RU, BA, offs, nacht, belt, rbF: RB.length ? rbFlat(RB) : null, OX: OX || [], OXW: OXW || [] };
       /* 4.5.0 (B3): Fensterwerte der Pulswelle vor dem Freigeben der Pakete */
       if (mitKand && PP && PP.length) try { vsStep("Pulswelle in Fenstern", LF); ppgW = KD.ppgFenster(PP.slice().sort((p, q) => p.t - q.t)); laufOk(LF); } catch (e) { if (e && e.laufAb) throw e; addEntry({ typ: "Fehler", name: "Kandidaten, Sense wandert: " + (e.message || e), start: Date.now() }); }
+      /* 4.5.4: Schläge am Fußpunkt der Pulswelle und Sitz des Sense. Ein Fehler ergibt eine Zeile im Protokoll */
+      D.licht = {}; if (FT0.length || PP.length) try { vsStep("Sitz des Sense", LF); const PS = PP.slice().sort((p, q) => p.t - q.t); if (PS.length) D.licht.wellen = LICHT.sense(PS); laufOk(LF);
+        if (FT0.length) { const z = D.licht.sitzAlles = LICHT.sitz({ W: D.licht.wellen ? D.licht.wellen.W : [], F: LICHT.lage(FT0), A: LICHT.lage(AC) }); D.licht.sitz = z.aus; z.aus.forEach(q => addEntry({ typ: "Daten", name: `Sense vermutlich nicht getragen, ${stamp(new Date(q.a)).slice(0, 5)} bis ${stamp(new Date(q.b)).slice(0, 5)} Uhr (${q.ende || "bis zum Ende"})`, start: Date.now() })); } laufOk(LF); }
+      catch (e) { if (e && e.laufAb) throw e; addEntry({ typ: "Fehler", name: "Sitz des Sense: " + ((e && e.message) || e), start: Date.now() }); }
       RM = null; ALL = null; W = null; AC = null; FT0 = null; GY = null; PP = null; EC = null;
       sp = await buildSpar(D, id); }
     if (sp && sp.raw && belt) sp.raw.belt = belt;
@@ -5535,6 +5995,11 @@ async function buildZip(opts) {
   /* 4.5.3: Aktivitätsmaß im Paket. Ein Fehler ergibt eine Zeile im Protokoll */
   if (sp && sp.raw && sp.raw.aktiv) try { vsStep("Aktivität", LF); AKT.paket(sp.raw.aktiv, out, P); addEntry({ typ: "Daten", name: `${AKT.zeile(sp.raw.aktiv)}. ${sp.raw.aktiv.P.length} Pulsspitzen`, start: Date.now() }); }
     catch (e) { if (e && e.laufAb) throw e; addEntry({ typ: "Fehler", name: "Aktivitätsmaß im Paket: " + ((e && e.message) || e), start: Date.now() }); }
+  /* 4.5.4 */
+  if (sp && sp.raw && sp.raw.neu) try { vsStep("Atem und Schlaf", LF); NEU.paket(sp.raw.neu, out, P); }
+  catch (e) { if (e && e.laufAb) throw e; addEntry({ typ: "Fehler", name: "Atem und Schlaf, Dateien: " + ((e && e.message) || e), start: Date.now() }); }
+  if (sp && sp.raw && sp.raw.licht) try { const q = sp.raw.licht; LICHT.paket({ anlauf: q.anlauf, sitz: q.sitzAlles, puls: q.puls, wellen: opts.noRaw ? null : q.wellen }, out, P); }
+  catch (e) { if (e && e.laufAb) throw e; addEntry({ typ: "Fehler", name: "Unklare Herzschläge, Dateien: " + ((e && e.message) || e), start: Date.now() }); }
   try { HZ.frei(); } catch (e) {}
   ppgW = null; o2L = null; JoZ = null; kernObj = null;
   $("savestatus").textContent = "Packe ZIP …"; vsStep("Packen", LF);
@@ -5866,7 +6331,7 @@ async function vsDiagnose() {
 $("diagbtn").addEventListener("click", vsDiagnose);
 
 /* ===== 2.9: Leiste unten festhalten (Ecosia blendet die Adressleiste unten ein) ===== */
-const VS_VERSION = "4.5.3";
+const VS_VERSION = "4.5.4";
 function barPin() { try { const b = $("vsbar"), vv = window.visualViewport; if (!b || !vv) return;
   const off = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); const tr = off > 0 ? `translateY(${-off}px)` : "";
   if (b.style.transform !== tr) b.style.transform = tr; } catch (e) {} }
@@ -5995,11 +6460,13 @@ async function oxLost() { if (!oxWanted || oxReconn) return; oxReconn = true; co
   oxReconn = false; }
 async function oxConnect() {
   if (!navigator.bluetooth) { oxStatus("Bluetooth ist in diesem Browser nicht verfügbar."); return; }
-  try { const d = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "PC-60" }, { namePrefix: "PC60" }, { namePrefix: "OxySmart" }] /* 2.9.6: nur nach Namen, sonst bot das Fenster auch die Bangle an */, optionalServices: [OX_SVC, "battery_service"] });
+  let w = null;
+  try { w = await gerNehmen("oxy", "Oxymeter", { alt: oxDev, vors: "PC-60", frage: () => navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "PC-60" }, { namePrefix: "PC60" }, { namePrefix: "OxySmart" }] /* 2.9.6: nur nach Namen, sonst bot das Fenster auch die Bangle an */, optionalServices: [OX_SVC, "battery_service"] }) }); const d = w.dev;
     oxGen++; oxReconn = false; /* 3.0.0: ein laufendes Neuverbinden beenden */
-    if (oxDev !== d) d.addEventListener("gattserverdisconnected", oxLost); oxDev = d; oxStatus("Verbinde …"); await oxAttach(); oxWanted = true; keepAwake();
+    if (oxDev !== d) d.addEventListener("gattserverdisconnected", oxLost); oxDev = d; oxStatus("Verbinde …"); await gerFrist(w, oxAttach()); gerGut(w); oxWanted = true; keepAwake();
     addEntry({ typ: "Oxymeter", name: "Verbunden: " + (d.name || "PC-60FW"), start: Date.now() }); addEntry({ typ: "Oxymeter", name: "Verbindung von Hand hergestellt", start: Date.now() + 1 }); oxStatus("Verbunden mit " + (d.name || "PC-60FW") + ". Warte auf Werte …"); $("oxstop").disabled = false;
-  } catch (e) { oxStatus("Nicht verbunden: " + (e.message || e)); addEntry({ typ: "Fehler", name: "Oxymeter: " + (e.message || e), start: Date.now() }); } }
+  } catch (e) { gerFehl(w, e); oxStatus("Nicht verbunden: " + (e.message || e)); addEntry({ typ: "Fehler", name: "Oxymeter: " + (e.message || e), start: Date.now() }); if (w && w.bekannt && oxWanted) oxLost(); /* lief es schon, sucht Vitalspur im Hintergrund weiter */ }
+  finally { gerFrei(w); } }
 function oxStop() { oxWanted = false; try { oxDev?.gatt.disconnect(); } catch (e) {} addEntry({ typ: "Oxymeter", name: `Beendet, ${oxN} Werte`, start: Date.now() }); oxStatus("Beendet."); $("oxstop").disabled = true; flush(); }
 /* ===== 2.9.3: Pulswelle des Oxymeters (Rahmen Typ 02, 5 Werte je Rahmen, höchstes Bit = Pulsmarkierung) ===== */
 var oxLive = { t: [], s: [], pi: [] }, oxwBuf = { ft: [], v: [], n: [] }, oxwN = 0;
@@ -6478,7 +6945,9 @@ function nightPdf(rep, raw, pid, nacht, pulseMin, lageMin, tps) {
   /* ---------- Seite 1: Nacht im Überblick ---------- */
   d.page().col(20, 20, 20, true).text(40, 800, "Nachtbericht", 18, true).text(40, 782, `Proband ${pid}   Nacht ${nacht}   Aufzeichnung ${hr(T0)} bis ${hr(t1)} Uhr`, 10);
   const pm = pulseMin.map(p => p[1]).sort((a, b) => a - b), med = pm.length ? pm[pm.length >> 1] : 0;
-  d.text(40, 768, `Zuckungen ${rep.zu.length}, gültig ${rep.valid.length}, davon in ${rep.serien.length} Serien ${rep.inSer} (${rep.zu.length ? Math.round(100 * rep.inSer / rep.zu.length) : 0} %). Puls im Median ${Math.round(med)} pro Minute.`, 10);
+  const alt54 = `${rep.zu.length} Zuckungen, gültig ${rep.valid.length}, davon in ${rep.serien.length} Serien ${rep.inSer} (${rep.zu.length ? Math.round(100 * rep.inSer / rep.zu.length) : 0} %).`;
+  if (raw.neu && raw.neu.zuck) d.text(40, 768, NEU.satzZuck(raw.neu), 9).text(40, 757, `Puls im Median ${Math.round(med)} pro Minute. Regel bis 4.5.3: ${alt54}`, 7.5); /* 4.5.4 */
+  else d.text(40, 768, `${alt54} Puls im Median ${Math.round(med)} pro Minute.`, 10);
   { /* Spannweite: je 10 s kleinster und größter Schlag, je Minute der Median */
     const okB = beatPlaus(B.map(b => b.rr), B.map(b => b.ok ? 1 : 0));
     const s10 = new Map(); B.forEach((b, i) => { if (okB[i]) { const k = Math.floor(b.tt / 10000); if (!s10.has(k)) s10.set(k, []); s10.get(k).push(60000 / b.rr); } });
@@ -6495,7 +6964,7 @@ function nightPdf(rep, raw, pid, nacht, pulseMin, lageMin, tps) {
   { /* Zuckungen je Viertelstunde, Serien als Band */
     const bins = {}, vb = {}; rep.zu.forEach(e => { const k = Math.floor((e.t - T0) / 900000); bins[k] = (bins[k] || 0) + 1; }); rep.valid.forEach(v => { const k = Math.floor((v.e.t - T0) / 900000); vb[k] = (vb[k] || 0) + 1; });
     const mx = Math.max(4, ...Object.values(bins)); const top = Math.ceil(mx / 5) * 5;
-    const c = pdfChart(d, { x: L, y: 430, w: WD, h: 110 }, { title: "Zuckungen je Viertelstunde (hell alle, dunkel gültige), darunter die Serien", xr: [T0, t1], yr: [0, top], xt, xf: hr, yt: [0, top / 2, top] });
+    const c = pdfChart(d, { x: L, y: 430, w: WD, h: 110 }, { title: "Zuckungen je Viertelstunde (hell alle, dunkel gültige), darunter die Serien. Regel bis 4.5.3", xr: [T0, t1], yr: [0, top], xt, xf: hr, yt: [0, top / 2, top] });
     Object.keys(bins).forEach(k => { const a = T0 + k * 900000, bw = c.X(a + 900000) - c.X(a) - 1.5; d.col(160, 196, 238, true).rect(c.X(a), c.Y(0), bw, c.Y(bins[k]) - c.Y(0)); if (vb[k]) d.col(42, 120, 214, true).rect(c.X(a), c.Y(0), bw, c.Y(vb[k]) - c.Y(0)); });
     rep.serStat.forEach(s => d.col(...lite(orange), true).rect(c.X(s.a), 415, Math.max(1.5, c.X(s.b) - c.X(s.a)), 7));
   }
@@ -6575,7 +7044,7 @@ function nightPdf(rep, raw, pid, nacht, pulseMin, lageMin, tps) {
 
   /* ---------- Seite 5: Serien ---------- */
   d.page().col(20, 20, 20, true).text(40, 800, "Serien von Zuckungen", 16, true)
-    .text(40, 782, `${rep.serien.length} Serien, ${rep.inSer} von ${rep.zu.length} Zuckungen in Serien. Serie: ab 2 Zuckungen, Abstand höchstens 90 s.`, 10);
+    .text(40, 782, `${rep.serien.length} Serien, ${rep.inSer} von ${rep.zu.length} Zuckungen in Serien. Serie: ab 2 Zuckungen, Abstand höchstens 90 s (Regel bis 4.5.3).`, 10);
   { const c = pdfChart(d, { x: L, y: 700, w: WD, h: 50 }, { title: "A  Wann die Zuckungen kommen: Strich je Zuckung, Fläche = Serie", xr: [T0, t1], yr: [0, 1], xt, xf: hr, yt: [] });
     rep.serStat.forEach(s => d.col(...lite(orange), true).rect(c.X(s.a), c.Y(0.1), Math.max(1.5, c.X(s.b) - c.X(s.a)), c.Y(0.9) - c.Y(0.1)));
     d.lw(0.5).col(...orange, false); rep.zu.forEach(e => d.line(c.X(e.t), c.Y(0.2), c.X(e.t), c.Y(0.8))); }
@@ -6624,6 +7093,7 @@ function nightPdf(rep, raw, pid, nacht, pulseMin, lageMin, tps) {
       d.lw(0.7).col(...orange, false).poly(pts); }
   } else d.col(120, 120, 120, true).text(40, 760, "In dieser Nacht gab es keine Serie.", 10);
   foot("Senkrechte Linien: Beginn jeder Zuckung (T0). Der Atemfilter verschmiert große Ausschläge einige Sekunden nach vorn; ein Absinken vor der Zuckung ist deshalb nicht zu deuten.");
+  if (raw.neu) try { NEU.seiten(d, raw.neu); } catch (e) { addEntry({ typ: "Fehler", name: "Seite Atem und Schlaf: " + ((e && e.message) || e), start: Date.now() }); } /* 4.5.4 */
   return d.bytes();
 }
 
@@ -7245,7 +7715,8 @@ vs20Wire();
 function calLastEntry() { for (let i = log.length - 1; i >= 0; i--) if (log[i].typ === "Kalibrierung" && Number.isFinite(log[i].ref)) return log[i]; return null; }
 function calReused(why) { const r = calLastEntry(), t = r ? (r.tm || r.start) : 0; if (!r || !rbT0 || t < rbT0) return false;
   addEntry({ typ: "Kalibrierung", name: `Kalibrierung übernommen von ${stamp(new Date(t)).slice(0, 8)} Uhr (${why}), Bezugswert ${Number(r.ref).toFixed(2).replace(".", ",")}`, start: Date.now() }); return true; }
-function calOrReuse(why, cb) { calPlan(why, cb); }
+/* 4.5.4: Vitalspur fordert von selbst keine Kalibrierung mehr an. Gibt es eine von Hand, gilt sie weiter; das steht wie bisher als „übernommen“ im Protokoll. Ohne Kalibrierung rechnet rbThr mit 30 % der üblichen Tiefe. */
+function calNotiz(why) { try { if (calWanted()) calReused(why); } catch (e) {} }
 /* Abgleich: offen höchstens 2 min, danach ohne Klopfen geschlossen */
 setInterval(() => { if (syncGate.open && syncGate.at && Date.now() - syncGate.at > 120000) { const w = syncGate.why; syncGate.open = false; syncGate.at = 0;
   addEntry({ typ: "Abgleich", name: `Abgleich ohne Klopfen geschlossen (${w}), in 2 min keine Klopfgruppe`, start: Date.now() }); syncShow(`Abgleich ${w} ohne Klopfen geschlossen`); try { masterShow(); } catch (e) {} } }, 5000);
@@ -7483,7 +7954,7 @@ async function vsSwitch() {
     vsShow();
     await vsSenseRestart();
     if (hrWanted && vWanted) syncOpen(wasNight ? "Schalter auf Tag" : "Schalter auf Nacht", true);
-    if (calWanted()) { $("savestatus").textContent = "Erst Abgleich und fünf tiefe Atemzüge, dann der Bericht …"; await new Promise(res => calPlan(wasNight ? "Schalter auf Tag" : "Schalter auf Nacht", res)); }
+    calNotiz(wasNight ? "Schalter auf Tag" : "Schalter auf Nacht"); /* 4.5.4: der Bericht wartet nicht mehr auf eine Kalibrierung */
     $("savestatus").textContent = `Werte ${wasNight ? "die Nacht" : "den Tag"} aus …`;
     while (LAUF.akt) { $("savestatus").textContent = `Warte auf: ${LAUF.akt.was} …`; await wait(1000); } /* 4.5.0: nie zwei Berichte zugleich; der andere endet spätestens mit seiner Frist */
     await vsReport(from, now, wasNight, dayParts, dayStart); if (now - from < 60000) vsPendWeg(from, now);
@@ -7585,14 +8056,17 @@ async function rbPrep(ble) { const sv = await withTO(ble.gatt.connect(), 15000, 
 let rbBusy = false, rbBusyT = 0, rbReuseBad = false, rbFehl = 0;
 async function rbConnect(bleGiven, tries) {
   if (rbBusy && Date.now() - rbBusyT < 60000) { if (!bleGiven) { rbStatus("Atem verbindet schon, bitte warten …"); try { vmFlash("Atem verbindet schon, bitte warten …"); } catch (e) {} addEntry({ typ: "Atemgurt", name: "Verbinden getippt, während ein Verbindungsaufbau läuft", start: Date.now() }); } return; }
-  rbBusy = true; rbBusyT = Date.now(); const nTry = tries || 10; let reuse = false;
+  rbBusy = true; rbBusyT = Date.now(); let nTry = tries || 10, reuse = false;
   try {
     rbStatus("Atem wählen …");
     /* 2.9.4: Auswahl sofort beim Antippen, erst danach die Bibliothek */
     let ble = bleGiven || null;
     if (!ble && rbBle && !rbReuseBad && !rbDev) { ble = rbBle; reuse = true; addEntry({ typ: "Atemgurt", name: "Verbinden getippt: bekannter Gurt " + (rbBle.name || "") + " ohne Auswahl", start: Date.now() }); }
+    /* 4.5.4: auch nach dem Neuladen der Seite den gemerkten Gurt nehmen */
+    if (!ble && !rbReuseBad && !rbDev && !rbBle) { const d = GERW.bekannt("gurt", { vors: "GDX" }); if (d) { ble = d; reuse = true; addEntry({ typ: "Atemgurt", name: "Verbinden getippt: gemerkter Gurt " + (d.name || "") + " ohne Auswahl", start: Date.now() }); rbStatus("Suche den gemerkten Atemgurt …"); await btHoeren(d, GERW.HOER); } }
+    if (reuse) nTry = Math.min(nTry, 4);
     if (!ble) { addEntry({ typ: "Atemgurt", name: "Verbinden getippt: Auswahl angefordert", start: Date.now() });
-      try { ble = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "GDX" }], optionalServices: ["d91714ef-28b9-4f91-ba16-f0d9a604f112"] }); addEntry({ typ: "Atemgurt", name: "Auswahl: " + (ble.name || "Gerät ohne Namen"), start: Date.now() }); rbReuseBad = false; }
+      try { ble = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "GDX" }], optionalServices: ["d91714ef-28b9-4f91-ba16-f0d9a604f112"] }); addEntry({ typ: "Atemgurt", name: "Auswahl: " + (ble.name || "Gerät ohne Namen"), start: Date.now() }); rbReuseBad = false; GER.merk("gurt", ble); GERW.lade(); }
       catch (e) { addEntry({ typ: e && e.name === "NotFoundError" ? "Atemgurt" : "Fehler", name: `Atemgurt: Auswahl nicht erschienen oder abgebrochen (${(e && e.name) || "?"}: ${(e && e.message) || e})`, start: Date.now() }); throw e; } }
     rbStatus("Lade Vernier-Bibliothek …");
     const gd = await rbLoadLib();
@@ -7610,8 +8084,8 @@ async function rbConnect(bleGiven, tries) {
         rbStatus(`Versuch ${i} gescheitert, warte ${Math.round(pz / 1000)} s` + ((hrWanted || vWanted) ? ". Tipp: Atemgurt zuerst verbinden, dann H10 und Sense." : ""));
         rbFehl++; if (!(await btFrisch("Atemgurt", ble, rbFehl, n => { ble = n; rbBle = n; }, "Atemgurt"))) await new Promise(r => setTimeout(r, pz)); } }
     if (d) rbFehl = 0; /* 4.5.0 (A3): Fehlversuche zählen über alle Durchgänge */
-    if (!d) { if (reuse) rbReuseBad = true; throw new Error("nach " + nTry + " Versuchen keine Verbindung. Bitte den Gurt aus- und wieder einschalten" + (reuse ? "; das nächste Antippen zeigt wieder die Auswahl" : "") + ". (" + ((lastErr && lastErr.message) || lastErr) + ")"); }
-    rbDev = d; rbWanted = true; rbOn = true; rbRec = idstamp(new Date()); rbN = 0; rbT0 = Date.now(); setTimeout(() => { try { rbBatt(); } catch (e) {} }, 5000);
+    if (!d) { if (reuse) { rbReuseBad = true; try { vmFlash("Atemgurt nicht erreicht. Der nächste Tipp öffnet die Auswahl."); } catch (e) {} } throw new Error("nach " + nTry + " Versuchen keine Verbindung. Bitte den Gurt aus- und wieder einschalten" + (reuse ? "; das nächste Antippen zeigt wieder die Auswahl" : "") + ". (" + ((lastErr && lastErr.message) || lastErr) + ")"); }
+    GER.merk("gurt", ble); rbDev = d; rbWanted = true; rbOn = true; rbRec = idstamp(new Date()); rbN = 0; rbT0 = Date.now(); setTimeout(() => { try { rbBatt(); } catch (e) {} }, 5000);
     let sens = (d.sensors || []).filter(s => s.enabled);
     let force = (d.sensors || []).find(s => /kraft|force/i.test(s.name || "") || (s.unit || "").trim() === "N");
     if (force && !force.enabled) { try { force.setEnabled(true); } catch (e) {} }
@@ -7823,18 +8297,17 @@ async function vsSesToggle() {
     sesEndHide();
     const name = vsActSel; if (!name) return; const t = Date.now(); VS.ses = { name, start: t }; vsSave();
     addEntry({ typ: "Session", name: "Beginn: " + name, start: t }); addEntry({ typ: "Tätigkeit", name, start: t }); try { addEntry({ typ: "Geräte", name: geraeteStand(), start: t + 1 }); } catch (e) {} flush();
-    const wasOff = !anyActive(); if (wasOff) { addEntry({ typ: "Hinweis", name: "Session startet die Aufzeichnung mit", start: t }); try { await startAll(); } catch (e) {} } else { if (hrWanted && vWanted) syncOpen("Session-Beginn", true); calOrReuse("Session-Beginn"); }
+    const wasOff = !anyActive(); if (wasOff) { addEntry({ typ: "Hinweis", name: "Session startet die Aufzeichnung mit", start: t }); try { await startAll(); } catch (e) {} } else { if (hrWanted && vWanted) syncOpen("Session-Beginn", true); calNotiz("Session-Beginn"); }
     document.querySelectorAll(".act").forEach(x => x.classList.toggle("on", x.dataset.a === name)); vsShowSes(); recbarShow(); return;
   }
   if (sesEnd) { calCancel("Session sofort gespeichert"); clearInterval(sesEnd.wait); sesEnd = null; return vsSesFinish(); }
-  const needTap = hrWanted && vWanted, needCal = calWanted() && !calReused("Session-Ende");
-  if (!needTap && !needCal) return vsSesFinish();
+  const needTap = hrWanted && vWanted; calNotiz("Session-Ende"); /* 4.5.4 */
+  if (!needTap) return vsSesFinish();
   sesEnd = { t: Date.now(), wait: null };
   addEntry({ typ: "Session", name: "Abschluss: " + VS.ses.name, start: sesEnd.t });
-  if (needTap) syncOpen("Session-Ende", true);
+  syncOpen("Session-Ende", true);
   const done = () => { if (!sesEnd) return; clearInterval(sesEnd.wait); sesEnd = null; vsSesFinish(); };
-  if (needCal) calPlan("Session-Ende", done);
-  else sesEnd.wait = setInterval(() => { if (!sesEnd) return; if (!syncGate.open || Date.now() - sesEnd.t > 120000) done(); }, 500);
+  sesEnd.wait = setInterval(() => { if (!sesEnd) return; if (!syncGate.open || Date.now() - sesEnd.t > 120000) done(); }, 500);
   vsShowSes(); recbarShow();
 }
 async function vsSesFinish() {
@@ -8064,13 +8537,13 @@ function rbHinweis() {
   const s = rbSpannung(); $("lvcal").disabled = !!(cal.on || cal.pend) || s === null;
   if (cal.on || cal.pend) { el.textContent = calText(); el.style.color = ""; return; }
   if (s === null) { el.textContent = "Atemgurt: noch keine Werte."; return; }
-  el.textContent = `Grundspannung ${s.toFixed(1).replace(".", ",")} N.` + (rbNeuVerbunden ? " Gurt nur so fest, dass er nicht drückt, dann kalibrieren." : "");
+  el.textContent = `Grundspannung ${s.toFixed(1).replace(".", ",")} N.` + (rbNeuVerbunden ? " Gurt nur so fest, dass er nicht drückt." : "");
   el.style.color = "";
 }
 var rbNeuVerbunden = false;
 function rbVerbunden() {
-  rbNeuVerbunden = true; say("Atemgurt verbunden. Spannung prüfen und kalibrieren");
-  rbStatus("Verbunden. Spannung prüfen und kalibrieren: Liveansicht einschalten, dann „Kalibrieren“.");
+  rbNeuVerbunden = true; say("Atemgurt verbunden. Spannung prüfen");
+  rbStatus("Verbunden. Bitte die Grundspannung prüfen.");
   if (!lv.on) { lv.on = true; lvShow(); }
 }
 function lvKalibrieren() {
@@ -8161,11 +8634,31 @@ function lvBewCalc(now, beats, BT) {
       if (nd >= 8 && beats[i].t - beats[a].t > 20000) { const m = sr / nr; out.qt.push(beats[i].t); out.qv.push(Math.sqrt(s2 / nd) * 60000 / (m * m)); } } }
   return out; }
 /* 3.1.2: kleine Bilder als Legende der Balken im Bewegungsfeld (Punkt 93): Fuß in der Farbe des Fußes, Brust grau */
+/* 4.5.4: Das Symbol zeigt die eingestellte Körperstelle des Sense, daneben steht R oder L. Ein eigener Ort folgt Stichwörtern im Text; ohne bekanntes Stichwort steht ein Punkt mit den ersten Buchstaben. */
+function lvOrtArt(ort) { const o = String(ort || ""), frei = vIstFrei(o), x = (frei ? o.replace(/^Eigener Ort:?\s*/, "") : o).toLowerCase();
+  const seite = /(^|[^a-zäöüß])(rechts?|rechte[rsnm]?|re\.?)([^a-zäöüß]|$)/.test(x) ? "R" : /(^|[^a-zäöüß])(links?|linke[rsnm]?|li\.?)([^a-zäöüß]|$)/.test(x) ? "L" : "";
+  const art = /schläfe|schlaefe|stirn/.test(x) ? "schlaefe" : /kiefer|wange/.test(x) ? "kiefer" : /unterarm/.test(x) ? "unterarm" : /handgelenk/.test(x) ? "handgelenk" : /oberarm|bizeps|trizeps/.test(x) ? "oberarm" : /wade|unterschenkel|schienbein/.test(x) ? "wade" : /fuß|fuss|knöchel|knoechel/.test(x) ? "fuss" : "punkt";
+  return { art, seite, kurz: x.replace(/(^|\s)(rechts?|links?)(?=\s|$)/g, " ").trim().slice(0, 3) }; }
+function lvOrtBild(g, x, y, s, col, O) { const B = (a, f) => { g.globalAlpha = a; g.beginPath(); f(); g.fill(); }, R = (a, px, py, w, h, r) => B(a, () => { if (g.roundRect) g.roundRect(x + px * s, y + py * s, w * s, h * s, r * s); else g.rect(x + px * s, y + py * s, w * s, h * s); });
+  g.save(); g.fillStyle = col; const blass = 0.45;
+  if (O.art === "fuss") { B(1, () => g.ellipse(x, y + 4 * s, 5 * s, 9 * s, -0.15, 0, 2 * Math.PI));
+    [[-4.5, -8.5, 2.3], [-1.2, -10.2, 2], [1.9, -10, 1.8], [4.6, -8.6, 1.6], [6.6, -6.4, 1.4]].forEach(([dx, dy, r]) => B(1, () => g.arc(x + dx * s, y + dy * s, r * s, 0, 2 * Math.PI))); }
+  else if (O.art === "oberarm" || O.art === "unterarm" || O.art === "handgelenk") { /* Arm mit Hand, die Stelle ist kräftig */
+    R(O.art === "oberarm" ? 1 : blass, -3.6, -13, 7.2, 11, 3.2); R(O.art === "unterarm" ? 1 : blass, -2.8, -1.4, 5.6, 9, 2); R(O.art === "handgelenk" ? 1 : blass, O.art === "handgelenk" ? -4.6 : -2.3, 6.4, O.art === "handgelenk" ? 9.2 : 4.6, 3.4, 1);
+    R(blass, -3.2, 10.2, 6.4, 5.4, 2); R(blass, -5.4, 10.6, 2, 3.6, 1); }
+  else if (O.art === "wade") { R(blass, -3.8, -14, 7.6, 7.5, 2.5); B(1, () => { g.moveTo(x - 2.6 * s, y - 6 * s); g.quadraticCurveTo(x - 8 * s, y - 1 * s, x - 2.2 * s, y + 8 * s); g.lineTo(x + 2.4 * s, y + 8 * s); g.lineTo(x + 3.4 * s, y - 6 * s); g.closePath(); }); R(blass, -2.6, 8.6, 10, 4.2, 2); }
+  else if (O.art === "kiefer" || O.art === "schlaefe") { /* Kopf von der Seite, Blick nach rechts */
+    B(blass, () => { g.ellipse(x - 1 * s, y - 4 * s, 8 * s, 8.5 * s, 0, 0, 2 * Math.PI); }); B(blass, () => { g.moveTo(x + 6 * s, y - 4 * s); g.lineTo(x + 9.4 * s, y + 0.6 * s); g.lineTo(x + 6 * s, y + 1.4 * s); g.closePath(); }); R(blass, -6, 6, 6.5, 8, 1.5);
+    if (O.art === "kiefer") B(1, () => { g.moveTo(x - 3.4 * s, y + 0.5 * s); g.lineTo(x + 1.2 * s, y + 4.2 * s); g.lineTo(x + 7 * s, y + 3.6 * s); g.lineTo(x + 6.4 * s, y + 8.6 * s); g.lineTo(x - 0.6 * s, y + 8.6 * s); g.lineTo(x - 5.4 * s, y + 3.6 * s); g.closePath(); }); else B(1, () => g.arc(x + 2.6 * s, y - 6 * s, 3.1 * s, 0, 2 * Math.PI)); }
+  else { B(1, () => g.arc(x, y - 4 * s, 4.6 * s, 0, 2 * Math.PI)); if (O.kurz) { g.globalAlpha = 1; g.font = `bold ${Math.round(9 * s)}px system-ui, sans-serif`; g.textAlign = "center"; g.fillText(O.kurz, x, y + 10 * s); } }
+  g.globalAlpha = 1; if (O.seite) { g.font = `bold ${Math.round(10 * s)}px system-ui, sans-serif`; g.textAlign = "left"; g.fillText(O.seite, x + 9 * s, y + 14 * s); }
+  g.restore(); }
 function lvIcons(g, C, L, pw, PB) {
   const x = L + pw + 16, yF = PB.y + PB.h * 0.34, yB = PB.y + PB.h * 0.72, s = Math.max(0.7, Math.min(1.2, PB.h / 120));
-  g.save(); g.fillStyle = C.footg || "#b083ff";
-  g.beginPath(); g.ellipse(x, yF + 4 * s, 5 * s, 9 * s, -0.15, 0, 2 * Math.PI); g.fill();
-  [[-4.5, -8.5, 2.3], [-1.2, -10.2, 2], [1.9, -10, 1.8], [4.6, -8.6, 1.6], [6.6, -6.4, 1.4]].forEach(([dx, dy, r]) => { g.beginPath(); g.arc(x + dx * s, yF + dy * s, r * s, 0, 2 * Math.PI); g.fill(); });
+  g.save(); let aus = false; try { aus = vWanted && SITZ.stand === "aus"; } catch (e) {}
+  if (aus) { /* 4.5.4: vermutlich nicht getragen: großes rotes Ausrufezeichen statt des Symbols */
+    g.fillStyle = "#ff3b30"; g.beginPath(); g.moveTo(x - 5 * s, yF - 17 * s); g.lineTo(x + 5 * s, yF - 17 * s); g.lineTo(x + 2.8 * s, yF + 5 * s); g.lineTo(x - 2.8 * s, yF + 5 * s); g.closePath(); g.fill(); g.beginPath(); g.arc(x, yF + 11 * s, 4 * s, 0, 2 * Math.PI); g.fill(); }
+  else lvOrtBild(g, x, yF, s, C.footg || "#b083ff", lvOrtArt($("vplace").value));
   g.fillStyle = C.chestg || "#9aa4b2";
   g.beginPath(); g.arc(x, yB - 11 * s, 3.4 * s, 0, 2 * Math.PI); g.fill();
   g.beginPath(); g.moveTo(x - 9 * s, yB - 6 * s); g.lineTo(x + 9 * s, yB - 6 * s); g.lineTo(x + 7 * s, yB + 9 * s); g.lineTo(x - 7 * s, yB + 9 * s); g.closePath(); g.fill();
@@ -8229,6 +8722,7 @@ function lvDraw(force) {
   const belt = lvBelt(now), chest = null, rv = null; /* 1.9: Atem nur aus dem Gurt, keine Brustwelle des H10 */
   const chestOk = chest && chest.bt.length && !chest.unsicher;
   const ins = belt ? belt.list.map(b => [b.t, b.t + b.ein * 1000]) : chestOk ? chest.list.map(c => [c.t, c.tE]) : [];
+  try { NEU.liveHinten(g, X, PA, L, pw, t0, t1, C.bg); } catch (e) {} /* 4.5.4 */
   g.fillStyle = C.ein; ins.forEach(([a, b]) => { if (b < t0 || a > t1) return; const xa = Math.max(L, X(a)), xb = Math.min(L + pw, X(b)); [PA, PH].forEach(p => g.fillRect(xa, p.y, xb - xa, p.h)); });
   if (breath && breath.ev) { g.fillStyle = C.ah; breath.ev.forEach(e => { if (e.i !== 0 || e.t > t1 || e.t + e.d < t0) return; const xa = Math.max(L, X(e.t)), xb = Math.min(L + pw, X(e.t + e.d)); g.fillRect(xa, PA.y, xb - xa, 5); }); }
   const atemTxt = [];
@@ -8249,6 +8743,7 @@ function lvDraw(force) {
     for (let k = 0; k < belt.t.length; k++) { dv[k] = Math.max(-1.1, Math.min(1.1, belt.f[k] - base[k])); ds[k] = Number.isFinite(sm[k]) ? Math.max(-1.1, Math.min(1.1, sm[k] - base[k])) : NaN; }
     g.strokeStyle = C.belt; g.globalAlpha = 0.3; g.lineWidth = 1; lvPath(g, PA, X, belt.t, dv, a, belt.t.length, sc); g.globalAlpha = 1;
     g.lineWidth = 2.2; lvPath(g, PA, X, belt.t, ds, a, belt.t.length, sc); g.lineWidth = 1;
+    try { NEU.liveVorn(g, X, PA, L, pw, t0, t1, t => { const k = Math.min(belt.t.length - 1, lvLo(belt.t, t)); return Y(Number.isFinite(ds[k]) ? ds[k] : 1); }); } catch (e) {} /* 4.5.4: Seufzer */
     /* 2.9.3: rechts innen die echte Zugkraft in N als dünne Kurve */
     { let mn = Infinity, mx = -Infinity; for (let k = a; k < belt.t.length; k++) { const v = belt.f[k]; if (v < mn) mn = v; if (v > mx) mx = v; }
       if (Number.isFinite(mn)) { let lo = Math.floor(mn), hi = Math.ceil(mx); if (hi - lo < 2) { const c = (lo + hi) / 2; lo = Math.floor(c - 1); hi = lo + 2; }
@@ -10233,12 +10728,14 @@ function vmLand() { return window.matchMedia && window.matchMedia("(orientation:
 function vmMenuOpen() { return document.getElementById("vmenu").style.display !== "none"; }
 function vmCanvasH() { if (!document.getElementById("vmain") || vmMenuOpen()) return 0; const ih = window.innerHeight || 700;
   const rb = (document.getElementById("recbar") || {}).offsetHeight || 0; if (vmLand()) return Math.max(230, ih - rb - 84 - 44); return Math.max(300, Math.min(900, ih - rb - 450)); }
-function vmDevState(d) { const now = Date.now(), fresh = (t, s) => t && now - t < s * 1000;
+/* 4.5.4: während ein gemerktes Gerät gesucht wird, steht „wartet“ */
+function vmDevState(d) { const st = vmDevState0(d); return st === "off" && d !== "uhr" && GERW.laeuft(d) ? "wait" : st; }
+function vmDevState0(d) { const now = Date.now(), fresh = (t, s) => t && now - t < s * 1000;
   try {
     if (d === "h10") return !hrWanted ? "off" : fresh(hrLast, 10) ? "ok" : "wait";
     if (d === "sense") return !vWanted ? "off" : !fresh(vLast, 10) ? "wait" : hrWanted && (syncGate.open || syncGate.spaeter || syncGate.pend) ? "nocal" : "ok"; /* 3.1.1: gestrichelt bis zum Klopfabgleich (Punkt 80) */
     if (d === "gurt") { const st = rbBusy && !rbHas() ? "wait" : !rbHas() && !rbWanted ? "off" : rbLive.t.length && fresh(rbLive.t[rbLive.t.length - 1], 10) ? "ok" : "wait";
-      if (st !== "ok") return st; try { const r = calLastEntry(), t = r ? (r.tm || r.start) : 0; if (cal.on || cal.pend || !r || !rbT0 || t < rbT0) return "nocal"; } catch (e) {} return st; } /* 3.1.2: gestrichelt bis kalibriert (Punkt 92) */
+      if (st !== "ok") return st; try { if (cal.on || cal.pend) return "nocal"; } catch (e) {} return st; } /* 4.5.4: gestrichelt nur, solange eine Kalibrierung läuft */
     if (d === "oxy") return !oxWanted ? "off" : fresh(oxLastT, 10) ? "ok" : "wait";
     if (d === "o2") return !O2.wanted ? "off" : fresh(O2.last, 10) ? "ok" : "wait";
     if (d === "co2") return !CO2.wanted ? "off" : fresh(CO2.last, 1500) ? "ok" : "wait";
@@ -10259,6 +10756,18 @@ function vmAkku(b, st) { const lab = VM_AKKU[b.dataset.d]; let el = b.querySelec
   if (!el) { el = document.createElement("span"); el.className = "vmAk"; el.innerHTML = "<b></b><b></b><b></b>"; b.appendChild(el); }
   const n = v.pct > 60 ? 3 : v.pct > 30 ? 2 : 1, alt = Date.now() - v.t > 1800000; el.className = "vmAk" + (alt ? " alt" : v.pct <= 15 ? " rot" : ""); el.title = lab + " " + v.txt;
   el.querySelectorAll("b").forEach((c, i) => c.classList.toggle("an", i < n)); }
+/* 4.5.4: Fragezeichen am Schalter. Steht er auf Nacht, war die Brust aber in mindestens 27 der letzten 30 Minuten aufrecht (Körperachse über 700 mg wie in lageOf), blinkt über dem Knopf ein oranges Fragezeichen.
+   Es geht nach dem Umschalten oder nach 10 Minuten Liegen. Kein Ton, kein Vibrieren, kein Fenster. Gezählt werden nur volle Minuten seit dem letzten Umschalten; ohne Bewegungsdaten des H10 gibt es kein Zeichen. */
+const FRAG = { FENSTER: 30, AUF: 27, LIEG: 10, m: new Map(), bis: 0, an: false };
+function fragStand(m, jetzt, seit, war) { let auf = 0, lieg = 0, da = 0; const von = Math.ceil(seit / 60000), k = Math.floor(jetzt / 60000) - 1; /* k = letzte volle Minute */
+  for (let i = k; i > k - FRAG.FENSTER && i >= von; i--) if (m.get(i) === "aufrecht") auf++;
+  for (let i = k; i > k - FRAG.LIEG && i >= von; i--) { const v = m.get(i); if (v) { da++; if (v !== "aufrecht") lieg++; } }
+  if (auf >= FRAG.AUF) return true; return !!war && da > 0 && lieg < FRAG.LIEG; }
+function fragTick(night) { const now = Date.now(), k1 = Math.floor(now / 60000), med = a => { a.sort((p, q) => p - q); return a[a.length >> 1]; };
+  for (let k = Math.max(FRAG.bis, k1 - 5); k < k1; k++) { const a = lvLo(memAcc.t, k * 60000), b = lvLo(memAcc.t, (k + 1) * 60000), X = []; for (let i = a; i < b; i += 10) X.push(memAcc.x[i]);
+    if (X.length >= 30) { const x = med(X); FRAG.m.set(k, Math.abs(x) > 700 ? "aufrecht" : "nicht aufrecht"); } } /* |x|: gilt auch bei verkehrt angelegtem Gurt */
+  FRAG.bis = k1; for (const k of FRAG.m.keys()) if (k < k1 - 60) FRAG.m.delete(k); else break;
+  FRAG.an = !!(night && !vsSw && VS && hrWanted) && fragStand(FRAG.m, now, VS.phaseStart || 0, FRAG.an); $("vmPhase").classList.toggle("frag", FRAG.an); }
 function vmTick() {
   const night = typeof vsNight === "function" && vsNight(), v = document.getElementById("vmain"); v.className = "night"; /* 3.1.1: immer Nachtansicht (Punkt 84) */
   const now = new Date(); document.getElementById("vmClock").textContent = `· ${night ? "Nacht" : "Tag"} · ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
@@ -10267,7 +10776,7 @@ function vmTick() {
   try { vmPopStand(); vmHerzMelden(); } catch (e) {}
   vmInfoShow(); vmFotoShow(); if (!(typeof anyActive === "function" && anyActive())) { try { lvDraw(true); } catch (e) {} }
   const M = $("master"), R = $("vmRec"), act = typeof anyActive === "function" && anyActive(); const mt = M.textContent || "Aufzeichnung"; R.textContent = /Wirklich|Klopfen|Atemz/.test(mt) ? mt : act ? "■ " + mt.split(" · ")[0] : "● " + mt.split(" · ")[0]; R.disabled = M.disabled; R.classList.toggle("on", act);
-  const P = $("vmPhase"); if (vsSw && window.vsSwFrom) { const vonN = window.vsSwFrom === "Nacht"; P.textContent = `${vonN ? "☾ → ☀" : "☀ → ☾"} Abschluss läuft … ${Math.round((Date.now() - window.vsSwT) / 1000)} s`; } else { P.textContent = (vsSw ? "Abschluss läuft …" : $("vsphase").textContent.replace(/\s*\(.*\)\s*$/, "")); P.textContent = (night ? "☾ " : "☀ ") + P.textContent; } /* 4.2.0: Punkt 112 */ P.classList.toggle("nightsw", night); P.classList.toggle("daysw", !night); /* 3.1.2: Punkt 97 */
+  const P = $("vmPhase"); if (vsSw && window.vsSwFrom) { const vonN = window.vsSwFrom === "Nacht"; P.textContent = `${vonN ? "☾ → ☀" : "☀ → ☾"} Abschluss läuft … ${Math.round((Date.now() - window.vsSwT) / 1000)} s`; } else { P.textContent = (vsSw ? "Abschluss läuft …" : $("vsphase").textContent.replace(/\s*\(.*\)\s*$/, "")); P.textContent = (night ? "☾ " : "☀ ") + P.textContent; } /* 4.2.0: Punkt 112 */ P.classList.toggle("nightsw", night); P.classList.toggle("daysw", !night); /* 3.1.2: Punkt 97 */ try { fragTick(night); } catch (e) {} /* 4.5.4 */
   { const Se = $("vmSes"); Se.disabled = false; /* 3.1.1: nie grau (Punkt 87) */
     if (VS && VS.ses) { const sec = Math.round((Date.now() - VS.ses.start) / 1000); Se.textContent = `■ ${VS.ses.name} ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`; }
     else Se.textContent = "Tätigkeit · Session" + (typeof vsActSel !== "undefined" && vsActSel ? `: ${vsActSel}` : ""); }
@@ -10345,16 +10854,20 @@ function vmStandText(d, name, stEl) { const st = vmDevState(d), v = VM_AKKU[d] &
 function vmPopStand() { if (!VMP.d || !vmPopOffen()) return; const h = document.getElementById("vmPopKopf"); if (!h) return; const t = vmStandText(VMP.d, VMP.name, VMP.stEl); if (h.textContent !== t) h.textContent = t; }
 const VM_GERAET = { sense: () => vDev, gurt: () => rbBle, oxy: () => oxDev, o2: () => O2.dev, co2: () => CO2.dev, h10: () => hrDev };
 async function vmEntkoppeln(d, name) { const dev = VM_GERAET[d](), sb = VM_STOP[d] && $(VM_STOP[d]); if (sb && vmDevState(d) !== "off") { sb.disabled = false; sb.click(); await wait(800); }
-  const ok = await btVergessen(dev); if (d === "sense") vDev = null; else if (d === "gurt") { rbBle = null; rbReuseBad = false; } else if (d === "oxy") oxDev = null; else if (d === "o2") O2.dev = null; else if (d === "co2") CO2.dev = null; else if (d === "h10") hrDev = null;
+  const ok = await gerWeg(d, dev); /* 4.5.4 */ if (d === "sense") vDev = null; else if (d === "gurt") { rbBle = null; rbReuseBad = false; } else if (d === "oxy") oxDev = null; else if (d === "o2") O2.dev = null; else if (d === "co2") CO2.dev = null; else if (d === "h10") hrDev = null;
   addEntry({ typ: "Hauptansicht", name: `${name} entkoppelt${ok ? "" : " (der Browser behält seine Freigabe)"}`, start: Date.now() }); vmFlash(`${name} entkoppelt`); }
 function vmDevPop(d, name, st, stEl) { const M = vmPopNeu(""), { add, p } = M; M.h.style.whiteSpace = "pre-line"; VMP.d = d; VMP.name = name; VMP.stEl = stEl; M.h.textContent = vmStandText(d, name, stEl);
   const an = st !== "off", tipp = id => () => $(id).click(), notiz = t => { try { addEntry({ typ: "Hauptansicht", name: t + " (Gerätemenü)", start: Date.now() }); } catch (e) {} }, sb = VM_STOP[d] && $(VM_STOP[d]);
   /* Verbinden und koppeln */
   if (d === "uhr") { add(bgFehlt() ? "Uhr zurückholen (Auswahlfenster)" : an ? "Jetzt neu verbinden" : "Verbinden", null, () => { notiz("Uhr verbinden"); bgTipp(); }); add("Andere Uhr koppeln (Auswahlfenster)", null, () => { notiz("Andere Uhr koppeln"); bgVerbinden(true); }); }
-  else if (d === "gurt") { if (rbBle && !rbDev && !rbReuseBad) add(an ? "Jetzt neu verbinden" : "Verbinden", null, tipp("rbconnect")); add(rbBle ? "Anderen Atemgurt koppeln (Auswahlfenster)" : "Koppeln (Auswahlfenster)", null, () => { rbReuseBad = true; $("rbconnect").click(); }); }
+  else if (d === "gurt") { if ((rbBle || GERW.bekannt("gurt", { vors: "GDX" })) && !rbDev && !rbReuseBad) add(an ? "Jetzt neu verbinden" : "Verbinden", null, tipp("rbconnect")); add(rbBle || GERW.kennt("gurt") ? "Anderen Atemgurt koppeln (Auswahlfenster)" : "Koppeln (Auswahlfenster)", null, () => { rbReuseBad = true; $("rbconnect").click(); }); }
   else if (d === "temp") { add($("tpget").textContent, $("tpget").disabled ? "gerade nicht möglich" : null, tipp("tpget")); add($("tp2get").textContent, $("tp2get").disabled ? "gerade nicht möglich" : null, tipp("tp2get"));
-    add($("ruconnect").textContent, $("ruconnect").disabled ? "gerade nicht möglich" : null, tipp("ruconnect")); add("Ruuvi trennen", ruWanted ? null : "nicht verbunden", () => { notiz("Ruuvi getrennt von Hand"); $("rustop").disabled = false; $("rustop").click(); }); }
-  else add(an ? "Neu koppeln (Auswahlfenster)" : "Koppeln und verbinden (Auswahlfenster)", $(VM_DEV[d][0]).disabled ? "gerade nicht möglich" : null, tipp(VM_DEV[d][0]));
+    add($("ruconnect").textContent, $("ruconnect").disabled ? "gerade nicht möglich" : null, tipp("ruconnect")); add("Ruuvi trennen", ruWanted ? null : "nicht verbunden", () => { notiz("Ruuvi getrennt von Hand"); $("rustop").disabled = false; $("rustop").click(); });
+    /* 4.5.4 */ const R = [["tp1", "Thermometer 1", "tpget", () => tpDev, () => { tpDev = null; $("tpget").textContent = "Thermometer verbinden"; }], ["tp2", "Thermometer 2", "tp2get", () => tp2Dev, () => { tp2Dev = null; $("tp2get").textContent = TP2_TXT; }], ["ruuvi", "Ruuvi", "ruconnect", () => ruDev, () => { ruDev = null; ruListened = null; }]];
+    for (const [k, n, id, hat, leer] of R) if (hat() || GERW.kennt(k)) { add(`${n}: anderes Gerät koppeln (Auswahlfenster)`, $(id).disabled ? "gerade nicht möglich" : null, () => { notiz(n + ": anderes Gerät koppeln"); if (k !== "ruuvi") leer(); GERW.neu = k; $(id).click(); });
+      add(`${n} entkoppeln`, $(id).disabled ? "gerade nicht möglich" : null, async () => { if (k === "ruuvi" && ruWanted) { $("rustop").disabled = false; $("rustop").click(); await wait(500); } const dv = hat(); leer(); const ok = await gerWeg(k, dv); notiz(`${n} entkoppelt${ok ? "" : ", der Browser behält seine Freigabe"}`); vmFlash(`${n} entkoppelt`); }); } }
+  else { const id = VM_DEV[d][0], zu = $(id).disabled ? "gerade nicht möglich" : null, bek = !GERW.fehl[d] && !!GERW.bekannt(d, { alt: VM_GERAET[d](), vors: { h10: "Polar H", sense: "Polar Sense", oxy: "PC-60", o2: "O2" }[d] }); /* 4.5.4 */
+    if (bek) add(an ? "Jetzt neu verbinden" : "Verbinden", zu, tipp(id)); add(bek || GERW.kennt(d) ? "Andere koppeln (Auswahlfenster)" : "Koppeln und verbinden (Auswahlfenster)", zu, () => { GERW.neu = d; $(id).click(); }); }
   /* Abgleich und Kalibrieren */
   if (d === "gurt") { const w = vmCalWarum().atem; add("Kalibrieren: fünf tiefe Atemzüge", w, tipp("lvcal")); }
   if (d === "sense" || d === "h10") { const w = vmCalWarum().klopf; add("Klopfabgleich neu", w, () => { addEntry({ typ: "Abgleich", name: `Klopfabgleich von Hand angefordert (Gerätemenü ${name})`, start: Date.now() }); syncOpen("von Hand", true); }); }
@@ -10371,7 +10884,7 @@ function vmDevPop(d, name, st, stEl) { const M = vmPopNeu(""), { add, p } = M; M
   /* Trennen und entkoppeln */
   if (d !== "temp") { const T = d === "h10" ? "Der H10 trägt die Aufzeichnung; Trennen beendet sie. Dafür den roten Knopf nehmen." : null;
     add("Trennen", T || (sb && an ? null : "nicht verbunden"), () => { notiz(`${name} getrennt von Hand`); const war = sb.disabled; sb.disabled = false; sb.click(); if (war) sb.disabled = true; });
-    const bek = d === "uhr" ? !!bgDev || !!(GER.lies().uhr || {}).id : !!VM_GERAET[d](); let zwei = false;
+    const bek = d === "uhr" ? !!bgDev || GERW.kennt("uhr") : !!VM_GERAET[d]() || GERW.kennt(d); let zwei = false;
     add("Entkoppeln", d === "h10" && hrWanted ? "erst nach dem Ende der Aufzeichnung" : bek ? null : "kein Gerät gemerkt", b => { if (!zwei) { zwei = true; b.textContent = "Wirklich entkoppeln? Noch einmal drücken"; setTimeout(() => { zwei = false; b.textContent = "Entkoppeln"; }, 5000); return; } vmPopClose(); d === "uhr" ? bgEntkoppeln() : vmEntkoppeln(d, name); }, true); }
   if (d !== "temp" && d !== "co2") add("Alle Geräte trennen und neu verbinden", null, () => { try { addEntry({ typ: "Hauptansicht", name: `Alle Geräte trennen und neu verbinden (Gerätemenü ${name})`, start: Date.now() }); } catch (e) {} btReset("Gerätemenü", true); }); /* 4.4.0 (Todo 131) */
   add("Einstellungen", null, () => vmShowMenu(true, stEl)); add("Zurück", null, () => {}); M.zeig(); }
