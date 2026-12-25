@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vitalspur 4.5.1</title>
+<title>Vitalspur 4.5.2</title>
 <style>
   body { font-family: system-ui, sans-serif; max-width: 680px; margin: 1.5rem auto; padding: 0 1rem; color: #222; background: #fafaf7; line-height: 1.5; }
   h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.2rem; }
@@ -134,7 +134,7 @@ button.ksTap { outline: 3px solid #888; outline-offset: 1px; filter: brightness(
 #vmBig { display: grid; grid-template-columns: repeat(4, 1fr); gap: .3rem; margin-top: .3rem; } #vmBig button { margin: 0; padding: .45rem .2rem; font-size: .9rem; line-height: 1.2; }
 #vmSmall { display: grid; grid-template-columns: repeat(6, 1fr); gap: .3rem; margin-top: .3rem; } #vmSmall button { margin: 0; padding: .35rem .1rem; font-size: .8rem; }
 #vmBig #vmRec.on { background: #8b1d1d !important; color: #fff !important; border-color: #8b1d1d !important; } #vmBig #vmPhase.nightsw { background: #000 !important; color: #f0f3f6 !important; border: 2px solid #c9d1d9 !important; } #vmBig #vmPhase.daysw { background: #8fd0ff !important; color: #0d1117 !important; border: 2px solid #8fd0ff !important; } /* 3.1.2: Punkt 97 */
-#vmLive #lvcv { touch-action: manipulation; } #vmLive #lvekg { height: 96px !important; }
+#vmLive #lvcv { touch-action: manipulation; } #vmLive #lvekg { --ueber: 60px; height: 156px !important; margin-top: -56px !important; position: relative; pointer-events: none; }
 #vmenu > #vmBack { position: sticky; top: 4.6rem; z-index: 9; }
 /* 3.1.1 */
 body.vmq #recbar { display: none; } /* Punkt 76 */ body.vmq { background: #0d1117; } /* Punkt 84 */
@@ -157,7 +157,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
   #vmDev { grid-template-columns: repeat(4, 1fr); gap: .2rem; margin: .2rem 0; } #vmDev button { padding: .12rem .1rem; font-size: .78rem; }
   #vmNum #lvnum { grid-template-columns: repeat(2, 1fr); gap: 0 .5rem; font-size: .66rem; } #vmNum #lvnum span { line-height: 1.02; } #vmNum #lvnum b { font-size: 1.05rem; }
   #vmBig { grid-template-columns: repeat(2, 1fr); gap: .2rem; } #vmBig button { padding: .25rem .1rem; font-size: .8rem; }
-  #vmSmall { grid-template-columns: repeat(3, 1fr); gap: .2rem; margin-top: .2rem; } #vmSmall button { padding: .2rem .05rem; font-size: .72rem; } #vmLive #lvekg { height: 84px !important; }
+  #vmSmall { grid-template-columns: repeat(3, 1fr); gap: .2rem; margin-top: .2rem; } #vmSmall button { padding: .2rem .05rem; font-size: .72rem; } #vmLive #lvekg { --ueber: 50px; height: 134px !important; margin-top: -46px !important; }
 }
 </style>
 <script>
@@ -177,7 +177,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="recbar" class="off">● Aufzeichnung gestoppt</div>
 <div id="dirwarn">Speicherordner nicht freigegeben. Die Daten bleiben im Gerätespeicher, bis der Ordner wieder freigegeben ist.<br><button id="dirbtn">Ordner freigeben</button></div>
 <div id="vmain" class="day">
-  <div id="vmHead"><b id="vmTitle">Vitalspur 4.5.1</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
+  <div id="vmHead"><b id="vmTitle">Vitalspur 4.5.2</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
   <div id="kswarn"><b>Kartenspeicher</b> <span id="kswarnTxt"></span><br><button id="ksbtn">Ordner freigeben und nachschreiben</button></div>
   <div id="ksLine" class="ok">Karte: bereit</div>
   <div id="vmDev"><button data-d="h10"><i>●</i>H10</button><button data-d="sense"><i>●</i>Sense</button><button data-d="gurt"><i>●</i>Atem</button><button data-d="oxy"><i>●</i>Oxy</button><button data-d="uhr"><i>●</i>Uhr</button><button data-d="temp"><i>●</i>Temp</button><button data-d="o2"><i>●</i>O2Ring</button><button data-d="co2"><i>●</i>CO₂</button></div>
@@ -192,7 +192,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="vmPop"><div id="vmPopIn"></div></div>
 <div id="vmenu" style="display:none">
 <button id="vmBack">◀ Zur Hauptansicht</button>
-<h1>Vitalspur 4.5.1</h1>
+<h1>Vitalspur 4.5.2</h1>
 <div id="verbanner"></div>
 <div class="hint">Herz, Atmung, Bewegung, Klang und Musik mit derselben Uhr, für Tag und Nacht. Die App schreibt alle 5 Minuten in den Speicherordner.</div>
 
@@ -1124,7 +1124,8 @@ document.getElementById("co2connect").addEventListener("click", () => co2Connect
   window.addEventListener("error", e => note((e.message || "") + (e.lineno ? ` (Zeile ${e.lineno})` : "")));
   window.addEventListener("unhandledrejection", e => note(e.reason && (e.reason.message || e.reason)));
 })();
-/* ===== 2.7: EKG mit fester Achse −600 bis +1000 µV um die mitlaufende Grundlinie, Pfeil mit Wert bei Spitzen außerhalb ===== */
+/* ===== 2.7: EKG mit fester Achse −600 bis +1000 µV um die mitlaufende Grundlinie, Pfeil mit Wert bei Spitzen außerhalb =====
+   4.5.2: o.oben (nur Liveansicht) lässt Spitzen bis zu diesem Wert über das Feld hinausragen, der Pfeil steht dann dort. Bei Dauerstörung (mehr als vier getrennte Spitzen über HI in 1 s) endet die Kurve wie sonst bei HI. */
 function ekgAxisDraw(g, t, v, i0, i1, X, y0, y1, o) {
   o = o || {}; const LO = -600, HI = 1000, H = y1 - y0, Y = u => y1 - (u - LO) / (HI - LO) * H, n = i1 - i0; if (n < 2) return;
   /* Grundlinie: Median je 2 s, linear dazwischen */
@@ -1136,14 +1137,16 @@ function ekgAxisDraw(g, t, v, i0, i1, X, y0, y1, o) {
   [-500, 0, 500, 1000].forEach(u => { const y = Y(u); g.strokeStyle = u === 0 ? (o.grid0 || "#ccc") : (o.grid || "#eee"); g.beginPath(); g.moveTo(o.xl, y); g.lineTo(o.xr, y); g.stroke(); g.fillStyle = o.lab || "#888"; g.fillText((u > 0 ? "+" : "") + u, o.xr - 30, y - 1); });
   g.fillStyle = o.lab || "#888"; g.fillText("µV", o.xr - 30, y0 + 9);
   /* Kurve, abgeschnitten am Rand */
+  const st = []; if (o.oben) { const an = []; let e = false; for (let k = i0; k < i1; k++) { const u = v[k] - base(t[k]) > HI; if (u && !e) an.push([t[k], t[k]]); if (u) an[an.length - 1][1] = t[k]; e = u; } for (let j = 4; j < an.length; j++) if (an[j][0] - an[j - 4][0] <= 1000) st.push([an[j - 4][0], an[j][1]]); }
+  const grenze = tt => o.oben && !st.some(q => tt >= q[0] && tt <= q[1]) ? o.oben : HI;
   g.strokeStyle = o.col || "#444"; g.lineWidth = o.lw || 0.9; g.beginPath(); const clip = [];
-  for (let k = i0; k < i1; k++) { const u = v[k] - base(t[k]), x = X(t[k]); let y = Y(u); if (u > HI || u < LO) { clip.push([x, u, t[k]]); y = u > HI ? y0 : y1; } k === i0 ? g.moveTo(x, y) : g.lineTo(x, y); }
+  for (let k = i0; k < i1; k++) { const u = v[k] - base(t[k]), x = X(t[k]); let y = Y(u); if (u > HI || u < LO) { const G = u > HI ? grenze(t[k]) : HI; if (u > G || u < LO) { clip.push([x, u, t[k], G]); y = u > G ? Y(G) : y1; } } k === i0 ? g.moveTo(x, y) : g.lineTo(x, y); }
   g.stroke();
   /* Pfeile: je zusammenhängender Strecke außerhalb der größte Wert */
-  let lastLx = -1e9, run = null; const flush = () => { if (!run) return; const [x, u] = run, up = u > 0, ya = up ? y0 : y1;
+  let lastLx = -1e9, run = null; const flush = () => { if (!run) return; const [x, u, , G] = run, up = u > 0, ya = up ? Y(G) : y1;
     g.fillStyle = o.arrow || "#c0392b"; g.beginPath(); if (up) { g.moveTo(x - 4, ya + 6); g.lineTo(x + 4, ya + 6); g.lineTo(x, ya); } else { g.moveTo(x - 4, ya - 6); g.lineTo(x + 4, ya - 6); g.lineTo(x, ya); } g.closePath(); g.fill();
     if (x - lastLx > 40) { g.fillText(Math.round(u), x + 5, up ? ya + 9 : ya - 2); lastLx = x; } run = null; };
-  clip.forEach(c => { if (run && c[2] - run[2] < 150 && Math.sign(c[1]) === Math.sign(run[1])) { if (Math.abs(c[1]) > Math.abs(run[1])) { run[0] = c[0]; run[1] = c[1]; } run[2] = c[2]; } else { flush(); run = c.slice(); } }); flush();
+  clip.forEach(c => { if (run && c[2] - run[2] < 150 && Math.sign(c[1]) === Math.sign(run[1])) { if (Math.abs(c[1]) > Math.abs(run[1])) { run[0] = c[0]; run[1] = c[1]; run[3] = c[3]; } run[2] = c[2]; } else { flush(); run = c.slice(); } }); flush();
   g.restore();
 }
 async function readKind(k, a, b) {
@@ -2618,7 +2621,7 @@ setInterval(() => {
 function bgMsg(o) {
   const now = Date.now();
   if (o.mk === "hi") {
-    bgOff = now - o.t; bgHi = true;
+    bgOff = now - o.t; bgHi = true; bgSeit = 0;
     addEntry({ typ: "Uhr", name: `Markeruhr ${o.v} bereit, Akku ${o.bat} %, ${o.offen} Ereignisse offen, Versatz ${Math.round(bgOff)} ms`, start: now });
     batSet("Uhr", o.bat, o.bat + " %", o.bat < 15);
     bgStatus(`Uhr verbunden, Akku ${o.bat} %, ${o.offen} Ereignisse offen.`);
@@ -2660,53 +2663,67 @@ const GER = { lies() { try { return JSON.parse(localStorage.getItem("vs_geraete"
     return imSpeicher && (!g || g.id === imSpeicher.id) ? imSpeicher : null; } };
 /* Auf das Funksignal eines bekannten Geräts warten, bevor verbunden wird. Android findet ein Gerät nach einem Abbruch oft erst wieder, wenn es neu gehört wurde
    („Bluetooth Device is no longer in range“); die Auswahl von Hand sucht dabei von selbst. */
-async function btHoeren(dev, ms) { if (!dev || typeof dev.watchAdvertisements !== "function") return "Mithören nicht möglich";
-  const ac = new AbortController(); let fn = null, to = 0;
-  try { return await new Promise(res => { fn = () => res("gehört"); dev.addEventListener("advertisementreceived", fn); to = setTimeout(() => res("nicht gehört"), ms);
+async function btHoeren(dev, ms, weg) { if (!dev || typeof dev.watchAdvertisements !== "function") return "Mithören nicht möglich";
+  const ac = new AbortController(); let fn = null, to = 0, iv = 0;
+  try { return await new Promise(res => { fn = () => res("gehört"); dev.addEventListener("advertisementreceived", fn); to = setTimeout(() => res("nicht gehört"), ms); if (weg) iv = setInterval(() => { if (weg()) res("abgebrochen"); }, 300);
       Promise.resolve(dev.watchAdvertisements({ signal: ac.signal })).catch(e => { if (!ac.signal.aborted) res("Mithören nicht möglich: " + errTxt(e)); }); }); }
   catch (e) { return "Mithören nicht möglich: " + errTxt(e); }
-  finally { clearTimeout(to); try { dev.removeEventListener("advertisementreceived", fn); } catch (e) {} try { ac.abort(); } catch (e) {} } }
+  finally { clearTimeout(to); clearInterval(iv); try { dev.removeEventListener("advertisementreceived", fn); } catch (e) {} try { ac.abort(); } catch (e) {} } }
 let bgVersuch = false, bgGen = 0 /* zählt Verbinden, Trennen und Entkoppeln von Hand; ein älteres Neuverbinden hört dann auf */, bgFehl = 0, bgHand = false;
+/* 4.5.2: Die Uhr fehlt, wenn sie nach einem Abbruch seit mindestens 1 min weg ist. Dann führt ein Tipp gleich in das Auswahlfenster: Seit dem 22.12.2026 kam sie nie von selbst zurück, über die Auswahl jedes Mal.
+   bgSeit = Beginn des Abbruchs, bgWahl = Auswahlfenster offen, die Versuche im Hintergrund ruhen (eine dort verbundene Uhr verschwände aus der Auswahl). */
+const BG_FEHLT = 60000; let bgSeit = 0, bgWahl = false;
+const bgDa = () => !!(bgDev && bgDev.gatt && bgDev.gatt.connected), bgFehlt = () => bgWanted && bgSeit > 0 && !bgDa() && Date.now() - bgSeit >= BG_FEHLT;
+const bgTipp = () => bgVerbinden(bgFehlt() ? "gemerkt" : false);
 const bgSetz = d => { bgDev = d; bgListened = d; d.addEventListener("gattserverdisconnected", onBgLost); }; /* 4.5.0 */
-async function bgNeuerVersuch(hoeren, frist) { try { bgDev.gatt.disconnect(); } catch (e) {} await wait(300); const g = await btHoeren(bgDev, hoeren); try { await withTO(bgAttach(), frist, "Uhr"); } catch (e) { e.hoer = g; throw e; } return g; }
+async function bgNeuerVersuch(hoeren, frist, weg) { try { bgDev.gatt.disconnect(); } catch (e) {} await wait(300); const g = await btHoeren(bgDev, hoeren, weg); if (weg()) throw new Error("abgebrochen"); /* 4.5.2: nach Trennen nicht doch noch verbinden */
+  try { await withTO(bgAttach(), frist, "Uhr"); } catch (e) { e.hoer = g; throw e; } if (weg() && !bgWanted && !bgHand) { try { bgDev.gatt.disconnect(); } catch (e) {} } return g; }
 async function onBgLost(ev) {
   if (ev && ev.target && ev.target !== bgDev) return; /* Meldung einer früheren Uhr */
-  bgRx = null; bgHi = false; if (!bgWanted || bgReconn || bgHand) return;
-  bgReconn = true; const gen = bgGen, weg = () => gen !== bgGen || !bgReconn || !bgWanted; bgFehl = 0; bgStatus("Uhr: Verbindung verloren, verbinde neu …"); addEntry({ typ: "Uhr", name: "Verbindung verloren", start: Date.now() });
+  bgRx = null; bgHi = false; if (!bgWanted || bgReconn || bgHand || bgWahl) return;
+  bgReconn = true; const gen = bgGen, weg = () => gen !== bgGen || !bgReconn || !bgWanted; bgFehl = 0; bgStatus("Uhr: Verbindung verloren, verbinde neu …"); addEntry({ typ: "Uhr", name: bgSeit ? "Versuche im Hintergrund gehen weiter" : "Verbindung verloren", start: Date.now() }); if (!bgSeit) bgSeit = Date.now();
   /* 2.9.9: nicht nach 60 Versuchen aufgeben. Zeile im Protokoll beim ersten und dann bei jedem zehnten Fehlschlag, keine Ansage. Die Marker bleiben so lange auf der Uhr gespeichert.
      4.5.1: vor jedem Versuch auf die Uhr hören (bis 15 s), Frist 25 s statt 10 s (von Hand brauchte die Uhr 4 bis 12 s), Pause höchstens 1 min. Anlass: 22.12.2026, über 20 Versuche in 8 min ohne Erfolg. */
   try { for (let i = 0; !weg(); i++) { await btrFrei(); if (weg()) return;
       if (bgHi && bgDev && bgDev.gatt.connected) return; /* 4.5.0: der Bluetooth-Eingriff hat die Uhr schon zurückgeholt */
       bgVersuch = true;
-      try { const g = await bgNeuerVersuch(15000, 25000); if (weg()) return; addEntry({ typ: "Uhr", name: `Wieder verbunden (Versuch ${i + 1}, von selbst, Uhr ${g})`, start: Date.now() }); return; }
-      catch (e) { if (weg()) return; bgRx = null; bgFehl = i + 1; if (i === 0 || i % 10 === 9) addEntry({ typ: "Uhr", name: `Neuverbinden Versuch ${i + 1} fehlgeschlagen: ${errTxt(e)} (Uhr ${e.hoer || "nicht gesucht"}), versuche weiter`, start: Date.now() });
-        bgStatus(`Uhr nicht verbunden seit ${i + 1} Versuchen, versuche weiter. „Jetzt neu verbinden“ versucht es sofort. Die Marker bleiben auf der Uhr gespeichert.`); }
+      try { const g = await bgNeuerVersuch(15000, 25000, weg); if (weg()) return; addEntry({ typ: "Uhr", name: `Wieder verbunden (Versuch ${i + 1}, von selbst, Uhr ${g})`, start: Date.now() }); return; }
+      catch (e) { if (weg()) return; bgRx = null; bgFehl = i + 1; if (i === 0 || i % 10 === 9) addEntry({ typ: "Uhr", name: `Neuverbinden Versuch ${i + 1} fehlgeschlagen: ${errTxt(e)} (Uhr ${e.hoer || "nicht gesucht"}, Suche ${CO2.wanted ? "neben dem CO₂-Gerät" : "allein"}, Seite ${document.visibilityState === "visible" ? "im Vordergrund" : "im Hintergrund"}), versuche weiter`, start: Date.now() });
+        bgStatus(`Uhr nicht verbunden seit ${i + 1} Versuchen, versuche weiter. Ein Tipp auf „Uhr“ öffnet nach 1 min die Auswahl. Die Marker bleiben auf der Uhr gespeichert.`); }
       finally { bgVersuch = false; }
       if (!btrOn()) await btFrisch("Uhr", bgDev, i + 1, bgSetz, "Uhr"); if (weg()) return;
       const pz = Math.min(60000, 5000 * 2 ** Math.min(4, Math.floor(i / 6))), t9 = Date.now(); while (!weg() && Date.now() - t9 < pz) await wait(1000); } }
-  finally { if (gen === bgGen) { bgReconn = false; if (bgHi || (bgDev && bgDev.gatt && bgDev.gatt.connected)) { bgFehl = 0; bgKnoepfe(); } } }
+  finally { if (gen === bgGen) { bgReconn = false; if (bgHi || bgDa()) { bgFehl = 0; bgSeit = 0; bgKnoepfe(); } } }
 }
 function bgKnoepfe() { const b = $("bgconnect"); if (b) b.textContent = bgWanted ? "Uhr neu verbinden" : "Uhr verbinden"; if ($("bgstop")) $("bgstop").disabled = !bgWanted; }
-/* 4.5.1: Verbinden von Hand. Ohne „auswahl“ nimmt Vitalspur die zuletzt verbundene Uhr, ganz ohne Auswahlfenster; ist keine bekannt, öffnet sich die Auswahl im selben Tipp. */
+/* 4.5.1: Verbinden von Hand. Ohne „auswahl“ nimmt Vitalspur die zuletzt verbundene Uhr, ganz ohne Auswahlfenster; ist keine bekannt, öffnet sich die Auswahl im selben Tipp.
+   4.5.2: „gemerkt“ öffnet die Auswahl nur mit der zuletzt verbundenen Uhr (genauer Name). Vor requestDevice darf nichts abgewartet werden, sonst gilt der Tipp nicht mehr. */
 async function bgVerbinden(auswahl) {
   if (!navigator.bluetooth) { bgStatus("Bluetooth ist in diesem Browser nicht verfügbar."); return false; }
   if (bgHand && !auswahl) { bgStatus("Uhr verbindet schon, bitte warten …"); try { vmFlash("Uhr verbindet schon, bitte warten …"); } catch (e) {} return false; }
   if (btrOn()) { bgStatus("Alle Geräte werden gerade neu verbunden, die Uhr ist dabei."); try { vmFlash("Alle Geräte werden gerade neu verbunden, die Uhr ist dabei."); } catch (e) {} return false; }
-  const war = bgWanted; let dev = null, bekannt = false, gen = -1;
+  if (bgWahl) return false;
+  const war = bgWanted, t0 = Date.now(); let dev = null, bekannt = false, gen = -1, tw = 0, ruht = -1, to = 0;
+  const weiter = () => { clearTimeout(to); if (ruht < 0) return; bgWahl = false; if (ruht === bgGen && bgWanted && !bgDa()) onBgLost(); ruht = -1; };
   try {
     if (!auswahl) { dev = await GER.hol("uhr", "Bangle", bgDev); bekannt = !!dev; }
-    if (!dev) dev = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "Bangle" }], optionalServices: [NUS] });
+    if (!dev) { const nm = auswahl === "gemerkt" ? (GER.lies().uhr || {}).name || (bgDev && bgDev.name) || "" : "";
+      if (auswahl && war && !bgDa()) { ruht = ++bgGen; bgWahl = true; bgReconn = false; bgHand = false; try { bgDev.gatt.disconnect(); } catch (e) {} to = setTimeout(weiter, BG_FEHLT); }
+      dev = await navigator.bluetooth.requestDevice({ filters: [nm ? { name: nm } : { namePrefix: "Bangle" }], optionalServices: [NUS] }); tw = Date.now(); clearTimeout(to); if (ruht >= 0) { bgWahl = false; ruht = -1; } }
     gen = ++bgGen; bgReconn = false; bgHand = true; const alt = bgDev;
     if (alt && alt !== dev) { try { alt.gatt.disconnect(); } catch (e) {} } bgSetz(dev); GER.merk("uhr", dev);
     let g = "gewählt";
-    if (bekannt) { bgStatus("Suche die bekannte Uhr …"); try { vmFlash("Uhr wird verbunden …"); } catch (e) {} g = await bgNeuerVersuch(10000, 20000); } else { bgStatus("Verbinde …"); await withTO(bgAttach(), 25000, "Uhr"); }
+    if (bekannt) { bgStatus("Suche die bekannte Uhr …"); try { vmFlash("Uhr wird verbunden …"); } catch (e) {} g = await bgNeuerVersuch(10000, 20000, () => gen !== bgGen); } else { bgStatus("Verbinde …"); await withTO(bgAttach(), 25000, "Uhr"); }
     if (gen !== bgGen) { if (!bgWanted && !bgHand) try { dev.gatt.disconnect(); } catch (e) {} return false; } /* inzwischen von Hand getrennt */
-    bgWanted = true; bgFehl = 0; addEntry({ typ: "Uhr", name: "Verbunden: " + (dev.name || "Bangle"), start: Date.now() }); addEntry({ typ: "Uhr", name: "Verbindung von Hand hergestellt" + (bekannt ? ` (bekannte Uhr ohne Auswahl, ${g})` : ""), start: Date.now() + 1 });
+    bgWanted = true; bgFehl = 0; bgSeit = 0; const sek = t => Math.round((Date.now() - t) / 1000); addEntry({ typ: "Uhr", name: "Verbunden: " + (dev.name || "Bangle"), start: Date.now() }); addEntry({ typ: "Uhr", name: "Verbindung von Hand hergestellt" + (bekannt ? ` (bekannte Uhr ohne Auswahl, ${g}, ${sek(t0)} s nach dem Tipp)` : ` (${auswahl === "gemerkt" ? "gemerkte Uhr im Auswahlfenster" : "Auswahlfenster"}, ${sek(t0)} s nach dem Tipp, ${sek(tw)} s nach der Auswahl)`), start: Date.now() + 1 });
     if (!bgHi) bgStatus("Uhr verbunden, warte auf die Markeruhr …"); return true;
   } catch (e) {
+    if (gen < 0 && auswahl === "gemerkt") { const zu = e && e.name === "NotFoundError"; addEntry({ typ: "Uhr", name: `Auswahlfenster ohne Uhr geschlossen (${Math.round((Date.now() - t0) / 1000)} s nach dem Tipp${zu ? "" : ", " + errTxt(e)})`, start: Date.now() });
+      if (!bgDa()) try { vmFlash("Keine Uhr gewählt. Stand sie nicht in der Liste: „Uhr“ lange drücken, „Andere Uhr koppeln“."); } catch (x) {} }
+    if (gen < 0) weiter();
     if (gen >= 0 && gen !== bgGen) return false; /* inzwischen getrennt, entkoppelt oder neu begonnen */
     bgStatus("Verbindung nicht möglich: " + errTxt(e)); if (gen >= 0) addEntry({ typ: "Uhr", name: `Verbinden von Hand fehlgeschlagen${bekannt ? " (bekannte Uhr" + (e && e.hoer ? ", " + e.hoer : "") + ")" : ""}: ${errTxt(e)}`, start: Date.now() });
-    if (bekannt) { try { bgDev.gatt.disconnect(); } catch (x) {} try { vmUhrFehlt(errTxt(e)); } catch (x) {} } return false;
+    if (bekannt) { try { bgDev.gatt.disconnect(); } catch (x) {} if (!bgFehlt()) { try { vmUhrFehlt(errTxt(e)); } catch (x) {} } } return false;
   } finally { if (gen >= 0 && gen === bgGen) { bgHand = false; bgKnoepfe(); if (war && !(bgDev && bgDev.gatt && bgDev.gatt.connected)) { bgWanted = true; setTimeout(() => { if (gen === bgGen) onBgLost(); }, 500); } } }
 }
 /* Entkoppeln: trennen, vergessen und die Freigabe im Browser zurückgeben (soweit er das kann). Danach fragt der nächste Tipp wieder nach dem Gerät. */
@@ -2716,10 +2733,10 @@ async function bgEntkoppeln() { const d = bgDev || await GER.hol("uhr", "Bangle"
 function bgBind() {
   const b = $("bgconnect"); if (!b) return;
   try { const f = localStorage.getItem("bangle_felder"); if (f !== null) $("bgfelder").value = f; const l = localStorage.getItem("bangle_licht"); if (l !== null) $("bglicht").value = l; } catch (e) {}
-  b.addEventListener("click", () => bgVerbinden(false)); $("bgneu").addEventListener("click", () => bgVerbinden(true)); $("bgweg").addEventListener("click", bgEntkoppeln);
+  b.addEventListener("click", bgTipp); $("bgneu").addEventListener("click", () => bgVerbinden(true)); $("bgweg").addEventListener("click", bgEntkoppeln);
   $("stoeend").addEventListener("click", () => { const n = stoeEnde(); bgStatus(n ? "Offene Störung beendet. Sie zählt als einzelner Zeitpunkt." : "Es ist keine Störung offen."); }); /* 4.5.0 (A7) */
   $("bgstop").addEventListener("click", () => {
-    bgWanted = false; bgGen++; bgReconn = false; bgHand = false; bgFehl = 0; try { bgDev?.gatt.disconnect(); } catch (e) {}
+    bgWanted = false; bgGen++; bgReconn = false; bgHand = false; bgFehl = 0; bgSeit = 0; bgWahl = false; try { bgDev?.gatt.disconnect(); } catch (e) {}
     addEntry({ typ: "Uhr", name: "Getrennt", start: Date.now() }); bgStatus("Getrennt. Marker ohne Verbindung bleiben auf der Uhr und kommen beim nächsten Verbinden."); $("bgstop").disabled = true; $("bgconnect").textContent = "Uhr verbinden"; flush();
   });
   const upd = () => { try { localStorage.setItem("bangle_felder", $("bgfelder").value); localStorage.setItem("bangle_licht", $("bglicht").value); } catch (e) {} if (bgHi) bgSend(`MK.set(${JSON.stringify({ felder: bgFelder(), licht: bgLicht() })})`); };
@@ -5764,7 +5781,7 @@ async function vsDiagnose() {
 $("diagbtn").addEventListener("click", vsDiagnose);
 
 /* ===== 2.9: Leiste unten festhalten (Ecosia blendet die Adressleiste unten ein) ===== */
-const VS_VERSION = "4.5.1";
+const VS_VERSION = "4.5.2";
 function barPin() { try { const b = $("vsbar"), vv = window.visualViewport; if (!b || !vv) return;
   const off = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); const tr = off > 0 ? `translateY(${-off}px)` : "";
   if (b.style.transform !== tr) b.style.transform = tr; } catch (e) {} }
@@ -7226,17 +7243,17 @@ function vs21Wire() {
 }
 vs21Wire();
 
-/* 2.5: EKG der letzten 8 s unter der Liveansicht */
+/* 2.5: EKG der letzten 8 s unter der Liveansicht. 4.5.2: Die Fläche reicht um --ueber nach oben, durchsichtig über das Feld „Bewegung“; dort hinein ragen Spitzen bis +2500 µV. */
 function lvEkgDraw() {
   const cv = $("lvekg"); if (!cv) return; const show = lv.on && lvVisible(); cv.style.display = show ? "block" : "none"; if (!show) return;
-  const r = window.devicePixelRatio || 1, Wc = cv.clientWidth, Hc = cv.clientHeight; if (cv.width !== Math.round(Wc * r)) { cv.width = Math.round(Wc * r); cv.height = Math.round(Hc * r); }
-  const g = cv.getContext("2d"); g.setTransform(r, 0, 0, r, 0, 0); const night = true /* 3.1.1 */, bg = night ? "#0d1117" : "#ffffff", fg = night ? "#8b949e" : "#555", ln = night ? "#f2f2f2" : "#222";
+  const r = window.devicePixelRatio || 1, Wc = cv.clientWidth, Hv = cv.clientHeight, UE = parseFloat(getComputedStyle(cv).getPropertyValue("--ueber")) || 0, Hc = Hv - UE; if (cv.width !== Math.round(Wc * r) || cv.height !== Math.round(Hv * r)) { cv.width = Math.round(Wc * r); cv.height = Math.round(Hv * r); }
+  const g = cv.getContext("2d"); g.setTransform(r, 0, 0, r, 0, Math.round(UE * r)); g.clearRect(0, -UE - 1, Wc, UE + 1); const night = true /* 3.1.1 */, bg = night ? "#0d1117" : "#ffffff", fg = night ? "#8b949e" : "#555", ln = night ? "#f2f2f2" : "#222";
   g.fillStyle = bg; g.fillRect(0, 0, Wc, Hc); g.fillStyle = fg; g.font = "11px system-ui, sans-serif"; g.fillText("8 s", 6, 13);
   const now = lv.frozen || Date.now(); if (!lvE.t.length || now - lvE.last > 5000) { g.fillText("kein EKG", Wc / 2 - 25, Hc / 2); return; }
   const tEnd = lvE.t[lvE.t.length - 1], a = tEnd - 8000; let i0 = lvE.t.length - 1; while (i0 > 0 && lvE.t[i0 - 1] >= a) i0--;
   const L = 6, W = Wc - 12, X = t => L + (t - a) / 8000 * W;
   g.strokeStyle = night ? "#21262d" : "#eee"; g.lineWidth = 1; for (let s = Math.ceil(a / 1000) * 1000; s < tEnd; s += 1000) { g.beginPath(); g.moveTo(X(s), 16); g.lineTo(X(s), Hc); g.stroke(); }
-  ekgAxisDraw(g, lvE.t, lvE.v, i0, lvE.t.length, X, 18, Hc - 4, { xl: L, xr: Wc - 2, col: ln, lw: 1.2, grid: night ? "#21262d" : "#eee", grid0: night ? "#30363d" : "#ccc", lab: fg, arrow: night ? "#ffa198" : "#c0392b" });
+  ekgAxisDraw(g, lvE.t, lvE.v, i0, lvE.t.length, X, 18, Hc - 4, { oben: UE ? 2500 : 0, xl: L, xr: Wc - 2, col: ln, lw: 1.2, grid: night ? "#21262d" : "#eee", grid0: night ? "#30363d" : "#ccc", lab: fg, arrow: night ? "#ffa198" : "#c0392b" });
 }
 setInterval(() => { try { lvEkgDraw(); } catch (e) {} }, 500);
 /* 2.5: Akku des Vernier-Atemgurts, alle 10 min, Hinweis ohne Ton unter 20 % */
@@ -10194,7 +10211,7 @@ function vmSaveText() {
 function vmInfoShow() { const el = document.getElementById("vmInfo"); if (!el) return; const x = [];
   if (VMX.flash && Date.now() - VMX.flashT < 6000) x.push(VMX.flash);
   try { if (typeof rbBusy !== "undefined" && rbBusy && !rbHas()) x.push("Atem: " + (($("rbstatus") || {}).textContent || "verbindet …")); } catch (e) {}
-  try { if (bgWanted && bgReconn && bgFehl >= 3 && !bgHand) x.push("Uhr nicht verbunden: „Uhr“ antippen, dann „Jetzt neu verbinden“"); } catch (e) {} /* 4.5.1 */
+  try { if (bgFehlt() && !bgHand && !btrOn()) x.push("Uhr fehlt, zum Verbinden antippen"); } catch (e) {} /* 4.5.2, ohne Ansage */
   try { const on = anyActive(); if (on) { const sv = vmSaveText(); if (sv && (sv.busy || Date.now() - VMX.saveT < 20000)) x.push(sv.txt); }
     const s = on && typeof statusLine === "function" ? statusLine() : ""; if (s && /unterbroch|kein|getrennt|fehlt/i.test(s)) x.push(s); } catch (e) {}
   const lg = [];
@@ -10247,7 +10264,7 @@ async function vmEntkoppeln(d, name) { const dev = VM_GERAET[d](), sb = VM_STOP[
 function vmDevPop(d, name, st, stEl) { const M = vmPopNeu(""), { add, p } = M; M.h.style.whiteSpace = "pre-line"; VMP.d = d; VMP.name = name; VMP.stEl = stEl; M.h.textContent = vmStandText(d, name, stEl);
   const an = st !== "off", tipp = id => () => $(id).click(), notiz = t => { try { addEntry({ typ: "Hauptansicht", name: t + " (Gerätemenü)", start: Date.now() }); } catch (e) {} }, sb = VM_STOP[d] && $(VM_STOP[d]);
   /* Verbinden und koppeln */
-  if (d === "uhr") { add(an ? "Jetzt neu verbinden" : "Verbinden", null, () => { notiz("Uhr verbinden"); bgVerbinden(false); }); add("Andere Uhr koppeln (Auswahlfenster)", null, () => { notiz("Andere Uhr koppeln"); bgVerbinden(true); }); }
+  if (d === "uhr") { add(bgFehlt() ? "Uhr zurückholen (Auswahlfenster)" : an ? "Jetzt neu verbinden" : "Verbinden", null, () => { notiz("Uhr verbinden"); bgTipp(); }); add("Andere Uhr koppeln (Auswahlfenster)", null, () => { notiz("Andere Uhr koppeln"); bgVerbinden(true); }); }
   else if (d === "gurt") { if (rbBle && !rbDev && !rbReuseBad) add(an ? "Jetzt neu verbinden" : "Verbinden", null, tipp("rbconnect")); add(rbBle ? "Anderen Atemgurt koppeln (Auswahlfenster)" : "Koppeln (Auswahlfenster)", null, () => { rbReuseBad = true; $("rbconnect").click(); }); }
   else if (d === "temp") { add($("tpget").textContent, $("tpget").disabled ? "gerade nicht möglich" : null, tipp("tpget")); add($("tp2get").textContent, $("tp2get").disabled ? "gerade nicht möglich" : null, tipp("tp2get"));
     add($("ruconnect").textContent, $("ruconnect").disabled ? "gerade nicht möglich" : null, tipp("ruconnect")); add("Ruuvi trennen", ruWanted ? null : "nicht verbunden", () => { notiz("Ruuvi getrennt von Hand"); $("rustop").disabled = false; $("rustop").click(); }); }
@@ -10274,10 +10291,10 @@ function vmDevPop(d, name, st, stEl) { const M = vmPopNeu(""), { add, p } = M; M
   add("Einstellungen", null, () => vmShowMenu(true, stEl)); add("Zurück", null, () => {}); M.zeig(); }
 /* 4.5.1: die bekannte Uhr hat sich nicht gemeldet. Das Auswahlfenster braucht einen neuen Tipp. */
 function vmUhrFehlt(warum) { if (vmPopOffen()) { vmFlash("Uhr nicht erreicht"); return; } const M = vmPopNeu(`Die Uhr ist nicht erreichbar (${warum}). Liegt sie in der Nähe und ist sie an?`);
-  M.add("Noch einmal versuchen", null, () => bgVerbinden(false)); M.add("Uhr neu suchen (Auswahlfenster)", null, () => bgVerbinden(true)); M.add("Zurück", null, () => {}); M.zeig(); }
+  M.add("Noch einmal versuchen", null, bgTipp); M.add("Uhr neu suchen (Auswahlfenster)", null, () => bgVerbinden(true)); M.add("Zurück", null, () => {}); M.zeig(); }
 /* 4.5.1: lesbare Zeit und Hinweise zum Herzrhythmus. Von selbst erscheint das Fenster nur, wenn nichts aufzeichnet und kein Abschluss läuft. */
 function vmHerzPop(neu) { const M = vmPopNeu(neu ? "Hinweis zum Herzrhythmus" : "EKG: lesbare Zeit und Rhythmus"), x = HZS.last, dz = e => `${dstamp(new Date(e))} ${stamp(new Date(e)).slice(0, 5)}`;
-  if (!neu) { M.grund(x ? `Letzter Bericht (${x.art}, ${dz(x.a)} bis ${dz(x.b)} Uhr): ${hzZeile(x)}.` + (x.geprueft_s === null ? " Rhythmus nicht geprüft." : ` Rhythmus prüfbar in ${hzStd(x.geprueft_s)}.`) : "Noch kein Bericht mit 4.5.1. Die Werte entstehen beim Abschluss von Tag, Nacht oder Session.");
+  if (!neu) { M.grund(x ? `Letzter Bericht (${x.art}, ${dz(x.a)} bis ${dz(x.b)} Uhr): ${hzZeile(x)}.` + (x.geprueft_s === null ? " Rhythmus nicht geprüft." : ` Rhythmus prüfbar in ${hzStd(x.geprueft_s)}.`) : "Noch kein Bericht ab 4.5.1. Die Werte entstehen beim Abschluss von Tag, Nacht oder Session.");
     M.grund("Kurze Episoden, gestörte Strecken und etwa jeder vierte Abschnitt mit Flattern werden nicht erkannt. Forschung mit einer Ableitung, keine Diagnose."); }
   const H = (neu ? HZS.hin.filter(h => !h.gesehen) : HZS.hin).slice().reverse();
   for (const h of H) { M.titel(`${dz(h.von)} bis ${dz(h.bis)} Uhr`); const t = document.createElement("div"); t.textContent = hzText(h); M.p.appendChild(t);
@@ -10292,8 +10309,8 @@ function vmCalPop() { const M = vmPopNeu("Kalibrieren und abgleichen"), w = vmCa
   M.add("Sense: Klopfabgleich neu", w.klopf, () => { addEntry({ typ: "Abgleich", name: "Klopfabgleich von Hand angefordert (Hauptansicht)", start: Date.now() }); syncOpen("von Hand", true); }); M.add("Zurück", null, () => {}); M.zeig(); }
 /* 4.5.1: ein Geräteknopf: kurz = verbinden (wenn aus), sonst Menü; lang = immer Menü */
 function vmKnopf(b) { const d = b.dataset.d, [cb, stEl] = VM_DEV[d]; let to = 0, x0 = 0, y0 = 0, schluck = 0; const name = () => (b.childNodes[1] ? b.childNodes[1].textContent : b.textContent).trim();
-  const tipp = lang => { const st = vmDevState(d), geht = !lang && st === "off" && cb && $(cb) && !$(cb).disabled; /* 3.1.1: jeder Tipp ins Protokoll (Punkt 77) */
-    try { addEntry({ typ: "Hauptansicht", name: `${lang ? "Langer Druck" : "Tipp"} ${name()}: Zustand ${({ off: "aus", wait: "wartet", ok: "läuft", nocal: "läuft, ohne Klopfabgleich" })[st] || st} → ${geht ? "Verbinden" : !lang && st === "off" && cb && $(cb) && $(cb).disabled ? "Knopf gesperrt, Menü" : "Menü"}`, start: Date.now() }); } catch (e) {}
+  const tipp = lang => { const st = vmDevState(d), fehlt = d === "uhr" && bgFehlt(), geht = !lang && (st === "off" || fehlt) && cb && $(cb) && !$(cb).disabled; /* 3.1.1: jeder Tipp ins Protokoll (Punkt 77) */
+    try { addEntry({ typ: "Hauptansicht", name: `${lang ? "Langer Druck" : "Tipp"} ${name()}: Zustand ${({ off: "aus", wait: "wartet", ok: "läuft", nocal: "läuft, ohne Klopfabgleich" })[st] || st} → ${geht && fehlt ? "Auswahl der gemerkten Uhr" : geht ? "Verbinden" : !lang && st === "off" && cb && $(cb) && $(cb).disabled ? "Knopf gesperrt, Menü" : "Menü"}`, start: Date.now() }); } catch (e) {}
     if (geht) { $(cb).click(); return; } /* requestDevice im selben Tipp */ vmDevPop(d, name(), st, stEl); };
   const los = () => { clearTimeout(to); to = 0; }, ende = () => { los(); if (VMP.lang) { VMP.lang = 0; VMP.frei = Date.now() + 350; } };
   b.addEventListener("pointerdown", e => { if (e.button) return; los(); schluck = 0; x0 = e.clientX; y0 = e.clientY; to = setTimeout(() => { to = 0; schluck = Date.now(); VMP.lang = 1; try { navigator.vibrate && navigator.vibrate(30); } catch (x) {} tipp(true); }, 600); });
