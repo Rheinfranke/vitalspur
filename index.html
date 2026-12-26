@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vitalspur 4.5.4</title>
+<title>Vitalspur 4.5.5</title>
 <style>
   body { font-family: system-ui, sans-serif; max-width: 680px; margin: 1.5rem auto; padding: 0 1rem; color: #222; background: #fafaf7; line-height: 1.5; }
   h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.2rem; }
@@ -178,7 +178,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="recbar" class="off">● Aufzeichnung gestoppt</div>
 <div id="dirwarn">Speicherordner nicht freigegeben. Die Daten bleiben im Gerätespeicher, bis der Ordner wieder freigegeben ist.<br><button id="dirbtn">Ordner freigeben</button></div>
 <div id="vmain" class="day">
-  <div id="vmHead"><b id="vmTitle">Vitalspur 4.5.4</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
+  <div id="vmHead"><b id="vmTitle">Vitalspur 4.5.5</b><span id="vmLamp" class="off" title="Aufzeichnung">✕</span> <span id="vmClock"></span><span style="flex:1"></span><button id="vmCfg" title="Einstellungen">⚙</button><button id="vmMenu" title="Menü">☰</button></div>
   <div id="kswarn"><b>Kartenspeicher</b> <span id="kswarnTxt"></span><br><button id="ksbtn">Ordner freigeben und nachschreiben</button></div>
   <div id="ksLine" class="ok">Karte: bereit</div>
   <div id="vmDev"><button data-d="h10"><i>●</i>H10</button><button data-d="sense"><i>●</i>Sense</button><button data-d="gurt"><i>●</i>Atem</button><button data-d="oxy"><i>●</i>Oxy</button><button data-d="uhr"><i>●</i>Uhr</button><button data-d="temp"><i>●</i>Temp</button><button data-d="o2"><i>●</i>O2Ring</button><button data-d="co2"><i>●</i>CO₂</button></div>
@@ -193,7 +193,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 <div id="vmPop"><div id="vmPopIn"></div></div>
 <div id="vmenu" style="display:none">
 <button id="vmBack">◀ Zur Hauptansicht</button>
-<h1>Vitalspur 4.5.4</h1>
+<h1>Vitalspur 4.5.5</h1>
 <div id="verbanner"></div>
 <div class="hint">Herz, Atmung, Bewegung, Klang und Musik mit derselben Uhr, für Tag und Nacht. Die App schreibt alle 5 Minuten in den Speicherordner.</div>
 
@@ -208,7 +208,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
 </fieldset>
 <fieldset>
   <legend>Atemgurt (Vernier Go Direct)</legend>
-  <div class="hint">Misst die Zugkraft am Brustkorb, 10 Werte pro Sekunde.<br><b>Anlegen:</b> Nach dem Verbinden zeigt die Liveansicht die Grundspannung. Den Gurt nur so fest anlegen, dass er nicht drückt und nicht verrutscht. Kalibrieren ist freiwillig: „Kalibrieren: 5 tiefe Atemzüge“. Von selbst fragt Vitalspur nicht mehr danach. Das Mittel der fünf tiefsten Züge gilt als 100 %.</div>
+  <div class="hint">Misst die Zugkraft am Brustkorb, 10 Werte pro Sekunde.<br><b>Anlegen:</b> Vitalspur prüft die Spannung selbst und meldet sich nur, wenn der Gurt zu locker oder zu stramm sitzt. Den Gurt nur so fest anlegen, dass er nicht drückt und nicht verrutscht. Kalibrieren ist freiwillig: „Kalibrieren: 5 tiefe Atemzüge“. Von selbst fragt Vitalspur nicht mehr danach. Das Mittel der fünf tiefsten Züge gilt als 100 %.</div>
   <button class="main" id="rbconnect">Atem verbinden</button> <button id="rbstop" disabled>Atem trennen</button>
   <div id="rbstatus" class="stat"></div>
   <button class="main" id="oxconnect">Pulsoxymeter verbinden</button> <button id="oxstop" disabled>Pulsoxymeter trennen</button>
@@ -218,7 +218,7 @@ body.vmses #vmenu #note, body.vmses #vmenu #addnote { display: none !important; 
   <div id="o2status" class="stat"></div>
   <button class="main" id="co2connect">CO₂-Messgerät (SwitchBot) verbinden</button> <button id="co2stop" disabled>CO₂ beenden</button>
   <div id="co2status" class="stat"></div>
-  <div class="hint">O2Ring und CO₂-Messgerät zeichnen ab 4.1.0 nur auf (Ordner Roh auf der Karte), die Berichte nutzen sie noch nicht. Das CO₂-Messgerät braucht in Chrome die Einstellung „Experimental Web Platform features“ (chrome://flags) und liefert auf Akku etwa alle 10 Minuten einen neuen Wert.</div>
+  <div class="hint">O2Ring und CO₂-Messgerät zeichnen ab 4.1.0 nur auf (Ordner Roh auf der Karte), die Berichte nutzen sie noch nicht. Ab 4.5.5 läuft beim O2Ring S das Rohsignal (Infrarot, Rot, Bewegung) mit. Das CO₂-Messgerät braucht in Chrome die Einstellung „Experimental Web Platform features“ (chrome://flags) und liefert auf Akku etwa alle 10 Minuten einen neuen Wert.</div>
   <div><span id="rbcalst" class="stat"></span> <button class="main" id="rbcal" disabled>Kalibrieren: 5 tiefe Atemzüge</button></div>
   <div class="live"><span>Atmung (Gurt)</span><span id="breath">–</span></div>
 </fieldset>
@@ -1029,6 +1029,25 @@ async function ksReadAll(k) { try { if (await ksRoot()) { const now = Date.now()
    die Berichte nutzen sie noch nicht. Befunde: claude/Befund_O2Ring_im_Browser_2026-12-01.md, claude/Befund_SwitchBot_CO2_im_Browser_2026-12-01.md.
    o2:  { t Ankunft ms, s Lauf, sp SpO2 %, pr Puls, pi PI %, se Sensorzustand, v [Pulswelle, 125 Hz, 8 Bit; 156 = Schlagmarke] }, eine Antwort alle 250 ms
    co2: { t Ankunft ms, co2 ppm, temp °C, hum %, bat %, z Zähler des Geräts } */
+/* 4.5.5: Rohsignal des O2Ring S (Befehl 0x05), läuft immer mit. o2r: { t Ankunft der letzten Antwort ms, s Lauf, ft [Ankunft je Antwort], n [Werte je Antwort], i0 + i Infrarot, r0 + r Rot, m Bewegung (Zahl, wenn überall gleich), l 1 = Lücke möglich }
+   Verlustfrei gepackt: i0 und r0 sind die ersten Rohwerte, i und r die Differenzen zum jeweils vorigen Wert (vorn steht 0; Startwert plus Aufsummieren gibt den Rohwert). So passen die Reihen auf der Karte meist in 2 statt 4 Byte je Wert. Nichts geglättet, Stufen durch die Nachregelung im Ring bleiben drin.
+   Der Ring gibt höchstens 102 Werte je Antwort heraus; volle Antworten heißen darum „Lücke möglich“. SpO2, Puls, PI und fertige Welle (0x04) gehen vor. */
+const O2R = { MAX: 102, an: false, skip: 0, leer: 0, n: 0, luecken: 0, last: 0, abr: 0, auf: 0, b: null, li: [], lr: [], rate: [], aus: "" };
+function o2rParse(f) { const L = f[5] | (f[6] << 8); if (f[1] !== 0x05 || f.length !== 8 + L || L < 2 || o2Crc(f, 7 + L) !== f[7 + L]) return null; const n = f[7] | (f[8] << 8); if (2 + 9 * n > L) return null;
+  const d = new DataView(f.buffer, f.byteOffset + 9, 9 * n), i = new Array(n), r = new Array(n), m = new Array(n); for (let k = 0; k < n; k++) { i[k] = d.getInt32(9 * k, true); r[k] = d.getInt32(9 * k + 4, true); m[k] = d.getUint8(9 * k + 8); } return { i, r, m }; }
+const o2rDiff = a => a.map((x, k) => k ? x - a[k - 1] : 0);
+function o2rFlush() { const b = O2R.b; O2R.b = null; if (!b || !b.i.length) return; put("o2r", { t: b.ft[b.ft.length - 1], s: b.s, ft: b.ft, n: b.n, i0: b.i[0], r0: b.r[0], i: o2rDiff(b.i), r: o2rDiff(b.r), m: b.m.every(x => x === b.m[0]) ? b.m[0] : b.m, l: b.l }); }
+function o2rNimm(f) { const q = o2rParse(f); if (!q) return false; O2R.leer = 0; if (O2R.skip > 0) { O2R.skip--; return true; } const now = Date.now(), n = q.i.length; O2R.last = now; if (!n) return true;
+  const b = O2R.b || (O2R.b = { s: O2.run, ft: [], n: [], i: [], r: [], m: [], l: 0 }); b.ft.push(now); b.n.push(n); for (let k = 0; k < n; k++) { b.i.push(q.i[k]); b.r.push(q.r[k]); b.m.push(q.m[k]); O2R.li.push(q.i[k]); O2R.lr.push(q.r[k]); }
+  if (n >= O2R.MAX) { b.l = 1; O2R.luecken++; } O2R.n += n; O2R.rate.push([now, n]); while (O2R.rate.length && now - O2R.rate[0][0] > 10000) O2R.rate.shift(); if (O2R.li.length > 1200) { O2R.li.splice(0, O2R.li.length - 1200); O2R.lr.splice(0, O2R.lr.length - 1200); }
+  if (now - b.ft[0] >= 900) o2rFlush(); return true; }
+function o2rAus(warum) { if (!O2R.an) return; O2R.an = false; O2R.aus = warum; o2rFlush(); addEntry({ typ: "O2Ring", name: `Rohsignal abgeschaltet bis zum nächsten Verbinden: ${warum}`, start: Date.now() }); }
+function o2rText() { if (!O2R.an) return O2R.aus ? `Rohsignal aus: ${O2R.aus}` : ""; const R = O2R.rate, dt = R.length > 4 ? (R[R.length - 1][0] - R[0][0]) / 1000 : 0; if (!O2R.last || Date.now() - O2R.last > 5000 || !dt) return "Rohsignal: noch keine Werte";
+  return `Rohsignal ${Math.round(R.slice(1).reduce((a, x) => a + x[1], 0) / dt)} Werte je s` + (O2R.luecken ? `, ${O2R.luecken}-mal Lücke möglich` : ""); }
+/* kleine Kurve im Gerätemenü: die letzten 1200 Werte (rund 6 s), Infrarot und Rot je für sich auf die Höhe gebracht */
+function o2rMalen(c) { const g = c.getContext("2d"), W = c.width, H = c.height; g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); g.lineWidth = 2; g.font = "20px sans-serif";
+  [["Infrarot", O2R.li, "#5b2a86"], ["Rot", O2R.lr, "#b00020"]].forEach(([name, a, col], z) => { const y0 = z * H / 2, h = H / 2; g.fillStyle = col; g.fillText(name + (a.length ? " " + a[a.length - 1] : ": noch keine Werte"), 8, y0 + 22); if (a.length < 2) return;
+    let lo = Infinity, hi = -Infinity; for (const x of a) { if (x < lo) lo = x; if (x > hi) hi = x; } const s = hi > lo ? (h - 40) / (hi - lo) : 0; g.strokeStyle = col; g.beginPath(); a.forEach((x, k) => { const X = k / 1199 * W, Y = y0 + h - 8 - (x - lo) * s; k ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.stroke(); }); }
 const O2 = { S: "e8fb0001-a14b-98f9-831b-4e2941d01248", dev: null, wr: null, wanted: false, last: 0, n: 0, seq: 0, run: null, busy: false, tries: 0, val: null, skip: 0 };
 function o2Crc(a, n) { let c = 0; for (let i = 0; i < n; i++) { c ^= a[i]; for (let k = 0; k < 8; k++) c = (c & 0x80) ? ((c << 1) ^ 7) & 255 : (c << 1) & 255; } return c; }
 function o2Frame(cmd, pl) { pl = pl || []; const n = pl.length, f = new Uint8Array(8 + n); f[0] = 0xA5; f[1] = cmd; f[2] = (~cmd) & 255; f[3] = 0; f[4] = (O2.seq++) & 255; f[5] = n & 255; f[6] = n >> 8; f.set(pl, 7); f[7 + n] = o2Crc(f, 7 + n); return f; }
@@ -1040,24 +1059,31 @@ async function o2Attach() {
   const g = await O2.dev.gatt.connect(), s = await g.getPrimaryService(O2.S), cs = await s.getCharacteristics(); let wr = null, nt = null;
   for (const c of cs) { if (!wr && (c.properties.writeWithoutResponse || c.properties.write)) wr = c; if (!nt && c.properties.notify) nt = c; }
   if (!wr || !nt) throw new Error("Merkmale des O2Ring nicht gefunden");
-  let buf = new Uint8Array(0), wait1 = null; O2.skip = 2;
+  let buf = new Uint8Array(0), wait1 = null; O2.skip = 2; o2rFlush();
   nt.addEventListener("characteristicvaluechanged", e => { const v = new Uint8Array(e.target.value.buffer.slice(0)), nb = new Uint8Array(buf.length + v.length); nb.set(buf); nb.set(v, buf.length); buf = nb;
     while (buf.length >= 8) { const i = buf.indexOf(0xA5); if (i < 0) { buf = new Uint8Array(0); break; } if (i) buf = buf.slice(i); if (buf.length < 8) break; const L = buf[5] | (buf[6] << 8), tot = 8 + L; if (L > 4000) { buf = buf.slice(1); continue; } if (buf.length < tot) break;
-      const f = buf.slice(0, tot); buf = buf.slice(tot); if (wait1) { const w = wait1; wait1 = null; w(f); } } });
+      const f = buf.slice(0, tot); buf = buf.slice(tot); /* 4.5.5: eine Antwort gehört nur zur Abfrage mit demselben Befehl; Rohantworten zählen auch verspätet */
+      if (f[1] === 0x05 && O2R.an) { const ok = o2rNimm(f); if (ok && wait1 && wait1.cmd === 0x05) { const w = wait1; wait1 = null; w.f(f); } continue; }
+      if (wait1 && (wait1.cmd === f[1] || (wait1.cmd !== 0x04 && wait1.cmd !== 0x05))) { const w = wait1; wait1 = null; w.f(f); } } });
   await nt.startNotifications();
-  const ask = (cmd, pl, ms) => new Promise(async r => { let d = false; wait1 = f => { d = true; r(f); }; try { const f = o2Frame(cmd, pl); for (let i = 0; i < f.length; i += 20) { const c = f.slice(i, i + 20); if (wr.properties.writeWithoutResponse) await wr.writeValueWithoutResponse(c); else await wr.writeValue(c); } } catch (e) { wait1 = null; r(null); return; } setTimeout(() => { if (!d) { wait1 = null; r(null); } }, ms || 1200); });
+  const ask = (cmd, pl, ms) => new Promise(async r => { let d = false; const w0 = wait1 = { cmd, f: f => { d = true; r(f); } }; try { const f = o2Frame(cmd, pl); for (let i = 0; i < f.length; i += 20) { const c = f.slice(i, i + 20); if (wr.properties.writeWithoutResponse) await wr.writeValueWithoutResponse(c); else await wr.writeValue(c); } } catch (e) { wait1 = null; r(null); return; } setTimeout(() => { if (!d) { if (wait1 === w0) wait1 = null; r(null); } }, ms || 1200); });
   await ask(0xFF, [], 1000); await ask(0x10, [0x00]);
   O2.run = idstamp(new Date()); O2.tries = 0; addEntry({ typ: "O2Ring", name: "Verbunden: " + (O2.dev.name || "O2Ring") + ", Abfrage alle 250 ms", start: Date.now() });
-  (async () => { const dev = O2.dev; let leer = 0;
+  /* 4.5.5: Riss die Verbindung dreimal hintereinander binnen 2 min ab, während das Rohsignal lief, bleibt es aus, bis wieder von Hand verbunden wird */
+  Object.assign(O2R, { an: O2R.abr < 3, skip: 1, leer: 0, n: 0, luecken: 0, last: 0, auf: Date.now(), li: [], lr: [], rate: [], aus: O2R.abr < 3 ? "" : "Verbindung riss dreimal kurz nach dem Verbinden ab" });
+  if (!O2R.an) addEntry({ typ: "O2Ring", name: "Rohsignal bleibt aus: " + O2R.aus, start: Date.now() });
+  (async () => { const dev = O2.dev; let leer = 0, gut = Date.now();
     while (O2.wanted && dev.gatt.connected) { const t = performance.now(), f = await ask(0x04, [], 800);
-      if (f && f[1] === 0x04) { const r = o2Parse(f); if (r) { leer = 0; if (O2.skip > 0) O2.skip--; else { const now = Date.now(); put("o2", { t: now, s: O2.run, sp: r.sp, pr: r.pr, pi: r.pi, se: r.se, v: r.v }); O2.last = now; O2.n++; O2.val = r; } } else leer++; } else leer++;
+      if (f && f[1] === 0x04) { const r = o2Parse(f); if (r) { leer = 0; if (O2.skip > 0) O2.skip--; else { const now = Date.now(); put("o2", { t: now, s: O2.run, sp: r.sp, pr: r.pr, pi: r.pi, se: r.se, v: r.v }); O2.last = now; O2.n++; O2.val = r; } gut = Date.now(); } else leer++; } else leer++;
+      if (O2R.an && Date.now() - gut > 5000) o2rAus("SpO₂ und Puls blieben über 5 s aus");
+      if (O2R.an && O2.wanted && dev.gatt.connected) { if (!(await ask(0x05, [0x07, 0x01], 400)) && ++O2R.leer >= 20) o2rAus("20 Abfragen ohne gültige Antwort"); }
       if (leer > 40) { addEntry({ typ: "Fehler", name: "O2Ring: 10 s keine gültige Antwort, verbinde neu", start: Date.now() }); try { dev.gatt.disconnect(); } catch (e) {} break; }
-      const rest = 250 - (performance.now() - t); if (rest > 0) await wait(rest); } })();
+      const rest = 250 - (performance.now() - t); if (rest > 0) await wait(rest); } o2rFlush(); })();
 }
-function o2Hoer(d) { if (d.__vsO2) return; d.__vsO2 = true; /* 4.5.4: je Geräteobjekt nur einmal */ d.addEventListener("gattserverdisconnected", () => { if (!O2.wanted || O2.dev !== d) return; addEntry({ typ: "O2Ring", name: "Verbindung verloren", start: Date.now() }); o2Retry(); }); }
+function o2Hoer(d) { if (d.__vsO2) return; d.__vsO2 = true; /* 4.5.4: je Geräteobjekt nur einmal */ d.addEventListener("gattserverdisconnected", () => { if (!O2.wanted || O2.dev !== d) return; if (O2R.auf) { O2R.abr = O2R.an && Date.now() - O2R.auf < 120000 ? O2R.abr + 1 : O2R.an ? 0 : O2R.abr; O2R.auf = 0; } addEntry({ typ: "O2Ring", name: "Verbindung verloren", start: Date.now() }); o2Retry(); }); }
 async function o2Connect() {
   if (O2.busy) return; O2.busy = true; let w = null; const war = O2.wanted;
-  try { addEntry({ typ: "O2Ring", name: "Verbinden getippt", start: Date.now() });
+  try { O2R.abr = 0; addEntry({ typ: "O2Ring", name: "Verbinden getippt", start: Date.now() });
     w = await gerNehmen("o2", "O2Ring", { alt: O2.dev, vors: "O2", frage: () => navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "O2" }], optionalServices: [O2.S] }) }); O2.dev = w.dev; O2.wanted = true;
     o2Hoer(O2.dev);
     await gerFrist(w, o2Attach()); gerGut(w); $("o2stop").disabled = false; }
@@ -1068,7 +1094,7 @@ function o2Retry() { if (!O2.wanted || O2.rt) return; const pause = Math.min(600
   O2.rt = setTimeout(async () => { O2.rt = 0; if (btrOn()) { o2Retry(); return; } if (!O2.wanted || (O2.dev.gatt && O2.dev.gatt.connected)) return; try { await o2Attach(); addEntry({ typ: "O2Ring", name: `Wieder verbunden (Versuch ${O2.tries}, von selbst)`, start: Date.now() }); } catch (e) { if (!btrOn()) await btFrisch("O2Ring", O2.dev, O2.tries, d => { O2.dev = d; o2Hoer(d); }, "O2Ring"); o2Retry(); } }, pause); }
 function o2Stop() { O2.wanted = false; try { O2.dev && O2.dev.gatt.disconnect(); } catch (e) {} $("o2stop").disabled = true; addEntry({ typ: "O2Ring", name: `Getrennt von Hand nach ${O2.n} Antworten`, start: Date.now() }); o2Status("getrennt"); }
 setInterval(() => { if (!O2.wanted) return; const alt = Math.round((Date.now() - O2.last) / 1000), r = O2.val;
-  o2Status(O2.last && alt < 10 && r ? `O2Ring läuft · SpO₂ ${r.se === 0 || r.sp ? r.sp : "–"} % · Puls ${r.pr || "–"} · PI ${r.pi.toFixed(1).replace(".", ",")} % · ${O2.n} Antworten` : `O2Ring: keine Daten seit ${O2.last ? alt + " s" : "dem Verbinden"}`); }, 1000);
+  o2Status(O2.last && alt < 10 && r ? `O2Ring läuft · SpO₂ ${r.se === 0 || r.sp ? r.sp : "–"} % · Puls ${r.pr || "–"} · PI ${r.pi.toFixed(1).replace(".", ",")} % · ${O2.n} Antworten` + (o2rText() ? " · " + o2rText() : "") : `O2Ring: keine Daten seit ${O2.last ? alt + " s" : "dem Verbinden"}`); }, 1000);
 
 const CO2 = { CID: 0x0969, dev: null, wanted: false, seit: 0 /* 4.5.0: Beginn des Mithörens, Bezug bis zum ersten Paket */, last: 0, lastPut: 0, z: null, val: null, n: 0 };
 /* Herstellerdaten 0x0969 (16 Byte): 0–5 Adresse, 6 Zähler, 7 Akku, 8 untere 4 Bit Zehntelgrad, 9 Bit 7 Vorzeichen (gesetzt = plus) und Grad, 10 Feuchte, 13–14 CO2 (hohes Byte zuerst) */
@@ -2507,7 +2533,13 @@ function syncReuseMsg(why, c) { const at = stamp(new Date(CLK.ref.t)).slice(0, 8
   addEntry({ typ: "Abgleich", name: `Uhren von H10 und Sense durchgelaufen (Abweichung ${c.dh} und ${c.dv} ms, erlaubt ${c.tol} ms), Abgleich von ${at} Uhr gilt weiter (${why}), kein Klopfen nötig`, start: Date.now(), ref: CLK.ref.t });
   syncShow(`Abgleich von ${at} Uhr gilt weiter (${why}, Uhren durchgelaufen)`); try { masterShow(); } catch (e) {} }
 /* 2.9.2: kommt H10 oder Sense zum anderen dazu: immer Aufruf zum Klopfen, auch wenn der Abgleich schon offen ist */
-function syncPair(why) { if (!syncGate.open) syncOpen(why, true); else if (syncBereit()) say("Bitte zum Abgleich klopfen"); }
+function syncPair(why) { if (!syncGate.open) syncOpen(why, true); else if (syncBereit() && !syncRechnet()) syncAnsage(); else { syncGate.ansage = { why, t: Date.now() };
+    addEntry({ typ: "Abgleich", name: `Aufforderung zum Klopfen zurückgestellt (${why}): ${syncBereit() ? "der Abschluss rechnet noch" : "H10 und Sense liefern noch nicht beide Daten"}`, start: Date.now() }); } }
+/* 4.5.5: Ist der Abgleich schon offen und fehlen beim Verbinden noch Daten, entfiel die Ansage bisher ganz. Jetzt kommt sie einmal, sobald H10 und Sense beide Daten liefern (höchstens 15 min später). */
+function syncAnsage() { syncGate.ansage = null; say("Bitte zum Abgleich klopfen"); }
+setInterval(() => { const p = syncGate.ansage; if (!p) return; if (!syncGate.open && !syncGate.spaeter && !syncGate.pend) { syncGate.ansage = null; return; }
+  if (!hrWanted || !vWanted || Date.now() - p.t > 900000) { syncGate.ansage = null; addEntry({ typ: "Abgleich", name: `Aufforderung zum Klopfen entfällt (${p.why}): ` + (!hrWanted || !vWanted ? "H10 und Sense sind nicht beide verbunden" : "nach 15 min keine Daten"), start: Date.now() }); return; }
+  if (!syncGate.spaeter && !syncGate.pend && syncBereit() && !syncRechnet()) syncAnsage(); }, 1000);
 /* 4.3.3 (Todo 139, 142, 144): Ein Klopfabgleich wird nur verlangt, wenn er gelingen kann: H10 und Sense sind beide verbunden und haben in den letzten 20 s Daten geliefert,
    und es rechnet gerade kein Abschluss. Sonst wird die Aufforderung zurückgestellt und nachgeholt, sobald beides zutrifft (höchstens 15 min), ohne Ansage in der Zwischenzeit. */
 function syncBereit() { try { const n = Date.now(); return !!(hrWanted && vWanted && hrLast && n - hrLast < 20000 && vLast && n - vLast < 20000); } catch (e) { return false; } }
@@ -2546,7 +2578,7 @@ function syncOpen(why, announce, nachPruefung) {
   syncGate.open = true; syncGate.why = why; tapLive.c.length = 0; tapLive.f.length = 0;
   addEntry({ typ: "Abgleich", name: `Abgleich offen: ${why}`, start: Date.now() });
   syncShow(`Abgleich offen seit ${stamp(new Date()).slice(0, 8)} (${why}): fünfmal gleichmäßig klopfen`);
-  if (announce) say("Bitte zum Abgleich klopfen");
+  if (announce) syncAnsage();
 }
 
 /* Zweites ThermoPro */
@@ -2889,7 +2921,7 @@ function askWeight() {
 }
 async function stopAll() {
   calCancel("Beenden");
-  try { syncGate.pend = null; syncGate.spaeter = null; if (syncGate.open) { syncGate.open = false; syncGate.at = 0; addEntry({ typ: "Abgleich", name: "Abgleich geschlossen: Aufzeichnung beendet", start: Date.now() }); syncShow(""); } try { vmPopClose(); } catch (e) {} } catch (e) {} /* 4.3.3 (Todo 144) */
+  try { syncGate.pend = null; syncGate.spaeter = null; syncGate.ansage = null; if (syncGate.open) { syncGate.open = false; syncGate.at = 0; addEntry({ typ: "Abgleich", name: "Abgleich geschlossen: Aufzeichnung beendet", start: Date.now() }); syncShow(""); } try { vmPopClose(); } catch (e) {} } catch (e) {} /* 4.3.3 (Todo 144) */
   micWas = micOn;
   if (sleep) endSleep("Einschlafen abgebrochen (Hauptknopf)");
   if (test) { addEntry({ typ: "Testabschnitt", name: "Testablauf beendet (Hauptknopf)", start: Date.now() }); test = null; testShow(); }
@@ -3002,12 +3034,14 @@ function crashCheck() {
 }
 
 /* ================= Version 8: Ansage, Tasten, Testablauf, angepasste Atemhilfe ================= */
+/* 4.5.5: Eine neue Ansage bricht die laufende nicht mehr ab, sie folgt danach. Erst wenn die geschätzte Sprechzeit vorbei ist, wird vor dem Sprechen aufgeräumt (falls die Sprachausgabe hängt). */
+let sagBis = 0;
 function say(text) {
   try {
     if ("speechSynthesis" in window) {
       const u = new SpeechSynthesisUtterance(text); u.lang = "de-DE"; u.rate = 1; u.volume = 1;
       const v = speechSynthesis.getVoices().find(x => /^de/i.test(x.lang)); if (v) u.voice = v;
-      speechSynthesis.cancel(); speechSynthesis.speak(u);
+      const n = Date.now(); if (n >= sagBis) speechSynthesis.cancel(); sagBis = Math.max(n, sagBis) + 1500 + String(text).length * 90; speechSynthesis.speak(u);
     }
   } catch (e) {}
   addEntry({ typ: "Ansage", name: text, start: Date.now() });
@@ -6142,12 +6176,12 @@ async function rohBewExport(say) {
   addEntry({ typ: "Daten", name: `Rohdaten Bewegung gespeichert: ${name}, ${nAll} Werte, ${(blob.size / 1e6).toFixed(1).replace(".", ",")} MB, ${ort}`, start: Date.now() });
   return `${(blob.size / 1e6).toFixed(1).replace(".", ",")} MB, ${liste.length} Dateien, in ${ort}`; }
 /* ===== 3.1.2.2: alle Rohdaten aus dem Gerätespeicher exportieren, Stunde für Stunde, ohne alles im Speicher zu halten ===== */
-const ROH_BIN = ["foot", "gyro", "acc"], ROH_BIG = ["ecg", "oxw", "snd", "ppg"];
+const ROH_BIN = ["foot", "gyro", "acc"], ROH_BIG = ["ecg", "oxw", "snd", "ppg", "o2r"];
 /* 4.5.0 (A9): fester Platz je Stunde: <Kalendertag>/RohAlles/<Art>/<Art>_JJJJMMTT-HH. Fertige Dateien werden weder gelesen noch geschrieben.
    Fertig: der Export, der sie schrieb, lief mindestens 3 Stunden nach dem Ende der Stunde, und die Größe stimmt noch. log, evt und beat immer neu. */
-const ROH_ALL = ["acc", "atem", "bat", "beat", "co2", "ecg", "evt", "foot", "gyro", "log", "o2", "ox", "oxw", "ppg", "rb", "ruuvi", "snd", "sync", "temp", "vhr"], ROH_IMMER = ["log", "evt", "beat"], ROH_WARTE = 3 * 3600000;
+const ROH_ALL = ["acc", "atem", "bat", "beat", "co2", "ecg", "evt", "foot", "gyro", "log", "o2", "o2r", "ox", "oxw", "ppg", "rb", "ruuvi", "snd", "sync", "temp", "vhr"], ROH_IMMER = ["log", "evt", "beat"], ROH_WARTE = 3 * 3600000;
 const ROH_TEXT = { format: "Vitalspur-RohAlles", version: 2,
-  aufbau: "Je Art ein Ordner, je Stunde eine Datei. foot, gyro, acc als <art>_JJJJMMTT-HH.bin im Format VSR1 (wie RohBewegung: Uint32 'VSR1', n, m, 0; Float64[4n] t_ms, us, Index in sitzungen, Rate; Uint32[n] Werte je Paket; Float32[m] Werte, je drei ein Zeitpunkt). Alle anderen Arten als <art>_JJJJMMTT-HH.jsonl, je Zeile ein Datensatz so, wie er im Gerätespeicher liegt (beat: [t, rr, Sitzung, Ankunft …]; log: {typ, name, start, end …}; ecg: {t, us, r, s, v}; ox, oxw, rb, temp, bat, sync usw.).",
+  aufbau: "Je Art ein Ordner, je Stunde eine Datei. foot, gyro, acc als <art>_JJJJMMTT-HH.bin im Format VSR1 (wie RohBewegung: Uint32 'VSR1', n, m, 0; Float64[4n] t_ms, us, Index in sitzungen, Rate; Uint32[n] Werte je Paket; Float32[m] Werte, je drei ein Zeitpunkt). Alle anderen Arten als <art>_JJJJMMTT-HH.jsonl, je Zeile ein Datensatz so, wie er im Gerätespeicher liegt (beat: [t, rr, Sitzung, Ankunft …]; log: {typ, name, start, end …}; ecg: {t, us, r, s, v}; ox, oxw, rb, temp, bat, sync usw.). o2r = Rohsignal des O2Ring S: i0 und r0 = erster Rohwert Infrarot und Rot, i und r = Differenzen zum vorigen Wert (Startwert plus Aufsummieren gibt den Rohwert); ft und n = Ankunft und Zahl der Werte je Antwort; m Bewegung; l 1 = Lücke möglich.",
   zeit: "Zeitpunkt eines Datensatzes: log start, beat [0], sonst t (Epoch ms, Handyuhr).", fertig: "fertig = der Export lief mindestens 3 Stunden nach dem Ende der Stunde. saetze = Datensätze (bei .bin Pakete), bytes = Größe der Datei. leer = zu dieser Stunde lag nichts vor." };
 /* eine Stunde einer Art in eine Datei fassen; null, wenn nichts da ist */
 function rohDatei(k, hs, L) {
@@ -6331,7 +6365,7 @@ async function vsDiagnose() {
 $("diagbtn").addEventListener("click", vsDiagnose);
 
 /* ===== 2.9: Leiste unten festhalten (Ecosia blendet die Adressleiste unten ein) ===== */
-const VS_VERSION = "4.5.4";
+const VS_VERSION = "4.5.5";
 function barPin() { try { const b = $("vsbar"), vv = window.visualViewport; if (!b || !vv) return;
   const off = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)); const tr = off > 0 ? `translateY(${-off}px)` : "";
   if (b.style.transform !== tr) b.style.transform = tr; } catch (e) {} }
@@ -7423,15 +7457,21 @@ async function ausAuto(an, T0, gesture, L) {
   laufOk(L); if (neu.length) await ausWrite(neu, gesture, L); return neu.length;
 }
 /* 2.0: Warnung „Gurt locker“ ohne Ton: nur Anzeige und Protokoll */
-var GL = { on: false, low: 0, high: 0, v: null };
+/* 4.5.5: dazu „zu stramm“ (über 12 N über 30 s, Ende unter 11 N). Angesagt wird nur in den ersten 5 Minuten, nachdem der Gurt von Hand verbunden wurde. */
+var GL = { on: false, low: 0, high: 0, v: null, stramm: false, sh: 0, sl: 0, von: 0, MAX: 12, MAXE: 11 };
+function glSagen(t) { if (GL.von && Date.now() - GL.von < 300000) say(t); }
+function glNeu(vonHand) { GL.on = GL.stramm = false; GL.low = GL.high = GL.sh = GL.sl = 0; GL.v = null; GL.von = vonHand ? Date.now() : 0; }
 var LVW = { stride: 0, t: 0 };
 setInterval(() => { try {
   if (typeof rbLive === "undefined" || !rbLive || !rbLive.t || rbLive.t.length < 50 || Date.now() - rbLive.t[rbLive.t.length - 1] > 10000) return;
-  const t = rbLive.t, f = rbLive.f, now = t[t.length - 1]; let s = 0, c = 0; for (let i = t.length - 1; i >= 0 && t[i] > now - 20000; i--) if (Number.isFinite(f[i])) { s += f[i]; c++; }
+  const t = rbLive.t, f = rbLive.f, now = t[t.length - 1], ab = Math.max(now - 20000, rbT0 || 0); let s = 0, c = 0; for (let i = t.length - 1; i >= 0 && t[i] > ab; i--) if (Number.isFinite(f[i])) { s += f[i]; c++; }
   if (!c) return; const v = s / c; GL.v = v;
   if (v < 0.5) { GL.low += 5; GL.high = 0; } else if (v > 0.7) { GL.high += 5; GL.low = 0; }
-  if (!GL.on && GL.low >= 30) { GL.on = true; addEntry({ typ: "Gurt", name: `Gurt locker: Grundspannung ${v.toFixed(2).replace(".", ",")} N (unter 0,5 N)`, start: Date.now() }); }
+  if (!GL.on && GL.low >= 30) { GL.on = true; addEntry({ typ: "Gurt", name: `Gurt locker: Grundspannung ${v.toFixed(2).replace(".", ",")} N (unter 0,5 N)`, start: Date.now() }); glSagen("Atemgurt zu locker. Spannung prüfen"); }
   if (GL.on && GL.high >= 30) { GL.on = false; addEntry({ typ: "Gurt", name: `Gurt wieder gespannt: ${v.toFixed(1).replace(".", ",")} N`, start: Date.now() }); }
+  if (v > GL.MAX) { GL.sh += 5; GL.sl = 0; } else if (v < GL.MAXE) { GL.sl += 5; GL.sh = 0; }
+  if (!GL.stramm && GL.sh >= 30) { GL.stramm = true; addEntry({ typ: "Gurt", name: `Gurt zu stramm: Grundspannung ${v.toFixed(1).replace(".", ",")} N (über ${GL.MAX} N)`, start: Date.now() }); glSagen("Atemgurt zu stramm. Spannung prüfen"); }
+  if (GL.stramm && GL.sl >= 30) { GL.stramm = false; addEntry({ typ: "Gurt", name: `Gurt nicht mehr zu stramm: ${v.toFixed(1).replace(".", ",")} N`, start: Date.now() }); }
 } catch (e) {} }, 5000);
 /* 2.0: Knopf „Einstellen“ während der Aufnahme: erster Druck Beginn, zweiter Ende */
 var EINST = null;
@@ -8096,7 +8136,7 @@ async function rbConnect(bleGiven, tries) {
       /* 2.9.9 (Punkt 51): nach dem Trennen selbst neu verbinden; die Ansage kommt erst, wenn das zweimal nicht gelingt */
       if (rbWanted) { rbStatus("Atemgurt getrennt, verbinde neu …"); rbLostWanted = true; } rbDev = null; rbShow(); if (rbWanted) setTimeout(() => rbAuto("getrennt"), 0); });
     addEntry({ typ: "Atemgurt", name: `Verbunden: ${d.name || "GDX-RB"}, Kanal ${force.name} (${force.unit || "N"})`, start: Date.now(), session: rbRec }); flush();
-    rbShow(); rbVerbunden();
+    rbShow(); rbVerbunden(!bleGiven);
   } catch (e) { rbStatus("Atemgurt nicht verbunden: " + (e.message || e)); addEntry({ typ: "Fehler", name: "Atemgurt: " + (e.message || e), start: Date.now() }); }
   finally { rbBusy = false; }
 }
@@ -8537,13 +8577,13 @@ function rbHinweis() {
   const s = rbSpannung(); $("lvcal").disabled = !!(cal.on || cal.pend) || s === null;
   if (cal.on || cal.pend) { el.textContent = calText(); el.style.color = ""; return; }
   if (s === null) { el.textContent = "Atemgurt: noch keine Werte."; return; }
-  el.textContent = `Grundspannung ${s.toFixed(1).replace(".", ",")} N.` + (rbNeuVerbunden ? " Gurt nur so fest, dass er nicht drückt." : "");
-  el.style.color = "";
+  el.textContent = `Grundspannung ${s.toFixed(1).replace(".", ",")} N.` + (GL.on ? " Zu locker, Spannung prüfen." : GL.stramm ? " Zu stramm, Spannung prüfen." : "");
+  el.style.color = GL.on || GL.stramm ? "#b00020" : "";
 }
 var rbNeuVerbunden = false;
-function rbVerbunden() {
-  rbNeuVerbunden = true; say("Atemgurt verbunden. Spannung prüfen");
-  rbStatus("Verbunden. Bitte die Grundspannung prüfen.");
+function rbVerbunden(vonHand) {
+  rbNeuVerbunden = true; glNeu(vonHand); say("Atemgurt verbunden"); /* 4.5.5: die Spannung prüft Vitalspur selbst (GL) */
+  rbStatus("Verbunden.");
   if (!lv.on) { lv.on = true; lvShow(); }
 }
 function lvKalibrieren() {
@@ -8875,7 +8915,7 @@ function lvDraw(force) {
   if (belt) { brl = belt.list.filter(b => b.te > now - 60000).map(b => b.dauer); bq = "Gurt"; }
   const md = brl.length >= 2 ? brl.slice().sort((x, y) => x - y)[brl.length >> 1] : null;
   { const N = lv.nums || {}, f1 = v => v === null || v === undefined || !Number.isFinite(v) ? "–" : v.toFixed(1).replace(".", ","), f0 = v => v === null || v === undefined || !Number.isFinite(v) ? "–" : String(Math.round(v));
-    $("lvnum").innerHTML = `<span style="color:${C.beat}"><b>${noKontakt ? "kein Kontakt" : puls ?? "–"}</b> Puls</span><span><b>${rm ?? "–"}</b> ms RMSSD</span><span><b>${md ? (60 / md).toFixed(1).replace(".", ",") : "–"}</b> Atemzüge/min</span><span style="color:${C.pa}"><b>${f0(N.pa)}</b> ms Pulsankunft</span><span style="color:${C.ph}"><b>${f0(N.ph)} %</b> Pulsamplitude</span><span style="color:${C.sp}"><b>${f0(N.sp)}</b> % SpO2</span><span style="color:${C.pi}"><b>${f1(N.pi)}</b> % PI</span><span style="color:${C.qnr}"><b>${f1(N.qnr)}</b> QNR /min</span>` + (GL.on ? `<span><b style="color:#b00020">Gurt locker</b> ${GL.v === null ? "" : GL.v.toFixed(1).replace(".", ",") + " N"}</span>` : ""); }
+    $("lvnum").innerHTML = `<span style="color:${C.beat}"><b>${noKontakt ? "kein Kontakt" : puls ?? "–"}</b> Puls</span><span><b>${rm ?? "–"}</b> ms RMSSD</span><span><b>${md ? (60 / md).toFixed(1).replace(".", ",") : "–"}</b> Atemzüge/min</span><span style="color:${C.pa}"><b>${f0(N.pa)}</b> ms Pulsankunft</span><span style="color:${C.ph}"><b>${f0(N.ph)} %</b> Pulsamplitude</span><span style="color:${C.sp}"><b>${f0(N.sp)}</b> % SpO2</span><span style="color:${C.pi}"><b>${f1(N.pi)}</b> % PI</span><span style="color:${C.qnr}"><b>${f1(N.qnr)}</b> QNR /min</span>` + (GL.on || GL.stramm ? `<span><b style="color:#b00020">Gurt ${GL.on ? "zu locker" : "zu stramm"}</b> ${GL.v === null ? "" : GL.v.toFixed(1).replace(".", ",") + " N"}</span>` : ""); }
 }
 
 function v131Start() {
@@ -10871,6 +10911,8 @@ function vmDevPop(d, name, st, stEl) { const M = vmPopNeu(""), { add, p } = M; M
   /* Abgleich und Kalibrieren */
   if (d === "gurt") { const w = vmCalWarum().atem; add("Kalibrieren: fünf tiefe Atemzüge", w, tipp("lvcal")); }
   if (d === "sense" || d === "h10") { const w = vmCalWarum().klopf; add("Klopfabgleich neu", w, () => { addEntry({ typ: "Abgleich", name: `Klopfabgleich von Hand angefordert (Gerätemenü ${name})`, start: Date.now() }); syncOpen("von Hand", true); }); }
+  /* 4.5.5: Rohsignal des O2Ring ansehen */
+  if (d === "o2" && an) { const c = document.createElement("canvas"); c.id = "vmO2r"; c.width = 900; c.height = 300; c.style.width = "100%"; p.appendChild(c); o2rMalen(c); const iv = setInterval(() => { if (!c.isConnected || !vmPopOffen()) { clearInterval(iv); return; } o2rMalen(c); }, 500); }
   /* Trageort des Sense */
   if (d === "sense") { const L = document.createElement("label"); L.textContent = "Trageort"; const s = document.createElement("select"); s.id = "vmOrt"; s.innerHTML = $("vplace").innerHTML; s.value = $("vplace").value; L.appendChild(s); p.appendChild(L);
     const F = document.createElement("label"); F.textContent = "Eigener Ort (Freitext, misst wie am Oberarm)"; const i = document.createElement("input"); i.id = "vmOrtFrei"; i.type = "text"; i.maxLength = 60; i.autocomplete = "off"; i.placeholder = "zum Beispiel Wade rechts innen"; i.value = vFreiGemerkt(); F.appendChild(i); p.appendChild(F);
